@@ -428,7 +428,7 @@
     }
 
     #{{ section_id }} .nwy-wild__container {
-      padding-inline: 20px;
+      padding-inline: 16px;
     }
 
     #{{ section_id }} .nwy-wild__header {
@@ -446,11 +446,11 @@
 
     #{{ section_id }} .nwy-wild__grid {
       display: flex;
-      width: calc(100% + 20px);
+      width: 100%;
       gap: 12px;
       overflow-x: auto;
-      margin-right: -20px;
-      padding-right: 20px;
+      margin-right: 0;
+      padding-right: 0;
       padding-bottom: 8px;
       scroll-snap-type: x mandatory;
       scrollbar-width: none;
@@ -466,14 +466,14 @@
     #{{ section_id }} .nwy-wild__item--portrait,
     #{{ section_id }} .nwy-wild__item--square,
     #{{ section_id }} .nwy-wild__item--wide {
-      flex: 0 0 82vw;
-      width: 82vw;
+      flex: 0 0 84%;
+      width: 84%;
       scroll-snap-align: start;
     }
 
     #{{ section_id }} .nwy-wild__item:nth-child(even) {
-      flex-basis: 68vw;
-      width: 68vw;
+      flex-basis: 84%;
+      width: 84%;
     }
 
     #{{ section_id }} .nwy-wild__item .nwy-wild__media,

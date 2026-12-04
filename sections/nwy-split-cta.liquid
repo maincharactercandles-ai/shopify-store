@@ -240,6 +240,7 @@
   }
 
   @media screen and (max-width: 749px) {
+    #NWY-SplitCTA-{{ section.id }} .nwy-split-cta__content { padding: 24px 16px; }
     #NWY-SplitCTA-{{ section.id }} {
       padding-block:
         calc(var(--nwy-split-pt) * 0.72)
@@ -261,11 +262,11 @@
 
     #NWY-SplitCTA-{{ section.id }} .nwy-split-cta__panel,
     #NWY-SplitCTA-{{ section.id }} .nwy-split-cta__content {
-      min-height: 520px;
+      min-height: clamp(340px, 105vw, 460px);
     }
 
     #NWY-SplitCTA-{{ section.id }} .nwy-split-cta__title {
-      font-size: clamp(44px, 14vw, 70px);
+      font-size: clamp(36px, 11vw, 56px);
     }
   }
 
