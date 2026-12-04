@@ -59,8 +59,8 @@
             "corner_radius": 0,
             "padding-block-start": 0,
             "padding-block-end": 0,
-            "padding-inline-start": 44,
-            "padding-inline-end": 63
+            "padding-inline-start": 24,
+            "padding-inline-end": 24
           },
           "blocks": {}
         }
@@ -71,9 +71,9 @@
       "name": "t:names.marquee_section",
       "settings": {
         "movement_direction": "normal",
-        "color_scheme": "",
-        "padding-block-start": 24,
-        "padding-block-end": 24,
+        "color_scheme": "scheme-2",
+        "padding-block-start": 12,
+        "padding-block-end": 12,
         "gap_between_elements": 24
       }
     },
@@ -96,9 +96,9 @@
       "type": "custom-liquid",
       "name": "t:names.custom_liquid",
       "settings": {
-        "custom_liquid": "<style>\n  .nwy-fap {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    gap: 64px;\n    max-width: 1440px;\n    margin: 0 auto;\n    padding: 40px 6%;\n  }\n\n  .nwy-fap__logo {\n    width: 210px;\n    flex-shrink: 0;\n  }\n\n  .nwy-fap__logo img {\n    width: 100%;\n    height: auto;\n    display: block;\n  }\n\n  .nwy-fap__content {\n    max-width: 740px;\n  }\n\n  .nwy-fap__eyebrow {\n    font-size: 10px;\n    text-transform: uppercase;\n    letter-spacing: 0.18em;\n    margin: 0 0 12px;\n    opacity: 0.65;\n  }\n\n  .nwy-fap h2 {\n    font-size: clamp(26px, 3vw, 40px);\n    font-weight: 600;\n    letter-spacing: -0.045em;\n    line-height: 1.1;\n    margin: 0 0 14px;\n  }\n\n  .nwy-fap__description {\n    font-size: 15px;\n    line-height: 1.6;\n    margin: 0 0 16px;\n  }\n\n  .nwy-fap__link {\n    display: inline-block;\n    font-size: 11px;\n    font-weight: 600;\n    text-transform: uppercase;\n    letter-spacing: 0.1em;\n    color: inherit;\n    text-decoration: none;\n    border-bottom: 1px solid currentColor;\n    padding-bottom: 4px;\n    transition: opacity 0.2s ease;\n  }\n\n  .nwy-fap__link:hover {\n    opacity: 0.55;\n  }\n\n  @media screen and (max-width: 749px) {\n    .nwy-fap {\n      flex-direction: column;\n      align-items: flex-start;\n      gap: 24px;\n      padding: 24px 0;\n    }\n\n    .nwy-fap__logo {\n      width: 110px;\n    }\n\n    .nwy-fap h2 {\n      font-size: 30px;\n    }\n\n    .nwy-fap__description {\n      font-size: 14px;\n    }\n  }\n</style>\n\n<section class=\"nwy-fap\">\n  <div class=\"nwy-fap__logo\">\n    <img\nsrc=\"https://cdn.shopify.com/s/files/1/0940/6791/7178/files/FAP_LOGO_2027-fond-noir.jpg?v=1796355634&amp;width=420\"\n      srcset=\"https://cdn.shopify.com/s/files/1/0940/6791/7178/files/FAP_LOGO_2027-fond-noir.jpg?v=1796355634&amp;width=220 220w, https://cdn.shopify.com/s/files/1/0940/6791/7178/files/FAP_LOGO_2027-fond-noir.jpg?v=1796355634&amp;width=420 420w, https://cdn.shopify.com/s/files/1/0940/6791/7178/files/FAP_LOGO_2027-fond-noir.jpg?v=1796355634&amp;width=504 504w\"\n      sizes=\"(max-width: 749px) 110px, 210px\"\n      alt=\"Fabriqué à Paris 2027 — Ville de Paris\"\n      width=\"504\"\n      height=\"406\"\n      loading=\"lazy\"\n    >\n  </div>\n\n  <div class=\"nwy-fap__content\">\n    <p class=\"nwy-fap__eyebrow\">PARISIAN CRAFTSMANSHIP — 2027 EDITION\n    </p>\n\n    <h2>Proudly made in Paris.</h2>\n\n    <p class=\"nwy-fap__description\">\n      Awarded the <em>Fabriqué à Paris 2027</em> label\n      by the City of Paris, our recognised collection\n      embodies local craftsmanship, creative independence\n      and thoughtful design.\n    </p>\n\n    <a\n      class=\"nwy-fap__link\"\n      href=\"https://www.bdmma.paris/les-prix/le-label-fabrique-a-paris/\"\n      target=\"_blank\"\n      rel=\"noopener noreferrer\"\n    >\n      Discover the label ↗\n    </a>\n  </div>\n</section>",
-        "color_scheme": "",
-        "section_width": "page-width",
+        "custom_liquid": "<style>\n  .nwy-fap {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    gap: 40px;\n    max-width: 1480px;\n    margin: 0 auto;\n    padding: 40px;\n  }\n\n  .nwy-fap__logo {\n    width: 160px;\n    flex-shrink: 0;\n  }\n\n  .nwy-fap__logo img {\n    width: 100%;\n    height: auto;\n    display: block;\n  }\n\n  .nwy-fap__content {\n    max-width: 740px;\n  }\n\n  .nwy-fap__eyebrow {\n    font-size: 10px;\n    text-transform: uppercase;\n    letter-spacing: 0.18em;\n    margin: 0 0 12px;\n    opacity: 0.65;\n  }\n\n  .nwy-fap h2 {\n    font-size: clamp(26px, 3vw, 40px);\n    font-weight: 600;\n    letter-spacing: -0.045em;\n    line-height: 1.1;\n    margin: 0 0 14px;\n  }\n\n  .nwy-fap__description {\n    font-size: 15px;\n    line-height: 1.6;\n    margin: 0 0 16px;\n  }\n\n  .nwy-fap__link {\n    display: inline-block;\n    font-size: 11px;\n    font-weight: 600;\n    text-transform: uppercase;\n    letter-spacing: 0.1em;\n    color: inherit;\n    text-decoration: none;\n    border-bottom: 1px solid currentColor;\n    padding-bottom: 4px;\n    transition: opacity 0.2s ease;\n  }\n\n  .nwy-fap__link:hover {\n    opacity: 0.55;\n  }\n\n  @media screen and (max-width: 749px) {\n    .nwy-fap {\n      flex-direction: column;\n      align-items: flex-start;\n      gap: 16px;\n      padding: 24px 16px;\n    }\n\n    .nwy-fap__logo {\n      width: 110px;\n    }\n\n    .nwy-fap h2 {\n      font-size: 26px;\n    }\n\n    .nwy-fap__description {\n      font-size: 15px;\n    }\n  }\n@media (max-width: 749px) { .nwy-fap { display: grid; grid-template-columns: minmax(0, 1fr); } .nwy-fap__eyebrow { letter-spacing: .10em; } }\n</style>\n\n<section class=\"nwy-fap\">\n  <div class=\"nwy-fap__logo\">\n    <img\nsrc=\"https://cdn.shopify.com/s/files/1/0940/6791/7178/files/FAP_LOGO_2027-fond-noir.jpg?v=1796355634&amp;width=420\"\n      srcset=\"https://cdn.shopify.com/s/files/1/0940/6791/7178/files/FAP_LOGO_2027-fond-noir.jpg?v=1796355634&amp;width=220 220w, https://cdn.shopify.com/s/files/1/0940/6791/7178/files/FAP_LOGO_2027-fond-noir.jpg?v=1796355634&amp;width=420 420w, https://cdn.shopify.com/s/files/1/0940/6791/7178/files/FAP_LOGO_2027-fond-noir.jpg?v=1796355634&amp;width=504 504w\"\n      sizes=\"(max-width: 749px) 110px, 160px\"\n      alt=\"Fabriqué à Paris 2027 — Ville de Paris\"\n      width=\"504\"\n      height=\"406\"\n      loading=\"lazy\"\n    >\n  </div>\n\n  <div class=\"nwy-fap__content\">\n    <p class=\"nwy-fap__eyebrow\">PARISIAN CRAFTSMANSHIP — 2027 EDITION\n    </p>\n\n    <h2>Proudly made in Paris.</h2>\n\n    <p class=\"nwy-fap__description\">\n      Awarded the <em>Fabriqué à Paris 2027</em> label\n      by the City of Paris, our recognised collection\n      embodies local craftsmanship, creative independence\n      and thoughtful design.\n    </p>\n\n    <a\n      class=\"nwy-fap__link\"\n      href=\"https://www.bdmma.paris/les-prix/le-label-fabrique-a-paris/\"\n      target=\"_blank\"\n      rel=\"noopener noreferrer\"\n    >\n      Discover the label ↗\n    </a>\n  </div>\n</section>",
+        "color_scheme": "scheme-2",
+        "section_width": "full-width",
         "padding-block-start": 0,
         "padding-block-end": 0
       }
@@ -115,7 +115,8 @@
         "alignment_horizontal": "center",
         "padding-block-start": 16,
         "padding-block-end": 16
-      }
+      },
+      "disabled": true
     },
     "nwye_collection_8WxrwB": {
       "type": "nwye-collection",
@@ -147,14 +148,14 @@
         "right_button_label": "Explore Drop 02",
         "right_link": "shopify://collections/drop-02",
         "block_height": 420,
-        "side_gutter": 0,
-        "max_width": 1200,
-        "background_color": "#f6f5f1",
+        "side_gutter": 40,
+        "max_width": 1500,
+        "background_color": "#ffffff",
         "text_color": "#ffffff",
         "muted_text_color": "#d8d7d1",
-        "line_color": "#f6f5f1",
-        "padding_top": 0,
-        "padding_bottom": 0
+        "line_color": "#ffffff",
+        "padding_top": 8,
+        "padding_bottom": 24
       }
     },
     "nwy_concept_intro_BLVFmz": {
@@ -237,7 +238,7 @@
         "line_color": "#d8d7d1",
         "card_background": "#e8e6e0",
         "padding_top": 48,
-        "padding_bottom": 0
+        "padding_bottom": 48
       }
     },
     "divider_NmbJF8": {
@@ -252,13 +253,14 @@
         "alignment_horizontal": "center",
         "padding-block-start": 16,
         "padding-block-end": 16
-      }
+      },
+      "disabled": true
     },
     "custom_liquid_we6d7m": {
       "type": "custom-liquid",
       "name": "t:names.custom_liquid",
       "settings": {
-        "custom_liquid": "<section class=\"nwye-finder-banner\">\n  <div class=\"nwye-finder-top\">\n    <span>FIND YOUR OBJECT.</span>\n    <span>01 — 06</span>\n  </div>\n\n  <div class=\"nwye-finder-main\">\n    <h2>NOT SURE<br>WHERE TO START?</h2>\n\n    <div class=\"nwye-finder-action\">\n      <p>Three questions. One object.<br>No wrong answers.</p>\n\n      <a href=\"/pages/find-your-object\">\n        FIND MY OBJECT <span>→</span>\n      </a>\n    </div>\n  </div>\n</section>\n\n<style>\n.nwye-finder-banner {\n  background: #0d0d0d;\n  color: #f4f1eb;\n  padding: 38px 5% 48px;\n  min-height: 320px;\n  display: flex;\n  flex-direction: column;\n  justify-content: space-between;\n}\n\n.nwye-finder-top {\n  display: flex;\n  justify-content: space-between;\n  font-size: 18px;\n  font-weight: 500;\n  letter-spacing: .12em;\n}\n\n.nwye-finder-main {\n  display: grid;\n  grid-template-columns: 1.35fr 1fr;\n  align-items: end;\n  gap: 60px;\n}\n\n.nwye-finder-main h2 {\n  margin: 55px 0 0;\n  font-size: clamp(48px, 5.8vw, 100px);\n  line-height: .88;\n  letter-spacing: -.055em;\n  font-weight: 600;\n}\n\n.nwye-finder-action {\n  display: flex;\n  justify-content: space-between;\n  align-items: flex-end;\n  gap: 30px;\n}\n\n.nwye-finder-action p {\n  margin: 0;\n  font-size: 15px;\n  line-height: 1.45;\n  opacity: .72;\n}\n\n.nwye-finder-action a {\n  color: inherit;\n  text-decoration: none;\n  border-bottom: 1px solid currentColor;\n  padding-bottom: 7px;\n  white-space: nowrap;\n  font-size: 13px;\n  letter-spacing: .08em;\n}\n\n.nwye-finder-action a span {\n  display: inline-block;\n  margin-left: 28px;\n  transition: transform .2s ease;\n}\n\n.nwye-finder-action a:hover span {\n  transform: translateX(6px);\n}\n\n@media (max-width: 749px) {\n  .nwye-finder-banner {\n    min-height: 0;\n    padding: 28px 16px 32px;\n  }\n\n  .nwye-finder-main {\n    grid-template-columns: 1fr;\n    gap: 24px;\n  }\n\n  .nwye-finder-main h2 {\n    margin-top: 28px;\n    font-size: clamp(36px, 11vw, 54px);\n  }\n\n  .nwye-finder-action {\n    align-items: flex-start;\n    flex-direction: column;\n    gap: 20px;\n  }\n}\n</style>",
+        "custom_liquid": "<section class=\"nwye-finder-banner\">\n  <div class=\"nwye-finder-top\">\n    <span>FIND YOUR OBJECT.</span>\n    <span>01 — 06</span>\n  </div>\n\n  <div class=\"nwye-finder-main\">\n    <h2>NOT SURE<br>WHERE TO START?</h2>\n\n    <div class=\"nwye-finder-action\">\n      <p>Three questions. One object.<br>No wrong answers.</p>\n\n      <a href=\"/pages/find-your-object\">\n        FIND MY OBJECT <span>→</span>\n      </a>\n    </div>\n  </div>\n</section>\n\n<style>\n.nwye-finder-banner {\n  background: #111111;\n  color: #f6f5f1;\n  padding: 48px 40px;\n  min-height: 0;\n  display: flex;\n  flex-direction: column;\n  justify-content: space-between;\n}\n\n.nwye-finder-top {\n  display: flex;\n  justify-content: space-between;\n  font-size: 12px;\n  font-weight: 500;\n  letter-spacing: .12em;\n}\n\n.nwye-finder-main {\n  display: grid;\n  grid-template-columns: 1.35fr 1fr;\n  align-items: end;\n  gap: 60px;\n}\n\n.nwye-finder-main h2 {\n  margin: 24px 0 0;\n  font-size: clamp(36px, 4.5vw, 64px);\n  line-height: 1;\n  letter-spacing: -.055em;\n  font-weight: 600;\n}\n\n.nwye-finder-action {\n  display: flex;\n  justify-content: space-between;\n  align-items: flex-end;\n  gap: 30px;\n}\n\n.nwye-finder-action p {\n  margin: 0;\n  font-size: 15px;\n  line-height: 1.45;\n  opacity: 1;\n}\n\n.nwye-finder-action a {\n  color: inherit;\n  text-decoration: none;\n  border: 1px solid currentColor;\n  padding: 14px 16px; min-height: 48px; display: inline-flex; align-items: center;\n  white-space: nowrap;\n  font-size: 13px;\n  letter-spacing: .08em;\n}\n\n.nwye-finder-action a span {\n  display: inline-block;\n  margin-left: 12px;\n  transition: transform .2s ease;\n}\n\n.nwye-finder-action a:hover span {\n  transform: translateX(6px);\n}\n\n@media (max-width: 749px) {\n  .nwye-finder-banner {\n    min-height: 0;\n    padding: 28px 16px 32px;\n  }\n\n  .nwye-finder-main {\n    grid-template-columns: 1fr;\n    gap: 24px;\n  }\n\n  .nwye-finder-main h2 {\n    margin-top: 16px;\n    font-size: clamp(32px, 9vw, 44px);\n  }\n\n  .nwye-finder-action {\n    align-items: flex-start;\n    flex-direction: column;\n    gap: 20px;\n  }\n}\n@media (min-width: 750px) and (max-width: 1050px) { .nwye-finder-main { gap: 32px; } .nwye-finder-action { flex-direction: column; align-items: flex-start; gap: 16px; } }\n@media (max-width: 749px) { .nwye-finder-action a { max-width: 100%; white-space: normal; } }\n</style>",
         "color_scheme": "",
         "section_width": "full-width",
         "padding-block-start": 0,
@@ -345,14 +347,14 @@
         "footer_text": "Designed to stay. Used long after the flame.",
         "button_label": "Shop the objects",
         "button_link": "shopify://collections/shop",
-        "background_color": "#f4f3ef",
+        "background_color": "#f6f5f1",
         "text_color": "#111111",
         "desktop_gap": 20,
-        "image_radius": 11,
-        "padding_top": 48,
-        "padding_bottom": 48,
-        "mobile_padding_top": 32,
-        "mobile_padding_bottom": 48
+        "image_radius": 0,
+        "padding_top": 64,
+        "padding_bottom": 64,
+        "mobile_padding_top": 40,
+        "mobile_padding_bottom": 40
       }
     },
     "divider_iGfnQP": {
@@ -367,7 +369,8 @@
         "alignment_horizontal": "center",
         "padding-block-start": 16,
         "padding-block-end": 16
-      }
+      },
+      "disabled": true
     },
     "reviews_storelocator_nkmPTE": {
       "type": "reviews_storelocator",

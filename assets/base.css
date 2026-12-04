@@ -4258,3 +4258,8 @@ product-recommendations:has([data-has-recommendations='false']) {
     --nwy-type-card: 18px;
   }
 }
+
+/* NWYE main — quiet section rhythm and consistent small-screen rails. */
+@media screen and (min-width: 651px) and (max-width: 749px) {
+  .nwye-retail__container { width: calc(100% - 32px); }
+}
