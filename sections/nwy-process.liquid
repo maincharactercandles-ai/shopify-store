@@ -163,7 +163,7 @@
   #NWY-Process-{{ section.id }} .nwy-process__grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(20px, 2.4vw, 42px);
+    gap: clamp(20px, 2.4vw, 32px);
   }
 
   #NWY-Process-{{ section.id }} .nwy-process-card {
@@ -216,25 +216,25 @@
 
   #NWY-Process-{{ section.id }} .nwy-process-card__content {
     padding-top: 16px;
-    border-top: 1px solid transparent;
+    border-top: 0;
   }
 
   #NWY-Process-{{ section.id }} .nwy-process-card__title {
     margin: 0;
     color: var(--nwy-process-text);
-    font-size: clamp(18px, 1.7vw, 26px);
+    font-size: clamp(20px, 1.7vw, 26px);
     font-weight: 700;
     line-height: 1.05;
     letter-spacing: -0.035em;
-    text-transform: uppercase;
+    text-transform: none;
   }
 
   #NWY-Process-{{ section.id }} .nwy-process-card__text {
     max-width: 38ch;
     margin-top: 10px;
     color: var(--nwy-process-muted);
-    font-size: 14px;
-    line-height: 1.5;
+    font-size: 15px;
+    line-height: 1.55;
   }
 
   #NWY-Process-{{ section.id }} .nwy-process-card__text > *:first-child {
@@ -264,7 +264,7 @@
     padding: 50px 0;
     border-top: 1px solid var(--nwy-process-line);
     color: var(--nwy-process-muted);
-    font-size: 14px;
+    font-size: 15px;
   }
 
   @media screen and (max-width: 989px) {

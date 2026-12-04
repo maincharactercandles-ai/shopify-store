@@ -196,7 +196,7 @@
     max-width: 44ch;
     margin-top: 20px;
     color: var(--nwy-journal-muted);
-    font-size: 14px;
+    font-size: 15px;
     line-height: 1.5;
   }
 
@@ -227,7 +227,7 @@
   #NWY-Journal-{{ section.id }} .nwy-journal__grid {
     display: grid;
     grid-template-columns: repeat(var(--nwy-journal-columns), minmax(0, 1fr));
-    gap: clamp(20px, 2.4vw, 42px);
+    gap: clamp(20px, 2.4vw, 32px);
   }
 
   #NWY-Journal-{{ section.id }} .nwy-journal-card {
@@ -297,18 +297,18 @@
   #NWY-Journal-{{ section.id }} .nwy-journal-card__title {
     margin: 0;
     color: var(--nwy-journal-text);
-    font-size: clamp(19px, 1.8vw, 28px);
+    font-size: clamp(20px, 1.8vw, 26px);
     font-weight: 700;
-    line-height: 1.05;
+    line-height: 1.15;
     letter-spacing: -0.04em;
-    text-transform: uppercase;
+    text-transform: none;
   }
 
   #NWY-Journal-{{ section.id }} .nwy-journal-card__excerpt {
     max-width: 40ch;
     margin-top: 10px;
     color: var(--nwy-journal-muted);
-    font-size: 14px;
+    font-size: 15px;
     line-height: 1.5;
   }
 
@@ -330,7 +330,7 @@
   #NWY-Journal-{{ section.id }} .nwy-journal__empty > p {
     margin: 0 0 24px;
     color: var(--nwy-journal-muted);
-    font-size: 14px;
+    font-size: 15px;
   }
 
   @media screen and (max-width: 989px) {
@@ -365,7 +365,7 @@
 
     #NWY-Journal-{{ section.id }} .nwy-journal__grid {
       grid-template-columns: 1fr;
-      gap: 40px;
+      gap: 32px;
     }
   }
 
