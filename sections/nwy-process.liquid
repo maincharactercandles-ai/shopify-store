@@ -44,9 +44,10 @@
     {% if has_blocks %}
       <div class="nwy-process__grid" role="list">
         {% for block in section.blocks %}
-          <article class="nwy-process-card" role="listitem" {{ block.shopify_attributes }}>
+          <div class="nwy-process-card" role="listitem" {{ block.shopify_attributes }}>
             <div class="nwy-process-card__media">
               {% if block.settings.image != blank %}
+                {% assign process_alt = block.settings.image.alt | default: block.settings.title %}
                 {{
                   block.settings.image
                   | image_url: width: 1600
@@ -55,7 +56,7 @@
                     widths: '320, 360, 480, 540, 640, 720, 900, 1200, 1600',
                     sizes: '(min-width: 990px) 31vw, (min-width: 750px) 48vw, 86vw',
                     loading: 'lazy',
-                    alt: block.settings.image.alt | default: block.settings.title
+                    alt: process_alt
                 }}
               {% else %}
                 {{ 'image' | placeholder_svg_tag: 'nwy-process-card__placeholder' }}
@@ -84,7 +85,7 @@
                 </a>
               {% endif %}
             </div>
-          </article>
+          </div>
         {% endfor %}
       </div>
     {% else %}
@@ -206,7 +207,7 @@
     height: 34px;
     padding-inline: 10px;
     border: 1px solid rgba(255, 255, 255, 0.7);
-    background: rgba(17, 17, 17, 0.24);
+    background: rgba(17, 17, 17, 0.76);
     color: #fff;
     font-size: var(--nwy-type-label);
     font-weight: 700;

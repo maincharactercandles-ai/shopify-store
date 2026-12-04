@@ -22,6 +22,7 @@
     <div class="nwy-split-cta__grid">
       <article class="nwy-split-cta__panel nwy-split-cta__panel--left">
         {% if section.settings.left_image != blank %}
+          {% assign left_alt = section.settings.left_image.alt | default: section.settings.left_title %}
           {{
             section.settings.left_image
             | image_url: width: 1800
@@ -30,7 +31,7 @@
               widths: '390, 540, 600, 750, 900, 1200, 1500, 1800',
               sizes: '(min-width: 750px) 50vw, 100vw',
               loading: 'lazy',
-              alt: section.settings.left_image.alt | default: section.settings.left_title
+              alt: left_alt
           }}
         {% else %}
           {{ 'lifestyle-1' | placeholder_svg_tag: 'nwy-split-cta__placeholder' }}
@@ -62,6 +63,7 @@
 
       <article class="nwy-split-cta__panel nwy-split-cta__panel--right">
         {% if section.settings.right_image != blank %}
+          {% assign right_alt = section.settings.right_image.alt | default: section.settings.right_title %}
           {{
             section.settings.right_image
             | image_url: width: 1800
@@ -70,7 +72,7 @@
               widths: '390, 540, 600, 750, 900, 1200, 1500, 1800',
               sizes: '(min-width: 750px) 50vw, 100vw',
               loading: 'lazy',
-              alt: section.settings.right_image.alt | default: section.settings.right_title
+              alt: right_alt
           }}
         {% else %}
           {{ 'lifestyle-2' | placeholder_svg_tag: 'nwy-split-cta__placeholder' }}

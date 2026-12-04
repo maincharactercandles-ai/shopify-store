@@ -57,10 +57,11 @@
         style="--nwy-journal-columns: {{ section.settings.columns_desktop }};"
       >
         {% for article in selected_blog.articles limit: articles_limit %}
-          <article class="nwy-journal-card" role="listitem">
+          <div class="nwy-journal-card" role="listitem">
             <a class="nwy-journal-card__link" href="{{ article.url }}">
               <div class="nwy-journal-card__media">
                 {% if article.image != blank %}
+                  {% assign journal_alt = article.image.alt | default: article.title %}
                   {{
                     article.image
                     | image_url: width: 1600
@@ -69,7 +70,7 @@
                       widths: '320, 360, 480, 540, 640, 720, 900, 1200, 1600',
                       sizes: '(min-width: 990px) 31vw, (min-width: 750px) 48vw, 86vw',
                       loading: 'lazy',
-                      alt: article.image.alt | default: article.title
+                      alt: journal_alt
                   }}
                 {% else %}
                   {{ 'image' | placeholder_svg_tag: 'nwy-journal-card__placeholder' }}
@@ -107,7 +108,7 @@
                 </span>
               </div>
             </a>
-          </article>
+          </div>
         {% endfor %}
       </div>
     {% else %}
@@ -120,7 +121,7 @@
           style="--nwy-journal-columns: {{ section.settings.columns_desktop }};"
         >
           {% for i in (1..3) %}
-            <article class="nwy-journal-card" role="listitem">
+            <div class="nwy-journal-card" role="listitem">
               <div class="nwy-journal-card__media">
                 {{ 'image' | placeholder_svg_tag: 'nwy-journal-card__placeholder' }}
               </div>
@@ -132,7 +133,7 @@
                   Add editorial content about the objects, materials or process.
                 </div>
               </div>
-            </article>
+            </div>
           {% endfor %}
         </div>
       </div>
