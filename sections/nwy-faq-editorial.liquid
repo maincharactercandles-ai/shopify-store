@@ -1,0 +1,68 @@
+<section id="NWY-FAQ-{{ section.id }}" class="nwy-faq-ed">
+  <div class="nf-inner">
+    <header class="nf-header">
+      <p class="nf-kicker">HELP &amp; INFORMATION</p>
+      <h1>Frequently asked questions.</h1>
+      <p>About our objects, their second life and your order.</p>
+    </header>
+    {% assign categories = 'objects,care,orders,studio' | split: ',' %}
+    <div class="nf-content">
+      {% for category in categories %}
+        {% case category %}
+          {% when 'objects' %}{% assign title = 'The objects' %}
+          {% when 'care' %}{% assign title = 'Care & reuse' %}
+          {% when 'orders' %}{% assign title = 'Orders & delivery' %}
+          {% when 'studio' %}{% assign title = 'Studio & retailers' %}
+        {% endcase %}
+        <section class="nf-group">
+          <h2>{{ title | escape }}</h2>
+          {% for block in section.blocks %}
+            {% if block.settings.category == category %}
+              <details class="nf-item" {{ block.shopify_attributes }}>
+                <summary><span>{{ block.settings.question | escape }}</span><span class="nf-plus" aria-hidden="true"></span></summary>
+                <div class="nf-answer rte">{{ block.settings.answer }}</div>
+              </details>
+            {% endif %}
+          {% endfor %}
+        </section>
+      {% endfor %}
+    </div>
+    <footer class="nf-help">
+      <div><h2>Still have a question?</h2><p>We’re here to help.</p></div>
+      <a href="mailto:contact@notwhatyouexpect.fr">CONTACT US <span aria-hidden="true">↗</span></a>
+    </footer>
+  </div>
+</section>
+{% style %}
+#NWY-FAQ-{{ section.id }}{background:#f6f5f1;color:#111;padding:clamp(40px,6vw,80px) 24px clamp(48px,7vw,96px)}
+#NWY-FAQ-{{ section.id }} *{box-sizing:border-box}
+#NWY-FAQ-{{ section.id }} .nf-inner{max-width:880px;margin:0 auto}
+#NWY-FAQ-{{ section.id }} .nf-header{padding-bottom:32px;border-bottom:1px solid #aaa8a1;margin-bottom:32px}
+#NWY-FAQ-{{ section.id }} .nf-kicker{font-size:11px;letter-spacing:.12em;font-weight:600;line-height:1.5;margin:0 0 16px}
+#NWY-FAQ-{{ section.id }} h1{font-size:clamp(34px,4.2vw,56px);font-weight:650;line-height:1.06;letter-spacing:-.045em;color:inherit;margin:0 0 14px}
+#NWY-FAQ-{{ section.id }} .nf-header>p:last-child{font-size:16px;line-height:1.55;margin:0;color:#444}
+#NWY-FAQ-{{ section.id }} .nf-group{margin:0 0 36px}
+#NWY-FAQ-{{ section.id }} .nf-group h2{font-size:12px;line-height:1.5;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:inherit;margin:0 0 12px}
+#NWY-FAQ-{{ section.id }} .nf-item{border-top:1px solid #d5d2cb}
+#NWY-FAQ-{{ section.id }} .nf-item:last-child{border-bottom:1px solid #d5d2cb}
+#NWY-FAQ-{{ section.id }} summary{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:15px 0;min-height:54px;cursor:pointer;list-style:none;font-size:16px;font-weight:500;line-height:1.45;color:inherit}
+#NWY-FAQ-{{ section.id }} summary::-webkit-details-marker{display:none}
+#NWY-FAQ-{{ section.id }} summary::marker{content:""}
+#NWY-FAQ-{{ section.id }} summary:hover>span:first-child{text-decoration:underline;text-underline-offset:4px}
+#NWY-FAQ-{{ section.id }} .nf-plus{display:block;position:relative;width:18px;height:18px;flex:0 0 18px}
+#NWY-FAQ-{{ section.id }} .nf-plus:before,#NWY-FAQ-{{ section.id }} .nf-plus:after{content:"";position:absolute;background:currentColor;top:8px;left:2px;width:14px;height:1px}
+#NWY-FAQ-{{ section.id }} .nf-plus:after{transform:rotate(90deg)}
+#NWY-FAQ-{{ section.id }} details[open] .nf-plus:after{display:none}
+#NWY-FAQ-{{ section.id }} .nf-answer{font-size:15px;line-height:1.65;color:#444;padding:0 32px 18px 0;max-width:740px}
+#NWY-FAQ-{{ section.id }} .nf-answer p{margin:0 0 8px}
+#NWY-FAQ-{{ section.id }} .nf-answer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+#NWY-FAQ-{{ section.id }} .nf-help{display:flex;align-items:center;justify-content:space-between;gap:24px;border-top:1px solid #aaa8a1;padding-top:24px}
+#NWY-FAQ-{{ section.id }} .nf-help h2{font-size:22px;letter-spacing:-.025em;line-height:1.2;color:inherit;margin:0 0 6px}
+#NWY-FAQ-{{ section.id }} .nf-help p{font-size:14px;color:#444;margin:0}
+#NWY-FAQ-{{ section.id }} .nf-help a{display:inline-flex;align-items:center;gap:16px;padding:12px 0 6px;border-bottom:1px solid currentColor;font-size:11px;letter-spacing:.1em;font-weight:600;text-decoration:none;color:inherit;white-space:nowrap;min-height:44px}
+#NWY-FAQ-{{ section.id }} summary:focus-visible,#NWY-FAQ-{{ section.id }} a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(max-width:600px){#NWY-FAQ-{{ section.id }}{padding:36px 20px 48px}#NWY-FAQ-{{ section.id }} .nf-header{padding-bottom:24px;margin-bottom:28px}#NWY-FAQ-{{ section.id }} .nf-group{margin-bottom:28px}#NWY-FAQ-{{ section.id }} summary{font-size:15px}#NWY-FAQ-{{ section.id }} .nf-help{align-items:flex-start;flex-direction:column;gap:8px}}
+{% endstyle %}
+{% schema %}
+{"name":"NWYE — FAQ editorial","settings":[],"max_blocks":40,"blocks":[{"type":"question","name":"Question","settings":[{"type":"select","id":"category","label":"Topic","default":"objects","options":[{"value":"objects","label":"The objects"},{"value":"care","label":"Care and reuse"},{"value":"orders","label":"Orders and delivery"},{"value":"studio","label":"Studio and retailers"}]},{"type":"text","id":"question","label":"Question"},{"type":"richtext","id":"answer","label":"Answer"}]}],"presets":[{"name":"NWYE — FAQ editorial"}]}
+{% endschema %}

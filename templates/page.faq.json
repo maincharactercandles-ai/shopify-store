@@ -588,10 +588,128 @@
         "gradient_direction": "to top",
         "padding-block-start": 48,
         "padding-block-end": 0
-      }
+      },
+      "disabled": true
+    },
+    "faq_editorial": {
+      "type": "nwy-faq-editorial",
+      "blocks": {
+        "accordion_row_FRn9ad": {
+          "type": "question",
+          "settings": {
+            "question": "How long does it burn?",
+            "answer": "<p>40 to 50 hours, depending on maintenance. Trim the wick, avoid drafts.</p>",
+            "category": "care"
+          }
+        },
+        "accordion_row_FRErNk": {
+          "type": "question",
+          "settings": {
+            "question": "How do I clean my candle vessel?",
+            "answer": "<p>Allow the vessel to cool completely. Remove the remaining wax carefully, then clean according to our <a href=\"/pages/care-guide\">care guide</a>. Avoid pouring melted wax down the drain.</p>",
+            "category": "care"
+          }
+        },
+        "accordion_row_xk9WVr": {
+          "type": "question",
+          "settings": {
+            "question": "Is it ready to gift?",
+            "answer": "<p>Yes. The packaging is part of the experience — no extra wrapping needed.</p>",
+            "category": "orders"
+          }
+        },
+        "accordion_row_adhYkb": {
+          "type": "question",
+          "settings": {
+            "question": "Can I return it?",
+            "answer": "<p>See our <a href=\"/policies/refund-policy\">return and refund policy</a> for eligibility, deadlines and instructions. For questions, contact <a href=\"mailto:contact@notwhatyouexpect.fr\">contact@notwhatyouexpect.fr</a>.</p>",
+            "category": "orders"
+          }
+        },
+        "accordion_row_nwy_made": {
+          "type": "question",
+          "settings": {
+            "question": "Where are NWYE candles made?",
+            "answer": "<p>NOT WHAT YOU EXPECT (NWYE) is an independent Parisian brand. Our scented candles are hand-poured in Paris in small batches using soy wax. Discover <a href=\"/pages/about\">our story</a>.</p>",
+            "category": "studio"
+          }
+        },
+        "accordion_row_nwy_label": {
+          "type": "question",
+          "settings": {
+            "question": "What is the Fabriqué à Paris label?",
+            "answer": "<p>The Fabriqué à Paris 2027 label was awarded to the collection submitted by NWYE. Discover <a href=\"/blogs/blog/fabrique-a-paris-2027-made-in-paris-candles\">our recognition</a> and the <a href=\"https://www.bdmma.paris/les-prix/le-label-fabrique-a-paris/\">official label programme</a>.</p>",
+            "category": "studio"
+          }
+        },
+        "accordion_row_nwy_fragrance": {
+          "type": "question",
+          "settings": {
+            "question": "Where do NWYE fragrances come from?",
+            "answer": "<p>NWYE uses fragrances from Grasse, France. Discover the top, heart and base notes of the six objects in our <a href=\"/collections/shop\">collection and fragrance comparison</a>, or try <a href=\"/pages/find-your-object\">Find Your Object</a>.</p>",
+            "category": "objects"
+          }
+        },
+        "accordion_row_nwy_reuse": {
+          "type": "question",
+          "settings": {
+            "question": "Can I reuse my candle vessel?",
+            "answer": "<p>Yes. Once the candle has finished and the vessel has cooled, clean out the remaining wax and reuse the container for everyday objects. See <a href=\"/pages/after-the-burn\">After the Burn</a>.</p>",
+            "category": "care"
+          }
+        },
+        "accordion_row_nwy_retail": {
+          "type": "question",
+          "settings": {
+            "question": "Do you offer wholesale partnerships?",
+            "answer": "<p>Yes. Independent retailers and concept stores can explore our <a href=\"/pages/wholesale\">wholesale page</a> for partnership enquiries.</p>",
+            "category": "studio"
+          }
+        },
+        "accordion_row_nwy_merci": {
+          "type": "question",
+          "settings": {
+            "question": "Where can I find NWYE candles in Paris?",
+            "answer": "<p>A selection of NWYE scented candles is listed by Merci Paris, including <a href=\"https://merci-merci.com/products/not-what-you-expect-bougie-obj-01-watch-me-glow-1609990\">OBJECT 01 – Watch Me Glow</a>. You can also explore our <a href=\"/collections/shop\">online collection</a>. Check the retailer for current availability.</p>",
+            "category": "studio"
+          }
+        },
+        "accordion_row_nwy_design": {
+          "type": "question",
+          "settings": {
+            "question": "What makes NWYE candles different?",
+            "answer": "<p>NWYE turns familiar industrial forms and sculptural glass into scented objects. Each vessel is designed to be kept and reused after the wax is gone. Explore <a href=\"/pages/concept\">the concept</a> and <a href=\"/pages/after-the-burn\">After the Burn</a>.</p>",
+            "category": "objects"
+          }
+        },
+        "accordion_row_nwy_shipping": {
+          "type": "question",
+          "settings": {
+            "question": "Do you offer delivery in France?",
+            "answer": "<p>NWYE offers free shipping in France as advertised on the site. For delivery times, other destinations and conditions, see the <a href=\"/policies/shipping-policy\">shipping policy</a>.</p>",
+            "category": "orders"
+          }
+        }
+      },
+      "block_order": [
+        "accordion_row_FRn9ad",
+        "accordion_row_FRErNk",
+        "accordion_row_xk9WVr",
+        "accordion_row_adhYkb",
+        "accordion_row_nwy_made",
+        "accordion_row_nwy_label",
+        "accordion_row_nwy_fragrance",
+        "accordion_row_nwy_reuse",
+        "accordion_row_nwy_retail",
+        "accordion_row_nwy_merci",
+        "accordion_row_nwy_design",
+        "accordion_row_nwy_shipping"
+      ],
+      "settings": {}
     }
   },
   "order": [
+    "faq_editorial",
     "main",
     "section_qeHkeK"
   ]
