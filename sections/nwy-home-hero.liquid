@@ -33,6 +33,9 @@
   <div class="nwy-home-hero__inner">
     <div class="nwy-home-hero__media">
       {% if desktop_image != blank %}
+        {% if template.name == "index" %}
+          {% render "nwy-hero-priority-picture", desktop_image: desktop_image, mobile_image: mobile_image, hero_alt: hero_alt %}
+        {% else %}
         <picture>
           {% if mobile_image != blank %}
             <source
@@ -62,6 +65,7 @@
               alt: desktop_image.alt | default: hero_alt
           }}
         </picture>
+        {% endif %}
       {% else %}
         {{ 'lifestyle-2' | placeholder_svg_tag: 'nwy-home-hero__placeholder' }}
       {% endif %}

@@ -194,11 +194,13 @@
   type="module"
   fetchpriority="low"
 ></script>
+{% if request.design_mode %}
 <script
   src="{{ 'layered-slideshow.js' | asset_url }}"
   type="module"
   fetchpriority="low"
 ></script>
+{% endif %}
 <script
   src="{{ 'anchored-popover.js' | asset_url }}"
   type="module"
@@ -209,11 +211,13 @@
   type="module"
   fetchpriority="low"
 ></script>
+{% if request.design_mode %}
 <script
   src="{{ 'video-background.js' | asset_url }}"
   type="module"
   fetchpriority="low"
 ></script>
+{% endif %}
 <script
   src="{{ 'component-quantity-selector.js' | asset_url }}"
   type="module"

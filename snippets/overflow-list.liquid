@@ -27,7 +27,7 @@
   {% endif %}
 >
   <template shadowrootmode="open">
-    {{ 'overflow-list.css' | asset_url | stylesheet_tag }}
+    <style>{{ 'overflow-list.css' | inline_asset_content }}</style>
 
     <ul part="list" role="list">
       <slot></slot>

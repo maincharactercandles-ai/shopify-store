@@ -19,6 +19,7 @@
     assign video_classes = 'video-background video-background--' | append: background_video_position
   %}
   {%- if background_video != blank -%}
+    {% unless request.design_mode %}<script type="module" src="{{ 'video-background.js' | asset_url }}" fetchpriority="low"></script>{% endunless %}
     <video-background-component
       class="{{ video_classes }}"
     >
