@@ -1,6 +1,7 @@
 {% liquid
   assign desktop_image = section.settings.desktop_image
   assign hero_alt = 'nwye_seo.hero_alt' | t
+  assign hero_image_alt = desktop_image.alt | default: hero_alt
   assign mobile_image = section.settings.mobile_image
   assign image_loading = 'lazy'
   assign image_fetchpriority = 'auto'
@@ -33,9 +34,6 @@
   <div class="nwy-home-hero__inner">
     <div class="nwy-home-hero__media">
       {% if desktop_image != blank %}
-        {% if template.name == "index" %}
-          {% render "nwy-hero-priority-picture", desktop_image: desktop_image, mobile_image: mobile_image, hero_alt: hero_alt %}
-        {% else %}
         <picture>
           {% if mobile_image != blank %}
             <source
@@ -62,10 +60,9 @@
               loading: image_loading,
               fetchpriority: image_fetchpriority,
               preload: image_preload,
-              alt: desktop_image.alt | default: hero_alt
+              alt: hero_image_alt
           }}
         </picture>
-        {% endif %}
       {% else %}
         {{ 'lifestyle-2' | placeholder_svg_tag: 'nwy-home-hero__placeholder' }}
       {% endif %}

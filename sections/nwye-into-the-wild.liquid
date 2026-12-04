@@ -47,6 +47,12 @@
         {% if block.settings.title == "SHOP ALL" %}{% continue %}{% endif %}
         {% liquid
           assign item_class = 'nwy-wild__item nwy-wild__item--' | append: block.settings.size
+          assign wild_sizes = '(min-width: 990px) 50vw, 50vw'
+          if forloop.first
+            assign wild_sizes = '(min-width: 990px) 67vw, 100vw'
+          elsif forloop.index == 2 or forloop.index == 3
+            assign wild_sizes = '(min-width: 990px) 33vw, 50vw'
+          endif
           assign has_link = false
           assign linked_product = blank
           if block.settings.link contains "/products/"
@@ -82,7 +88,7 @@
                   | image_tag:
                     loading: 'lazy',
                     widths: '320, 420, 540, 640, 750, 900, 1200, 1500, 1800',
-                    sizes: '(min-width: 990px) 50vw, 82vw',
+                    sizes: wild_sizes,
                     class: 'nwy-wild__image',
                     alt: wild_alt
                 }}
