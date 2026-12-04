@@ -82,12 +82,13 @@
                     {% endif %}
 
                     <h3 class="nwy-related-card__title">{{ related_product.title | escape }}</h3>
+                    {% unless related_product.available %}<p class="nwy-related-card__availability">{{ 'products.product.sold_out' | t }}</p>{% endunless %}
                   </div>
 
                   {% if section.settings.show_price %}
                     <div class="nwy-related-card__price">
                       {% if related_product.price_varies %}
-                        {{ related_product.price_min | money }}
+                        {% assign min_price = related_product.price_min | money %}{{ 'content.price_from' | t: price: min_price }}
                       {% else %}
                         {{ related_product.price | money }}
                       {% endif %}

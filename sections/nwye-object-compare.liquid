@@ -1,0 +1,24 @@
+{% assign compare_collection = section.settings.collection | default: collection %}
+{% if compare_collection != blank and compare_collection.products_count > 0 %}
+<section class="nwye-compare color-{{ section.settings.color_scheme }}" aria-labelledby="nwye-compare-{{ section.id }}">
+  <div class="nwye-compare__inner">
+    <h2 id="nwye-compare-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+    {% if section.settings.intro != blank %}<div class="nwye-compare__intro rte">{{ section.settings.intro }}</div>{% endif %}
+    <div class="nwye-compare__grid">
+      {% for item in compare_collection.products limit: section.settings.limit %}
+        <article class="nwye-compare__card">
+          <a class="nwye-compare__product" href="{{ item.url }}">
+            {% if item.featured_image != blank %}{{ item.featured_image | image_url: width: 400 | image_tag: widths: '120, 200, 300, 400', sizes: '96px', loading: 'lazy', alt: item.featured_image.alt | default: item.title }}{% endif %}
+            <div><h3>{{ item.title | escape }}</h3><span>{% if item.price_varies %}{% assign min_price = item.price_min | money %}{{ 'content.price_from' | t: price: min_price }}{% else %}{{ item.price | money }}{% endif %}</span>{% unless item.available %}<span class="nwye-compare__sold">{{ 'products.product.sold_out' | t }}</span>{% endunless %}</div>
+            <span aria-hidden="true">↗</span>
+          </a>
+          {% if item.metafields.custom.description_de_la_bougie.value != blank %}{% render 'nwye-fragrance-notes', notes: item.metafields.custom.description_de_la_bougie.value %}{% endif %}
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% schema %}
+{"name":"NWYE — Compare objects","settings":[{"type":"text","id":"heading","label":"Heading","default":"Find your scent."},{"type":"richtext","id":"intro","label":"Introduction","default":"<p>Compare the fragrance notes of each object.</p>"},{"type":"collection","id":"collection","label":"Collection"},{"type":"range","id":"limit","label":"Number of objects","min":2,"max":12,"step":1,"default":6},{"type":"color_scheme","id":"color_scheme","label":"Color scheme","default":"scheme-2"}],"presets":[{"name":"NWYE — Compare objects"}]}
+{% endschema %}

@@ -15,3 +15,4 @@ Solid and outlined rectangular CTAs, minimum 48px height, readable uppercase lab
 Do retain image-led layouts, existing product data, semantic headings, and clear purchase paths. Do not add fonts, tracking, decorative badges, or generic rounded cards. Preserve translations and merchant-editable content.
 ## Motion philosophy
 Retain existing motion and reduced-motion behavior; no new animation or scripts.
+

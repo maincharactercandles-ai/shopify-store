@@ -1,0 +1,14 @@
+{% assign note_lines = notes | newline_to_br | split: '<br />' %}
+<div class="nwye-fragrance-notes">
+  {% for line in note_lines %}
+    {% assign line = line | strip %}
+    {% if line != blank %}
+      {% assign parts = line | split: ' — ' %}
+      {% if parts.size > 1 %}
+        <div class="nwye-fragrance-notes__row"><strong>{{ parts.first | escape }}</strong><span>{{ parts | slice: 1, parts.size | join: ' — ' | escape }}</span></div>
+      {% else %}
+        <p>{{ line | escape }}</p>
+      {% endif %}
+    {% endif %}
+  {% endfor %}
+</div>

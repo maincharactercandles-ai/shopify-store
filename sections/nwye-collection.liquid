@@ -41,7 +41,8 @@
           </div>
           <div class="nwye-edit__caption">
             <h3>{{ product.title | escape }}</h3>
-            <span>{{ product.price | money }}</span>
+            <span>{% if product.price_varies %}{% assign min_price = product.price_min | money %}{{ 'content.price_from' | t: price: min_price }}{% else %}{{ product.price | money }}{% endif %}</span>
+            {% unless product.available %}<span class="nwye-edit__availability">{{ 'products.product.sold_out' | t }}</span>{% endunless %}
           </div>
         </a>
       {% else %}

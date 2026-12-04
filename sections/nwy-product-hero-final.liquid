@@ -113,6 +113,7 @@
               <button
                 type="button"
                 class="nwy-product-hero__dot{% if forloop.first %} is-active{% endif %}"
+                aria-current="{% if forloop.first %}true{% else %}false{% endif %}"
                 data-media-index="{{ forloop.index0 }}"
                 aria-label="View media {{ forloop.index }}"
               ></button>
@@ -131,7 +132,7 @@
 <nav class="nwy-product-hero__breadcrumb" aria-label="Breadcrumb">
 
 <a
-  href="https://notwhatyouexpect.fr/collections/shop"
+  href="{{ collections['shop'].url | default: routes.all_products_collection_url }}"
   class="nwy-product-hero__back-link"
 >
   <span aria-hidden="true">←</span>
@@ -151,7 +152,7 @@
           </div>
         {% endif %}
 
-        <div class="nwy-product-hero__price-wrap">
+        <div class="nwy-product-hero__price-wrap" aria-live="polite" aria-atomic="true">
           <span class="nwy-product-hero__price" data-nwy-price>
             {{ selected_variant.price | money }}
           </span>
@@ -168,27 +169,6 @@
           <p class="nwy-product-hero__tax">{{ section.settings.tax_text }}</p>
         {% endif %}
 
-        <div class="nwy-product-hero__benefits">
-          {% for block in section.blocks %}
-            {% if block.type == 'benefit' %}
-              <div class="nwy-product-hero__benefit" {{ block.shopify_attributes }}>
-                <div class="nwy-product-hero__benefit-icon">
-                  {% case block.settings.icon %}
-                    {% when 'paris' %}
-                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 4.1 4.6.7-3.3 3.2.8 4.6L12 12.5 7.7 14.6l.8-4.6-3.3-3.2 4.6-.7L12 2z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8.5 21h7M10 21l2-8 2 8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-                    {% when 'time' %}
-                      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-                    {% when 'reuse' %}
-                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h6l-2-2m2 2-2 2M17 10a6 6 0 01-1 7M7 14a6 6 0 011-7M17 17h-6l2 2m-2-2 2-2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    {% else %}
-                      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 12l2.5 2.5L16 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-                  {% endcase %}
-                </div>
-                <p>{{ block.settings.text | newline_to_br }}</p>
-              </div>
-            {% endif %}
-          {% endfor %}
-        </div>
 
         {% form 'product', product, id: product_form_id, class: 'nwy-product-hero__form' %}
           {% unless product.has_only_default_variant %}
@@ -225,9 +205,10 @@
                 <input
                   type="number"
                   name="quantity"
-                  value="1"
+                  value="{{ selected_variant.quantity_rule.min | default: 1 }}"
                   min="{{ selected_variant.quantity_rule.min | default: 1 }}"
                   step="{{ selected_variant.quantity_rule.increment | default: 1 }}"
+                  {% if selected_variant.quantity_rule.max != blank %}max="{{ selected_variant.quantity_rule.max }}"{% endif %}
                   aria-label="Quantity"
                   data-qty-input
                 >
@@ -273,16 +254,39 @@
           </div>
         {% endif %}
 
+        <div class="nwy-product-hero__benefits">
+          {% for block in section.blocks %}
+            {% if block.type == 'benefit' %}
+              <div class="nwy-product-hero__benefit" {{ block.shopify_attributes }}>
+                <div class="nwy-product-hero__benefit-icon">
+                  {% case block.settings.icon %}
+                    {% when 'paris' %}
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 4.1 4.6.7-3.3 3.2.8 4.6L12 12.5 7.7 14.6l.8-4.6-3.3-3.2 4.6-.7L12 2z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8.5 21h7M10 21l2-8 2 8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+                    {% when 'time' %}
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                    {% when 'reuse' %}
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h6l-2-2m2 2-2 2M17 10a6 6 0 01-1 7M7 14a6 6 0 011-7M17 17h-6l2 2m-2-2 2-2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    {% else %}
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 12l2.5 2.5L16 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                  {% endcase %}
+                </div>
+                <p>{{ block.settings.text | newline_to_br }}</p>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
         <div class="nwy-product-hero__accordions">
           {% for block in section.blocks %}
             {% if block.type == 'accordion' %}
-              <details class="nwy-product-hero__accordion" {{ block.shopify_attributes }}>
+              <details class="nwy-product-hero__accordion" {% if block.settings.heading == 'The fragrance' and product.metafields.custom.description_de_la_bougie.value != blank %}open{% endif %} {{ block.shopify_attributes }}>
                 <summary>
                   <span>{{ block.settings.heading }}</span>
                   <span class="nwy-product-hero__accordion-icon" aria-hidden="true">⌄</span>
                 </summary>
                 <div class="nwy-product-hero__accordion-content rte">
-                  {{ block.settings.content }}
+                  {% if block.settings.heading == 'The fragrance' and product.metafields.custom.description_de_la_bougie.value != blank %}
+                    {% render 'nwye-fragrance-notes', notes: product.metafields.custom.description_de_la_bougie.value %}
+                  {% else %}{{ block.settings.content }}{% endif %}
                 </div>
               </details>
             {% endif %}
@@ -291,6 +295,10 @@
       </div>
     </div>
 
+  </div>
+  <div class="nwye-mobile-purchase" role="region" data-nwye-mobile-purchase hidden aria-label="{{ 'products.product.sticky_add_to_cart' | t }}">
+    <span data-nwye-mobile-price>{{ selected_variant.price | money }}</span>
+    <button type="button" data-nwye-mobile-add>{{ section.settings.add_to_cart_label | escape }}</button>
   </div>
 </section>
 
@@ -325,7 +333,7 @@
         thumb.setAttribute('aria-current', active ? 'true' : 'false');
       });
 
-      dots.forEach((dot, i) => dot.classList.toggle('is-active', i === activeIndex));
+      dots.forEach((dot, i) => { dot.classList.toggle('is-active', i === activeIndex); dot.setAttribute('aria-current', i === activeIndex ? 'true' : 'false'); });
     };
 
     thumbs.forEach((thumb) => {
@@ -350,9 +358,37 @@
     section.querySelector('[data-qty-plus]')?.addEventListener('click', () => {
       if (!qtyInput) return;
       const step = Number(qtyInput.step || 1);
-      qtyInput.value = Number(qtyInput.value || 1) + step;
+      const max = qtyInput.max ? Number(qtyInput.max) : Infinity;
+      qtyInput.value = Math.min(max, Number(qtyInput.value || qtyInput.min || 1) + step);
     });
 
+    const mobileBar = section.querySelector('[data-nwye-mobile-purchase]');
+    const mainAdd = section.querySelector('[data-nwy-add-button]');
+    const mobileAdd = section.querySelector('[data-nwye-mobile-add]');
+    const mobilePrice = section.querySelector('[data-nwye-mobile-price]');
+    const syncMobilePurchase = () => {
+      if (!mobileBar || !mainAdd || !mobileAdd || !mobilePrice) return;
+      const focused = document.activeElement;
+      const editing = focused && focused.matches('input, select, textarea');
+      const footer = document.querySelector('body > footer');
+      mobileBar.hidden = !section.isConnected || !window.matchMedia('(max-width: 749px)').matches || mainAdd.disabled || editing || mainAdd.getBoundingClientRect().bottom >= 0 || (footer && footer.getBoundingClientRect().top < window.innerHeight);
+      const nextPrice = section.querySelector('[data-nwy-price]').textContent.trim();
+      if (mobilePrice.textContent.trim() !== nextPrice) mobilePrice.textContent = nextPrice;
+      const nextLabel = section.querySelector('[data-nwy-add-text]').textContent.trim();
+      if (mobileAdd.textContent.trim() !== nextLabel) mobileAdd.textContent = nextLabel;
+    };
+    mobileAdd?.addEventListener('click', () => { if (!mainAdd.disabled) mainAdd.click(); });
+    const purchaseListeners = new AbortController();
+    let purchaseFrame = 0;
+    const schedulePurchaseSync = () => { if (!purchaseFrame) purchaseFrame = requestAnimationFrame(() => { purchaseFrame = 0; syncMobilePurchase(); }); };
+    const purchaseOptions = { passive: true, signal: purchaseListeners.signal };
+    window.addEventListener('scroll', schedulePurchaseSync, purchaseOptions);
+    window.addEventListener('resize', schedulePurchaseSync, purchaseOptions);
+    document.addEventListener('focusin', syncMobilePurchase, purchaseOptions);
+    document.addEventListener('focusout', () => requestAnimationFrame(syncMobilePurchase), purchaseOptions);
+    document.addEventListener('shopify:section:unload', (event) => { if (event.target.contains(section)) purchaseListeners.abort(); }, purchaseOptions);
+    syncMobilePurchase();
+    const quantityRules = { {% for v in product.variants %}{{ v.id | json }}: {min: {{ v.quantity_rule.min | default: 1 | json }}, step: {{ v.quantity_rule.increment | default: 1 | json }}, max: {{ v.quantity_rule.max | json }}}{% unless forloop.last %},{% endunless %}{% endfor %} };
     const variantSelects = [...section.querySelectorAll('[data-option-position]')];
     if (variantSelects.length) {
       const variants = JSON.parse(document.getElementById('NWYProductJSON-{{ section.id }}').textContent);
@@ -382,10 +418,17 @@
         if (!variant) {
           addButton.disabled = true;
           addText.textContent = {{ section.settings.unavailable_label | json }};
+          syncMobilePurchase();
           return;
         }
 
         variantIdInput.value = variant.id;
+        if (qtyInput && quantityRules[variant.id]) {
+          const rule = quantityRules[variant.id];
+          qtyInput.min = rule.min; qtyInput.step = rule.step;
+          if (rule.max != null) qtyInput.max = rule.max; else qtyInput.removeAttribute('max');
+          qtyInput.value = rule.min;
+        }
         price.textContent = formatMoney(variant.price);
 
         if (variant.compare_at_price && variant.compare_at_price > variant.price) {
@@ -403,6 +446,7 @@
         const url = new URL(window.location.href);
         url.searchParams.set('variant', variant.id);
         window.history.replaceState({}, '', url);
+        syncMobilePurchase();
       };
 
       variantSelects.forEach((select) => select.addEventListener('change', updateVariant));

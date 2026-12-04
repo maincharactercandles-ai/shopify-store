@@ -478,11 +478,22 @@
         "padding-block-start": 0,
         "padding-block-end": 32
       }
+    },
+    "nwye_compare_objects": {
+      "type": "nwye-object-compare",
+      "settings": {
+        "heading": "Find your scent.",
+        "intro": "<p>Compare the fragrance notes of each object.</p>",
+        "collection": "shop",
+        "limit": 6,
+        "color_scheme": "scheme-2"
+      }
     }
   },
   "order": [
     "slideshow_TqWa3H",
     "nwy_drop_JDJXgW",
+    "nwye_compare_objects",
     "hero_mh839J",
     "nwy_coming_soon_BdDzF8",
     "hero_z6m4Xe",

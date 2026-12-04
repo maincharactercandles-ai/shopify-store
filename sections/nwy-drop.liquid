@@ -132,10 +132,9 @@
 
                   <div class="nwy-product-card__content">
                     <div class="nwy-product-card__heading">
-                      {% if section.settings.show_product_number %}
-                        {% assign product_index = forloop.index | plus: section.settings.object_start_number | minus: 1 %}
+                      {% if section.settings.show_product_number and product.metafields.custom.object_number.value != blank %}
                         <p class="nwy-product-card__object">
-                          OBJECT {{ product_index | prepend: '0' | slice: -2, 2 }}
+                          {{ product.metafields.custom.object_number.value | escape }}
                         </p>
                       {% endif %}
 
