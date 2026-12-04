@@ -151,7 +151,8 @@
         "button_text_color": "#ffffff",
         "padding_top": 64,
         "padding_bottom": 56
-      }
+      },
+      "disabled": true
     },
     "hero_mh839J": {
       "type": "hero",
@@ -201,7 +202,8 @@
         "alignment_horizontal": "center",
         "padding-block-start": 16,
         "padding-block-end": 16
-      }
+      },
+      "disabled": true
     },
     "nwy_drop_GTxfQr": {
       "type": "nwy-drop",
@@ -236,7 +238,8 @@
         "button_text_color": "#ffffff",
         "padding_top": 96,
         "padding_bottom": 96
-      }
+      },
+      "disabled": true
     },
     "hero_z6m4Xe": {
       "type": "hero",
@@ -329,8 +332,8 @@
         "muted_text_color": "#6e6e68",
         "line_color": "#d8d7d1",
         "card_background": "#e8e6e0",
-        "padding_top": 96,
-        "padding_bottom": 96
+        "padding_top": 48,
+        "padding_bottom": 48
       }
     },
     "main": {
@@ -464,9 +467,14 @@
         "padding-block-start": 0,
         "padding-block-end": 32
       }
+    },
+    "catalogue": {
+      "type": "nwy-shop-catalogue",
+      "settings": {}
     }
   },
   "order": [
+    "catalogue",
     "slideshow_TqWa3H",
     "nwy_drop_JDJXgW",
     "hero_mh839J",

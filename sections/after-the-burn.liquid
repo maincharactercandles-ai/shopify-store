@@ -63,7 +63,7 @@
 
       <p>
         Light it. Let it fill the room.
-        Enjoy the scent. Use every last bit.
+        Enjoy the scent. Stop burning when the recommended amount of wax remains.
       </p>
     </div>
 
@@ -181,8 +181,7 @@
         <div class="atb-use-copy">
           <span>DRINK.</span>
           <p>
-            A glass is just a candle vessel
-            with a second career.
+            Only use a vessel for drinks if it is confirmed suitable for food contact after candle use.
           </p>
         </div>
       </div>
@@ -962,6 +961,42 @@
   }
 
 }
+#after-the-burn-{{ section.id }}{background:#f6f5f1;color:#111;padding:0 clamp(16px,3vw,48px)}
+#after-the-burn-{{ section.id }} .atb-hero,#after-the-burn-{{ section.id }} .atb-step,#after-the-burn-{{ section.id }} .atb-use,#after-the-burn-{{ section.id }} .atb-wrong,#after-the-burn-{{ section.id }} .atb-final{max-width:1480px;margin-inline:auto;background:#f6f5f1;color:#111;border-bottom:1px solid #bcbab3}
+#after-the-burn-{{ section.id }} .atb-hero,#after-the-burn-{{ section.id }} .atb-final{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,60px);min-height:0;padding:clamp(24px,4vw,56px) 0;align-items:center}
+#after-the-burn-{{ section.id }} .atb-hero-copy,#after-the-burn-{{ section.id }} .atb-final-copy{padding:0;color:#111}
+#after-the-burn-{{ section.id }} .atb-logo{display:none}
+#after-the-burn-{{ section.id }} .atb-hero-copy h1{font-size:clamp(38px,5.3vw,78px);line-height:1;letter-spacing:-.05em;color:inherit}
+#after-the-burn-{{ section.id }} .atb-hero-copy p,#after-the-burn-{{ section.id }} .atb-step-copy p,#after-the-burn-{{ section.id }} .atb-final-copy p{font-size:16px;line-height:1.55}
+#after-the-burn-{{ section.id }} .atb-hero-media,#after-the-burn-{{ section.id }} .atb-final-media{height:auto;min-height:0;aspect-ratio:4/3;overflow:hidden}
+#after-the-burn-{{ section.id }} .atb-hero-media img,#after-the-burn-{{ section.id }} .atb-final-media img{width:100%;height:100%;object-fit:cover}
+#after-the-burn-{{ section.id }} .atb-btn{background:transparent;color:#111;border:0;border-bottom:1px solid currentColor;border-radius:0;padding:12px 0 6px;font-size:12px;font-weight:600;letter-spacing:.1em;min-height:44px}
+#after-the-burn-{{ section.id }} .atb-step,#after-the-burn-{{ section.id }} .atb-step--dark{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,4vw,60px);min-height:0;padding:28px 0;align-items:center;position:relative}
+#after-the-burn-{{ section.id }} .atb-step-copy{grid-column:1;grid-row:1;padding:20px 0;color:#111}
+#after-the-burn-{{ section.id }} .atb-step-media{grid-column:2;grid-row:1;min-height:0;height:auto;aspect-ratio:3/2;overflow:hidden}
+#after-the-burn-{{ section.id }} .atb-step-media img{width:100%;height:100%;object-fit:cover}
+#after-the-burn-{{ section.id }} .atb-number{display:none}
+#after-the-burn-{{ section.id }} .atb-kicker{font-size:11px;letter-spacing:.12em;font-weight:600;color:inherit;opacity:1}
+#after-the-burn-{{ section.id }} .atb-step-copy h2,#after-the-burn-{{ section.id }} .atb-use-head h2,#after-the-burn-{{ section.id }} .atb-wrong-head h2,#after-the-burn-{{ section.id }} .atb-final h2{font-size:clamp(30px,4.2vw,60px);line-height:1;letter-spacing:-.045em;color:inherit}
+#after-the-burn-{{ section.id }} .atb-use,#after-the-burn-{{ section.id }} .atb-wrong{padding:40px 0}
+#after-the-burn-{{ section.id }} .atb-use-head{text-align:left;margin:0}
+#after-the-burn-{{ section.id }} .atb-use-options{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+#after-the-burn-{{ section.id }} .atb-use-option{background:transparent;color:#111;border:1px solid #aaa8a1;border-radius:0;padding:12px 16px;font-size:12px;min-height:44px}
+#after-the-burn-{{ section.id }} .atb-use-option.is-active,#after-the-burn-{{ section.id }} .atb-use-option:hover{background:#111;color:#fff}
+#after-the-burn-{{ section.id }} .atb-use-stage{min-height:0;background:#f6f5f1}
+#after-the-burn-{{ section.id }} .atb-use-panel{display:none;min-height:0;background:#f6f5f1;color:#111}
+#after-the-burn-{{ section.id }} .atb-use-panel.is-active{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:center}
+#after-the-burn-{{ section.id }} .atb-use-image{min-height:0;height:auto;aspect-ratio:4/3;overflow:hidden}
+#after-the-burn-{{ section.id }} .atb-use-image img{width:100%;height:100%;object-fit:cover}
+#after-the-burn-{{ section.id }} .atb-use-copy{color:#111;background:transparent;padding:16px 0}
+#after-the-burn-{{ section.id }} .atb-use-copy span{font-size:clamp(28px,4vw,48px);line-height:1;letter-spacing:-.04em}
+#after-the-burn-{{ section.id }} .atb-use-copy p{font-size:16px;line-height:1.5}
+#after-the-burn-{{ section.id }} .atb-wrong-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#after-the-burn-{{ section.id }} .atb-wrong-image{aspect-ratio:4/5;min-height:0;height:auto;overflow:hidden}
+#after-the-burn-{{ section.id }} .atb-wrong-image img{width:100%;height:100%;object-fit:cover}
+#after-the-burn-{{ section.id }} .atb-wrong-caption{font-size:11px;letter-spacing:.1em;margin-top:10px;color:#111}
+#after-the-burn-{{ section.id }} a:focus-visible,#after-the-burn-{{ section.id }} button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(max-width:749px){#after-the-burn-{{ section.id }} .atb-hero,#after-the-burn-{{ section.id }} .atb-final,#after-the-burn-{{ section.id }} .atb-step,#after-the-burn-{{ section.id }} .atb-step--dark,#after-the-burn-{{ section.id }} .atb-use-panel.is-active{grid-template-columns:1fr;gap:16px}#after-the-burn-{{ section.id }} .atb-step-copy{grid-row:1;grid-column:1;padding:0}#after-the-burn-{{ section.id }} .atb-step-media{grid-row:2;grid-column:1}#after-the-burn-{{ section.id }} .atb-wrong-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#after-the-burn-{{ section.id }} .atb-wrong-item:first-child{grid-column:1/-1}#after-the-burn-{{ section.id }} .atb-wrong-item:first-child .atb-wrong-image{aspect-ratio:3/2}}
 </style>
 
 
