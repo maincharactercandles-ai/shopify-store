@@ -149,10 +149,10 @@
     max-width: 10ch;
     margin: 0;
     color: var(--nwy-related-text);
-    font-size: clamp(42px, 5vw, 84px);
+    font-size: var(--nwy-type-section);
     font-weight: 700;
-    line-height: 0.92;
-    letter-spacing: -0.06em;
+    line-height: var(--nwy-leading-display);
+    letter-spacing: var(--nwy-tracking-display);
     text-transform: uppercase;
     text-wrap: balance;
   }
@@ -164,7 +164,7 @@
     padding-bottom: 4px;
     border-bottom: 1px solid currentColor;
     color: var(--nwy-related-text);
-    font-size: 10px;
+    font-size: var(--nwy-type-label);
     font-weight: 700;
     line-height: 1;
     letter-spacing: 0.09em;
@@ -223,7 +223,7 @@
   #NWY-Related-{{ section.id }} .nwy-related-card__object {
     margin: 0 0 7px;
     color: var(--nwy-related-muted);
-    font-size: 10px;
+    font-size: var(--nwy-type-label);
     font-weight: 700;
     line-height: 1;
     letter-spacing: 0.1em;
@@ -250,7 +250,7 @@
     padding: 48px 0;
     border-top: 1px solid var(--nwy-related-line);
     color: var(--nwy-related-muted);
-    font-size: 13px;
+    font-size: 14px;
   }
 
   @media screen and (max-width: 989px) {
@@ -270,7 +270,7 @@
 
     #NWY-Related-{{ section.id }} .nwy-related__header {
       display: block;
-      margin-bottom: 34px;
+      margin-bottom: var(--nwy-space-3);
     }
 
     #NWY-Related-{{ section.id }} .nwy-related__header-link {
@@ -278,7 +278,7 @@
     }
 
     #NWY-Related-{{ section.id }} .nwy-related__title {
-      font-size: clamp(42px, 13vw, 66px);
+      font-size: var(--nwy-type-section);
     }
 
     #NWY-Related-{{ section.id }} .nwy-related__grid {

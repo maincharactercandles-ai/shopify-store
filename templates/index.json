@@ -22,9 +22,9 @@
         "text": "<p>Industrial objects transformed into collectible scented candles. Hand-poured in Paris.</p>",
         "content_position": "left",
         "content_width": 560,
-        "primary_label": "DISCOVER THE COLLECTION",
+        "primary_label": "Discover the collection",
         "primary_link": "shopify://collections/shop",
-        "secondary_label": "DISCOVER THE CONCEPT",
+        "secondary_label": "Discover the concept",
         "secondary_link": "shopify://pages/concept",
         "show_overlay": true,
         "overlay_color": "#080700",
@@ -236,7 +236,7 @@
         "muted_text_color": "#6e6e68",
         "line_color": "#d8d7d1",
         "card_background": "#e8e6e0",
-        "padding_top": 56,
+        "padding_top": 48,
         "padding_bottom": 0
       }
     },
@@ -343,16 +343,16 @@
         "heading": "OBJECTS IN REAL LIFE.",
         "description": "",
         "footer_text": "Designed to stay. Used long after the flame.",
-        "button_label": "SHOP THE OBJECTS",
+        "button_label": "Shop the objects",
         "button_link": "shopify://collections/shop",
         "background_color": "#f4f3ef",
         "text_color": "#111111",
         "desktop_gap": 20,
         "image_radius": 11,
-        "padding_top": 44,
-        "padding_bottom": 28,
-        "mobile_padding_top": 40,
-        "mobile_padding_bottom": 64
+        "padding_top": 48,
+        "padding_bottom": 48,
+        "mobile_padding_top": 32,
+        "mobile_padding_bottom": 48
       }
     },
     "divider_iGfnQP": {
@@ -391,7 +391,7 @@
         "blog": "blog",
         "articles_to_show": 3,
         "columns_desktop": 3,
-        "button_label": "VIEW ALL ARTICLES",
+        "button_label": "View all articles",
         "button_link": "shopify://blogs/blog",
         "image_ratio": "1 / 1",
         "show_category": false,
@@ -399,16 +399,16 @@
         "date_format": "%B %Y",
         "show_excerpt": false,
         "excerpt_words": 16,
-        "card_link_label": "READ STORY",
-        "side_gutter": 52,
+        "card_link_label": "Read story",
+        "side_gutter": 40,
         "max_width": 2000,
         "background_color": "#f6f5f1",
         "text_color": "#111111",
         "muted_text_color": "#6e6e68",
         "line_color": "#d8d7d1",
         "card_background": "#e8e6e0",
-        "padding_top": 96,
-        "padding_bottom": 96
+        "padding_top": 64,
+        "padding_bottom": 64
       }
     }
   },

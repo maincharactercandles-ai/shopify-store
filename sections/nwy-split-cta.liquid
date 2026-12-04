@@ -214,10 +214,11 @@
     align-items: center;
     gap: 26px;
     margin-top: 28px;
-    padding: 14px 16px;
+    padding: 14px 20px;
+    min-height: 48px;
     border: 1px solid currentColor;
     color: inherit;
-    font-size: 10px;
+    font-size: var(--nwy-type-label);
     font-weight: 700;
     line-height: 1;
     letter-spacing: 0.09em;
@@ -266,7 +267,7 @@
     }
 
     #NWY-SplitCTA-{{ section.id }} .nwy-split-cta__title {
-      font-size: clamp(36px, 11vw, 56px);
+      font-size: var(--nwy-type-section);
     }
   }
 

@@ -184,10 +184,10 @@
   #NWY-Journal-{{ section.id }} .nwy-journal__title {
     margin: 0;
     color: var(--nwy-journal-text);
-    font-size: clamp(42px, 5vw, 84px);
+    font-size: var(--nwy-type-section);
     font-weight: 700;
-    line-height: 0.92;
-    letter-spacing: -0.06em;
+    line-height: var(--nwy-leading-display);
+    letter-spacing: var(--nwy-tracking-display);
     text-transform: uppercase;
     text-wrap: balance;
   }
@@ -215,7 +215,7 @@
     padding-bottom: 4px;
     border-bottom: 1px solid currentColor;
     color: var(--nwy-journal-text);
-    font-size: 10px;
+    font-size: var(--nwy-type-label);
     font-weight: 700;
     line-height: 1;
     letter-spacing: 0.09em;
@@ -287,7 +287,7 @@
   #NWY-Journal-{{ section.id }} .nwy-journal-card__meta {
     margin: 0 0 8px;
     color: var(--nwy-journal-muted);
-    font-size: 10px;
+    font-size: var(--nwy-type-label);
     font-weight: 700;
     line-height: 1;
     letter-spacing: 0.09em;
@@ -308,7 +308,7 @@
     max-width: 40ch;
     margin-top: 10px;
     color: var(--nwy-journal-muted);
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.5;
   }
 
@@ -320,7 +320,7 @@
     padding-bottom: 3px;
     border-bottom: 1px solid currentColor;
     color: var(--nwy-journal-text);
-    font-size: 10px;
+    font-size: var(--nwy-type-label);
     font-weight: 700;
     line-height: 1;
     letter-spacing: 0.08em;
@@ -330,7 +330,7 @@
   #NWY-Journal-{{ section.id }} .nwy-journal__empty > p {
     margin: 0 0 24px;
     color: var(--nwy-journal-muted);
-    font-size: 13px;
+    font-size: 14px;
   }
 
   @media screen and (max-width: 989px) {
@@ -352,11 +352,11 @@
 
     #NWY-Journal-{{ section.id }} .nwy-journal__header {
       display: block;
-      margin-bottom: 34px;
+      margin-bottom: var(--nwy-space-3);
     }
 
     #NWY-Journal-{{ section.id }} .nwy-journal__title {
-      font-size: clamp(42px, 13vw, 66px);
+      font-size: var(--nwy-type-section);
     }
 
     #NWY-Journal-{{ section.id }} .nwy-journal__header-link {

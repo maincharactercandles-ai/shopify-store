@@ -4234,3 +4234,27 @@ product-recommendations:has([data-has-recommendations='false']) {
     font-style: normal;
   }
 }
+/* NWYE visual harmony: shared editorial scale for custom sections */
+:root {
+  --nwy-type-display: clamp(48px, 6vw, 96px);
+  --nwy-type-section: clamp(36px, 4.5vw, 64px);
+  --nwy-type-card: clamp(18px, 1.6vw, 24px);
+  --nwy-type-body: 16px;
+  --nwy-type-label: 11px;
+  --nwy-leading-display: 1;
+  --nwy-leading-body: 1.55;
+  --nwy-tracking-display: -.045em;
+  --nwy-tracking-label: .09em;
+  --nwy-space-2: 16px;
+  --nwy-space-3: 24px;
+  --nwy-space-4: 32px;
+  --nwy-space-6: 48px;
+  --nwy-space-8: 64px;
+}
+@media (max-width: 749px) {
+  :root {
+    --nwy-type-display: clamp(40px, 12vw, 60px);
+    --nwy-type-section: clamp(32px, 10vw, 44px);
+    --nwy-type-card: 18px;
+  }
+}

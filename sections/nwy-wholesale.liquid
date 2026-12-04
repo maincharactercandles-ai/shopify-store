@@ -87,7 +87,7 @@
   }
   #{{ section_id }} .nwy-wholesale__intro { max-width:780px; margin:0 auto; text-align:center; }
   #{{ section_id }} .nwy-wholesale__heading { margin:0; font-family:var(--font-heading-family); font-size:clamp(38px,4vw,58px); font-weight:700; line-height:.98; letter-spacing:-.035em; }
-  #{{ section_id }} .nwy-wholesale__intro-text { max-width:2370px; margin:24px auto 0; font-size:17px; line-height:1.55; }
+  #{{ section_id }} .nwy-wholesale__intro-text { max-width:670px; margin:24px auto 0; font-size:17px; line-height:1.55; }
   #{{ section_id }} .nwy-wholesale__platforms {
    display: flex;
   justify-content: center;
@@ -121,14 +121,14 @@
   @media screen and (max-width:749px) {
     #{{ section_id }} .nwy-wholesale__hero { min-height:360px; }
     #{{ section_id }} .nwy-wholesale__hero-content {
-      width: calc(100% - 40px);
+      width: calc(100% - 32px);
       margin: 0 auto;
       padding: 58px 0;
     }
     #{{ section_id }} .nwy-wholesale__hero-title { font-size:clamp(38px,11vw,54px); }
     #{{ section_id }} .nwy-wholesale__hero-text { margin-top:24px; font-size:16px; }
     #{{ section_id }} .nwy-wholesale__content {
-      width: calc(100% - 40px);
+      width: calc(100% - 32px);
       margin: 0 auto;
       padding: 52px 0 72px;
     }
@@ -147,6 +147,44 @@
     float: none !important;
     inset: auto !important;
     transform: none !important;
+  }
+
+
+  /* NWYE editorial layout — CSS-only override, original Shopify schema preserved */
+  #{{ section_id }} { background:#f8f8f6; }
+  #{{ section_id }} .nwy-wholesale__hero { min-height:300px; }
+  #{{ section_id }} .nwy-wholesale__hero-content { width:min(1080px,calc(100% - 64px)); padding:60px 0; text-align:left; }
+  #{{ section_id }} .nwy-wholesale__hero-title { font-size:clamp(38px,5vw,64px); }
+  #{{ section_id }} .nwy-wholesale__hero-text { max-width:600px; margin:17px 0 0; font-size:clamp(15px,1.3vw,18px); }
+  #{{ section_id }} .nwy-wholesale__content {
+    width:min(1080px,calc(100% - 64px));
+    padding:54px 0 68px;
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    align-items:center;
+    column-gap:46px;
+  }
+  #{{ section_id }} .nwy-wholesale__intro { max-width:none; margin:0; text-align:left; }
+  #{{ section_id }} .nwy-wholesale__heading { font-size:clamp(34px,3.6vw,48px); }
+  #{{ section_id }} .nwy-wholesale__intro-text { max-width:470px; margin:18px 0 0; font-size:16px; }
+  #{{ section_id }} .nwy-wholesale__platforms { width:100%; margin:0; display:block; }
+  #{{ section_id }} .nwy-wholesale__platform-card { width:100%; min-height:260px; padding:30px; }
+  #{{ section_id }} .nwy-wholesale__platform-label { font-size:clamp(34px,4vw,46px); }
+  #{{ section_id }} .nwy-wholesale__facts,
+  #{{ section_id }} .nwy-wholesale__contact { grid-column:1 / -1; }
+  #{{ section_id }} .nwy-wholesale__facts { margin-top:52px; }
+  #{{ section_id }} .nwy-wholesale__contact { margin-top:44px; }
+  @media screen and (max-width:749px) {
+    #{{ section_id }} .nwy-wholesale__hero { min-height:270px; }
+    #{{ section_id }} .nwy-wholesale__hero-content { width:calc(100% - 36px); padding:45px 0; }
+    #{{ section_id }} .nwy-wholesale__hero-title { font-size:clamp(34px,10vw,46px); }
+    #{{ section_id }} .nwy-wholesale__content { width:calc(100% - 36px); grid-template-columns:minmax(0,1fr); padding:38px 0 55px; gap:0; }
+    #{{ section_id }} .nwy-wholesale__platforms { margin-top:27px; }
+    #{{ section_id }} .nwy-wholesale__platform-card { min-height:225px; padding:24px; }
+    #{{ section_id }} .nwy-wholesale__facts,
+    #{{ section_id }} .nwy-wholesale__contact { grid-column:1; }
+    #{{ section_id }} .nwy-wholesale__facts { margin-top:40px; }
+    #{{ section_id }} .nwy-wholesale__contact { margin-top:32px; }
   }
 
 </style>
