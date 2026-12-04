@@ -16,7 +16,7 @@
         "desktop_image": "shopify://shop_images/Bougie_ambree_chez_Merci.png",
         "layout": "full",
         "height_desktop": 540,
-        "height_mobile": 600,
+        "height_mobile": 520,
         "eyebrow": "",
         "heading": "Bold inside.\nUnexpected outside.",
         "text": "<p>Industrial objects transformed into collectible scented candles. Hand-poured in Paris.</p>",
@@ -83,7 +83,7 @@
       "settings": {
         "title": "THE COLLECTION",
         "collection": "shop",
-        "products_count": 3,
+        "products_count": 4,
         "columns": 3,
         "show_view_all": true,
         "view_all_label": "View all"
@@ -108,7 +108,7 @@
         "right_link": "shopify://collections/drop-02",
         "block_height": 420,
         "side_gutter": 0,
-        "max_width": 1600,
+        "max_width": 1200,
         "background_color": "#f6f5f1",
         "text_color": "#ffffff",
         "muted_text_color": "#d8d7d1",
@@ -311,7 +311,7 @@
         "image_radius": 11,
         "padding_top": 44,
         "padding_bottom": 28,
-        "mobile_padding_top": 72,
+        "mobile_padding_top": 40,
         "mobile_padding_bottom": 64
       }
     },
