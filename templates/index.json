@@ -124,7 +124,7 @@
             "horizontal_alignment": "flex-start",
             "vertical_alignment": "center",
             "align_baseline": false,
-            "horizontal_alignment_flex_direction_column": "flex-start",
+            "horizontal_alignment_flex_direction_column": "center",
             "vertical_alignment_flex_direction_column": "center",
             "gap": 12,
             "width": "custom",
@@ -205,11 +205,27 @@
                 "padding-inline-end": 0
               },
               "blocks": {}
+            },
+            "button_AtyHbk": {
+              "type": "button",
+              "name": "t:names.button",
+              "settings": {
+                "label": "Discover the label",
+                "link": "https://www.bdmma.paris/les-prix/le-label-fabrique-a-paris/",
+                "open_in_new_tab": true,
+                "style_class": "link",
+                "width": "custom",
+                "custom_width": 37,
+                "width_mobile": "fit-content",
+                "custom_width_mobile": 100
+              },
+              "blocks": {}
             }
           },
           "block_order": [
             "text_kGpLWF",
-            "text_tdJWdU"
+            "text_tdJWdU",
+            "button_AtyHbk"
           ]
         }
       },
