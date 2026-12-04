@@ -74,10 +74,10 @@
                   | image_url: width: 1800
                   | image_tag:
                     loading: 'lazy',
-                    widths: '420, 640, 900, 1200, 1500, 1800',
+                    widths: '320, 420, 540, 640, 750, 900, 1200, 1500, 1800',
                     sizes: '(min-width: 990px) 50vw, 82vw',
                     class: 'nwy-wild__image',
-                    alt: block.settings.image.alt
+                    alt: block.settings.image.alt | default: block.settings.title | default: ''
                 }}
               {% else %}
                 {{ 'image' | placeholder_svg_tag: 'nwy-wild__placeholder' }}

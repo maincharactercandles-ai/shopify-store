@@ -4,7 +4,7 @@
   assign image_loading = 'lazy'
   assign image_fetchpriority = 'auto'
 
-  if section.index == 1
+  if section.index == 1 or section.index == nil
     assign image_loading = 'eager'
     assign image_fetchpriority = 'high'
   endif
@@ -33,8 +33,11 @@
             <source
               media="(max-width: 749px)"
               srcset="
+                {{ mobile_image | image_url: width: 390 }} 390w,
                 {{ mobile_image | image_url: width: 480 }} 480w,
+                {{ mobile_image | image_url: width: 640 }} 640w,
                 {{ mobile_image | image_url: width: 750 }} 750w,
+                {{ mobile_image | image_url: width: 900 }} 900w,
                 {{ mobile_image | image_url: width: 1000 }} 1000w
               "
               sizes="100vw"
@@ -50,7 +53,7 @@
               sizes: '100vw',
               loading: image_loading,
               fetchpriority: image_fetchpriority,
-              alt: desktop_image.alt | default: section.settings.heading
+              alt: desktop_image.alt | default: ''
           }}
         </picture>
       {% else %}

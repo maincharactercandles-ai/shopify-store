@@ -34,7 +34,7 @@
         <a class="nwye-edit__card" href="{{ product.url }}">
           <div class="nwye-edit__photo">
             {% if product.featured_image %}
-              {{ product.featured_image | image_url: width: 1500 | image_tag: widths: '320, 480, 640, 900, 1200, 1500', sizes: image_sizes, loading: 'lazy' }}
+              {{ product.featured_image | image_url: width: 1500 | image_tag: widths: '240, 320, 400, 480, 640, 800, 900, 1200, 1500', sizes: image_sizes, loading: 'lazy', alt: product.featured_image.alt | default: product.title }}
             {% else %}
               {{ 'product-1' | placeholder_svg_tag }}
             {% endif %}

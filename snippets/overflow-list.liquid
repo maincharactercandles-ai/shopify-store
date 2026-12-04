@@ -29,7 +29,7 @@
   <template shadowrootmode="open">
     {{ 'overflow-list.css' | asset_url | stylesheet_tag }}
 
-    <ul part="list">
+    <ul part="list" role="list">
       <slot></slot>
       <slot
         name="more"
@@ -61,7 +61,7 @@
     </ul>
 
     <div part="overflow">
-      <ul part="overflow-list">
+      <ul part="overflow-list" role="list">
         <slot name="overflow"></slot>
       </ul>
     </div>
