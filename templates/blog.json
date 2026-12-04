@@ -9,6 +9,7 @@
  */
 {
   "sections": {
+    "editorial": {"type":"nwy-journal-editorial","settings":{}},
     "main": {
       "type": "main-blog",
       "blocks": {
@@ -251,6 +252,7 @@
         }
       },
       "name": "t:names.blog_posts_editorial",
+      "disabled": true,
       "settings": {
         "blog": "{{ blog }}",
         "layout_type": "grid",
@@ -272,6 +274,7 @@
     }
   },
   "order": [
+    "editorial",
     "main",
     "featured_blog_posts_xmfGDh"
   ]

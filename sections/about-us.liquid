@@ -1,16 +1,15 @@
 <section class="nwye-concept">
 
   <div class="nwye-concept-hero">
-  <p class="nwye-kicker">THE CONCEPT</p>
+  <p class="nwye-kicker">COLLECTION ARCHIVE / 01—03</p>
 
   <h1>
-    ONE IDEA.<br>
-    DIFFERENT OBJECTS.
+    THE DROPS.
   </h1>
 
   <div class="nwye-concept-hero__bottom">
     <p>
-      A candle is only the beginning.
+      One idea. Different objects. A candle is only the beginning.
     </p>
 
     <p>
@@ -22,7 +21,6 @@
 
   <div class="nwye-collections">
 
-```
 <!-- COLLECTION 01 -->
 <article class="nwye-collection">
 
@@ -31,6 +29,7 @@
 
     <p class="nwye-collection__label">
       DROP 01
+      — ALUMINIUM / AMBER GLASS
     </p>
 
     <h2>
@@ -74,6 +73,7 @@
 
     <p class="nwye-collection__label">
       DROP 02
+      — GLASS / COLOUR / LIGHT
     </p>
 
     <h2>
@@ -140,7 +140,6 @@
   </div>
 
 </article>
-```
 
   </div>
 
@@ -148,7 +147,6 @@
 
   <div class="nwye-concept-manifesto">
 
-```
 <p class="nwye-kicker">
   THE SYSTEM
 </p>
@@ -171,7 +169,6 @@
   </p>
 
 </div>
-```
 
   </div>
 
@@ -179,7 +176,6 @@
 
   <div class="nwye-concept-process">
 
-```
 <p class="nwye-kicker">
   FROM CANDLE TO OBJECT
 </p>
@@ -221,7 +217,6 @@
   </div>
 
 </div>
-```
 
   </div>
 
@@ -641,4 +636,36 @@
 
   }
 
+  .nwye-concept {background:#151515;color:#f6f5f1;padding:clamp(28px,5vw,76px) clamp(16px,3vw,48px) 80px;}
+  .nwye-concept-hero,.nwye-collections,.nwye-concept-manifesto,.nwye-concept-process {max-width:1600px;}
+  .nwye-concept-hero {border-color:#666;padding-bottom:34px;}
+  .nwye-concept-hero h1 {max-width:none;font-size:clamp(52px,12vw,166px);line-height:.9;letter-spacing:-.07em;color:inherit;}
+  .nwye-concept-hero .nwye-kicker {opacity:1;border-top:1px solid #aaa;padding-top:12px;}
+  .nwye-concept-hero__bottom {display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:end;margin-top:26px;}
+  .nwye-concept-hero__bottom p {font-size:clamp(17px,2vw,26px);line-height:1.4;margin:0;max-width:600px;}
+  .nwye-collections {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:32px;}
+  .nwye-collection,.nwye-collection--reverse {display:flex;flex-direction:column;min-height:0;margin:0;background:transparent;color:inherit;border:0;min-width:0;}
+  .nwye-collection__image,.nwye-collection--reverse .nwye-collection__image {order:0;min-height:0;aspect-ratio:4/3;background:#252525;}
+  .nwye-collection__image img {height:100%;min-height:0;aspect-ratio:auto;object-fit:cover;}
+  .nwye-collection__content,.nwye-collection--reverse .nwye-collection__content {order:1;padding:24px 0 32px;flex:1;justify-content:flex-start;}
+  .nwye-collection__number {font-size:clamp(54px,8vw,108px);letter-spacing:-.065em;line-height:.85;margin:0 0 20px;}
+  .nwye-collection__label {opacity:1;letter-spacing:.12em;border-top:1px solid #777;padding-top:12px;margin:0 0 16px;}
+  .nwye-collection h2 {color:inherit;font-size:clamp(35px,5vw,76px);line-height:.94;}
+  .nwye-collection__description {margin-top:18px;font-size:16px;}
+  .nwye-collection__statement {margin-top:18px;font-size:18px;}
+  .nwye-collection .nwye-button {color:inherit;background:transparent;border:1px solid #aaa;margin-top:auto;padding:16px 20px;min-height:48px;align-self:flex-start;transform:translateY(16px);}
+  .nwye-collection .nwye-button:hover {background:#f6f5f1;color:#111;}
+  .nwye-collection--future {grid-column:1/-1;display:grid;grid-template-columns:1fr .65fr;border-top:1px solid #777;min-height:0;margin-top:16px;}
+  .nwye-collection--future .nwye-collection__content {order:0;padding:32px 24px 32px 0;}
+  .nwye-collection--future .nwye-collection__placeholder {min-height:0;aspect-ratio:4/3;border:0;margin-top:24px;align-self:center;}
+  .nwye-collection--future .nwye-collection__placeholder span {font-size:clamp(90px,18vw,220px);}
+  .nwye-concept-manifesto,.nwye-concept-process {border-color:#666;margin-top:54px;padding-top:36px;}
+  .nwye-concept-manifesto h2 {font-size:clamp(34px,5vw,68px);color:inherit;}
+  .nwye-concept-manifesto__grid {margin-top:24px;}
+  .nwye-concept-manifesto .nwye-kicker,.nwye-concept-process .nwye-kicker {opacity:1;}
+  .nwye-process-step {border-color:#777;}
+  .nwye-process-step h3 {color:inherit;}
+  .nwye-concept a:focus-visible {outline:2px solid currentColor;outline-offset:4px;}
+  @media(max-width:749px){.nwye-collections{grid-template-columns:1fr;gap:36px;}.nwye-concept-hero__bottom{grid-template-columns:1fr;gap:12px;}.nwye-collection--future{grid-template-columns:1fr .45fr;}.nwye-collection--future .nwye-collection__placeholder{aspect-ratio:1/1;}.nwye-collection--future .nwye-collection__placeholder span{font-size:70px;}.nwye-collection .nwye-button{width:auto;}.nwye-concept-process__steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px;}}
+  @media(max-width:440px){.nwye-collection--future{grid-template-columns:1fr;}.nwye-collection--future .nwye-collection__placeholder{aspect-ratio:3/1;}.nwye-concept-hero h1{font-size:clamp(46px,12vw,72px);}}
 </style>

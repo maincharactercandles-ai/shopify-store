@@ -1,7 +1,7 @@
 
 
 <div class="section-background color-{{ section.settings.color_scheme }}"></div>
-<div class="section color-{{ section.settings.color_scheme }}">
+<div class="section nwy-article-editorial color-{{ section.settings.color_scheme }}">
   <div
     class="
       spacing-style
@@ -16,6 +16,7 @@
     "
   >
     <header>
+      <a class="nwy-article-back" href="{{ blog.url }}">← THE JOURNAL</a>
       {%- content_for 'block', id: 'blog-post-title', type: 'text' %}
       {%- content_for 'block', id: 'blog-post-details', type: '_blog-post-info-text' %}
     </header>
@@ -64,6 +65,15 @@
 </script>
 
 {% stylesheet %}
+  .nwy-article-editorial .section-content-wrapper {gap:clamp(28px,4vw,56px);}
+  .nwy-article-editorial header {width:100%;max-width:1120px;margin:0 auto;text-align:left;}
+  .nwy-article-editorial header h1 {font-size:clamp(36px,6vw,88px);line-height:1.02;letter-spacing:-.055em;overflow-wrap:anywhere;}
+  .nwy-article-editorial .nwy-article-back {display:inline-block;font-size:12px;font-weight:600;letter-spacing:.1em;text-decoration:none;color:inherit;margin:0 0 24px;padding-bottom:6px;border-bottom:1px solid currentColor;}
+  .nwy-article-editorial .blog-post-featured-image {max-width:1120px;margin:auto;}
+  .nwy-article-editorial .blog-post-content {max-width:740px;font-size:clamp(16px,1.35vw,19px);line-height:1.7;}
+  .nwy-article-editorial .blog-post-content h2 {font-size:clamp(25px,3vw,38px);letter-spacing:-.035em;line-height:1.15;margin-top:1.8em;}
+  .nwy-article-editorial .blog-post-content h3 {font-size:clamp(20px,2.2vw,27px);line-height:1.25;margin-top:1.5em;}
+  .nwy-article-editorial .blog-post-content a {text-underline-offset:3px;}
   .blog-post-comments-container {
     width: 100%;
     max-width: var(--normal-content-width);

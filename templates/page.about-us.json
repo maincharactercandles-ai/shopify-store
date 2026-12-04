@@ -11,15 +11,7 @@
   "sections": {
     "main": {
       "type": "about-us",
-      "custom_css": [
-        ".nwye-concept-hero h1 {line-height: 0.88;}",
-        ".nwye-concept-hero__bottom {margin-top: 50px;}",
-        ".nwye-concept-hero__bottom p:first-child {font-size: 25px;}",
-        ".nwye-concept-hero__bottom p:last-child {font-size: 25px;}",
-        "@media (max-width: 900px) {.nwye-collection h2 {font-size: clamp(44px, 13vw, 68px); }}",
-        ".nwye-collection h2 {font-size: clamp(40px, 5.5vw, 70px);}"
-      ],
-      "name": "THE CONCEPT",
+      "name": "THE DROPS",
       "settings": {}
     }
   },

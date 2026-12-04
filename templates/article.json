@@ -20,7 +20,7 @@
             "text": "<h1>{{ article.title }}</h1>",
             "width": "100%",
             "max_width": "normal",
-            "alignment": "center",
+            "alignment": "left",
             "type_preset": "h2",
             "font": "var(--font-primary--family)",
             "font_size": "",
@@ -47,7 +47,7 @@
             "show_date": true,
             "show_author": false,
             "type_preset": "",
-            "alignment": "center",
+            "alignment": "left",
             "show_alignment": true,
             "padding-block-start": 24,
             "padding-block-end": 0
@@ -56,7 +56,6 @@
         },
         "blog-post-image": {
           "type": "_blog-post-featured-image",
-          "disabled": true,
           "static": true,
           "settings": {
             "image_ratio": "landscape",
@@ -99,7 +98,7 @@
         "heading": "Continue exploring",
         "collection_label": "Current collection",
         "collection_link": "https://notwhatyouexpect.fr/collections/shop",
-        "concept_label": "The Concept",
+        "concept_label": "The Drops",
         "concept_link": "shopify://pages/concept",
         "story_label": "The Story",
         "story_link": "shopify://pages/about"
