@@ -44,6 +44,7 @@
 
     <div class="nwy-wild__grid">
       {% for block in section.blocks %}
+        {% if block.settings.title == "SHOP ALL" %}{% continue %}{% endif %}
         {% liquid
           assign item_class = 'nwy-wild__item nwy-wild__item--' | append: block.settings.size
           assign has_link = false
@@ -88,12 +89,14 @@
                 {{ 'image' | placeholder_svg_tag: 'nwy-wild__placeholder' }}
               {% endif %}
 
+            </div>
               {% if block.settings.title != blank
                 or block.settings.caption != blank
                 or has_link
               %}
                 <div class="nwy-wild__overlay">
                   <div class="nwy-wild__meta">
+                    <span class="nwy-wild__index" aria-hidden="true">{{ forloop.index | prepend: "0" | slice: -2, 2 }} /</span>
                     {% if block.settings.title != blank %}
                       <p class="nwy-wild__item-title">
                         {{ block.settings.title | escape }}
@@ -115,7 +118,6 @@
                   {% endif %}
                 </div>
               {% endif %}
-            </div>
 
           {% if has_link %}
             </a>
@@ -519,6 +521,35 @@
     #{{ section_id }} .nwy-wild__button-arrow {
       transition: none;
     }
+  }
+  #{{ section_id }} .nwy-wild__header { margin-bottom: clamp(24px, 3vw, 44px); align-items: end; }
+  #{{ section_id }} .nwy-wild__description { padding-top: 0; }
+  #{{ section_id }} .nwy-wild__grid { display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); grid-auto-flow: row; gap: clamp(16px,2vw,30px); overflow: visible; }
+  #{{ section_id }} .nwy-wild__item { grid-column: span 6; grid-row: auto; width: auto; min-width: 0; }
+  #{{ section_id }} .nwy-wild__item:first-child { grid-column: span 8; grid-row: span 2; }
+  #{{ section_id }} .nwy-wild__item:nth-child(2),
+  #{{ section_id }} .nwy-wild__item:nth-child(3) { grid-column: span 4; }
+  #{{ section_id }} .nwy-wild__link { display: flex; flex-direction: column; height: 100%; }
+  #{{ section_id }} .nwy-wild__item .nwy-wild__media { height: auto; min-height: 0; aspect-ratio: 4 / 3; }
+  #{{ section_id }} .nwy-wild__item:first-child .nwy-wild__media { flex: 1 1 auto; aspect-ratio: auto; }
+  #{{ section_id }} .nwy-wild__item:first-child .nwy-wild__image { position: absolute; inset: 0; }
+  #{{ section_id }} .nwy-wild__item:nth-child(2) .nwy-wild__media,
+  #{{ section_id }} .nwy-wild__item:nth-child(3) .nwy-wild__media { aspect-ratio: 5 / 4; }
+  #{{ section_id }} .nwy-wild__overlay { position: static; background: none; opacity: 1; color: inherit; padding: 12px 0 0; align-items: flex-start; gap: 8px; }
+  #{{ section_id }} .nwy-wild__meta { display: grid; grid-template-columns: auto 1fr; gap: 4px 8px; transform: none; }
+  #{{ section_id }} .nwy-wild__index { font-size: 11px; line-height: 1.4; grid-row: span 2; }
+  #{{ section_id }} .nwy-wild__item-title { font-size: 11px; line-height: 1.4; }
+  #{{ section_id }} .nwy-wild__caption { font-size: 13px; margin: 0; grid-column: 2; }
+  #{{ section_id }} .nwy-wild__arrow { transform: none; font-size: 15px; }
+  #{{ section_id }} .nwy-wild__link:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+  @media screen and (max-width: 749px) {
+    #{{ section_id }} .nwy-wild__grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 22px 12px; padding: 0; }
+    #{{ section_id }} .nwy-wild__item,
+    #{{ section_id }} .nwy-wild__item:nth-child(n) { grid-column: span 1; grid-row: auto; width: auto; }
+    #{{ section_id }} .nwy-wild__item:first-child { grid-column: span 2; }
+    #{{ section_id }} .nwy-wild__item:first-child .nwy-wild__media { aspect-ratio: 4 / 5; flex: none; }
+    #{{ section_id }} .nwy-wild__item:nth-child(n+2) .nwy-wild__media { aspect-ratio: 4 / 5; }
+    #{{ section_id }} .nwy-wild__footer-text { font-size: 26px; }
   }
 {% endstyle %}
 
