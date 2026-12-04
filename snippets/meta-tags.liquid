@@ -23,10 +23,25 @@
 >
 
 {%- liquid
-  assign og_title = page_title | default: shop.name
+  assign seo_title = page_title | default: shop.name
+  assign seo_description = page_description | default: shop.description
+  if request.page_type == 'index'
+    if request.locale.iso_code == 'en' or request.locale.iso_code == 'fr' or request.locale.iso_code == 'es'
+      assign seo_title = 'nwye_seo.home_title' | t
+      assign seo_description = 'nwye_seo.home_description' | t
+    endif
+  endif
+  assign normalized_title = seo_title | downcase | remove: '.' | strip
+  assign normalized_brand = shop.name | downcase | remove: '.' | strip
+  unless normalized_title contains normalized_brand
+    unless request.page_type == 'index'
+      assign seo_title = seo_title | append: ' – ' | append: shop.name
+    endunless
+  endunless
+  assign og_title = seo_title
   assign og_url = canonical_url | default: request.origin
   assign og_type = 'website'
-  assign og_description = page_description | default: shop.description | default: shop.name
+  assign og_description = seo_description | default: shop.name
 
   if request.page_type == 'product'
     assign og_type = 'product'
@@ -39,7 +54,7 @@
 
 <meta
   property="og:site_name"
-  content="{{ shop.name }}"
+  content="{{ shop.name | escape }}"
 >
 <meta
   property="og:url"
@@ -59,28 +74,37 @@
 >
 
 {%- if page_image -%}
+  {%- liquid
+    assign social_width = page_image.width | at_most: 1200
+    assign social_height = page_image.height | times: social_width | divided_by: page_image.width
+    assign social_image_url = page_image | image_url: width: social_width
+    assign social_prefix = social_image_url | slice: 0, 2
+    if social_prefix == '//'
+      assign social_image_url = social_image_url | prepend: 'https:'
+    endif
+  -%}
   <meta
     property="og:image"
-    content="http:{{ page_image | image_url }}"
+    content="{{ social_image_url | escape }}"
   >
   <meta
     property="og:image:secure_url"
-    content="https:{{ page_image | image_url }}"
+    content="{{ social_image_url | escape }}"
   >
   <meta
     property="og:image:width"
-    content="{{ page_image.width }}"
+    content="{{ social_width }}"
   >
   <meta
     property="og:image:height"
-    content="{{ page_image.height }}"
+    content="{{ social_height }}"
   >
 {%- endif -%}
 
 {%- if request.page_type == 'product' -%}
   <meta
     property="og:price:amount"
-    content="{{ product.price | money_without_currency | strip_html }}"
+    content="{{ product.selected_or_first_available_variant.price | default: product.price | divided_by: 100.0 }}"
   >
   <meta
     property="og:price:currency"
@@ -108,20 +132,19 @@
 >
 
 <title>
-  {{ page_title }}
+  {{ seo_title | escape }}
   {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
-  {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
-  {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+  {%- if current_page != blank and current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
 </title>
 
 <link
   rel="canonical"
-  href="{{ canonical_url }}"
+  href="{{ canonical_url | escape }}"
 >
 
-{% if page_description %}
+{% if seo_description != blank %}
   <meta
     name="description"
-    content="{{ page_description | escape }}"
+    content="{{ seo_description | escape }}"
   >
 {% endif %}

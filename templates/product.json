@@ -518,7 +518,7 @@
           "type": "accordion",
           "settings": {
             "heading": "Shipping & returns",
-            "content": "<p>Free shipping in France. See our shipping and returns policy for full details.</p>"
+            "content": "<p>Free shipping in France. See our <a href=\"/policies/shipping-policy\">shipping policy</a> and <a href=\"/policies/refund-policy\">return policy</a> for full details, or consult our <a href=\"/pages/faq\">frequently asked questions</a>.</p>"
           }
         }
       },

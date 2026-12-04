@@ -400,5 +400,10 @@
       "signup_form_success": "We will send you an email right before we open!",
       "password_link": "Enter using password"
     }
+  },
+  "nwye_seo": {
+    "home_title": "Bougies design fabriquées à Paris | NOT WHAT YOU EXPECT.",
+    "home_description": "Découvrez NOT WHAT YOU EXPECT : des bougies design coulées à la main à Paris, en cire de soja, aux fragrances de Grasse et aux contenants réutilisables.",
+    "hero_alt": "Bougies parfumées et objets design NOT WHAT YOU EXPECT"
   }
 }

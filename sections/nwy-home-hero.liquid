@@ -1,12 +1,17 @@
 {% liquid
   assign desktop_image = section.settings.desktop_image
-  assign mobile_image = section.settings.mobile_image | default: desktop_image
+  assign hero_alt = 'nwye_seo.hero_alt' | t
+  assign mobile_image = section.settings.mobile_image
   assign image_loading = 'lazy'
   assign image_fetchpriority = 'auto'
+  assign image_preload = false
 
   if section.index == 1 or section.index == nil or template.name == 'index'
     assign image_loading = 'eager'
     assign image_fetchpriority = 'high'
+    if template.name == 'index' and section.settings.mobile_image == blank
+      assign image_preload = true
+    endif
   endif
 %}
 
@@ -49,11 +54,12 @@
             | image_url: width: 2600
             | image_tag:
               class: 'nwy-home-hero__image',
-              widths: '750, 1000, 1250, 1500, 1800, 2200, 2600',
+              widths: '390, 480, 640, 750, 900, 1000, 1250, 1500, 1800, 2200, 2600',
               sizes: '100vw',
               loading: image_loading,
               fetchpriority: image_fetchpriority,
-              alt: desktop_image.alt | default: section.settings.heading
+              preload: image_preload,
+              alt: desktop_image.alt | default: hero_alt
           }}
         </picture>
       {% else %}

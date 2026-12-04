@@ -1,0 +1,13 @@
+{% if request.page_type == 'index' %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": {{ shop.url | append: "/#website" | json }},
+  "url": {{ shop.url | json }},
+  "name": {{ shop.name | json }},
+  "alternateName": "NWYE",
+  "publisher": {"@id": {{ shop.url | append: "/#organization" | json }}}
+}
+</script>
+{% endif %}

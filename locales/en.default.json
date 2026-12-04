@@ -400,5 +400,10 @@
       "signup_form_success": "We will send you an email right before we open!",
       "password_link": "Enter using password"
     }
+  },
+  "nwye_seo": {
+    "home_title": "Design Scented Candles Made in Paris | NOT WHAT YOU EXPECT.",
+    "home_description": "Discover NWYE: independent design scented candles hand-poured in Paris with soy wax, fragrances from Grasse and reusable objects.",
+    "hero_alt": "NOT WHAT YOU EXPECT scented candles and design objects"
   }
 }

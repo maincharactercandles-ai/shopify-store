@@ -287,7 +287,9 @@
 <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    "@type": "OnlineStore",
+    "alternateName": "NWYE",
+    "sameAs": ["https://www.instagram.com/notwhatyouexpect.co/", "https://www.tiktok.com/@not.what.you.expe1"],
     "name": {{ shop.name | json }},
     {% if settings.logo %}
       "logo": {{ settings.logo | image_url: width: 500 | prepend: "https:" | json }},

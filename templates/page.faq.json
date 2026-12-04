@@ -110,7 +110,7 @@
             "accordion_row_FRErNk": {
               "type": "_accordion-row",
               "settings": {
-                "heading": "Will it stain?",
+                "heading": "How do I clean my candle vessel?",
                 "open_by_default": false,
                 "icon": "none",
                 "width": 20
@@ -119,7 +119,7 @@
                 "text_GDXUXJ": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>Soy wax is water-soluble. Easy to clean with warm soapy water.</p>",
+                    "text": "<p>Allow the vessel to cool completely. Remove the remaining wax carefully, then clean according to our <a href=\"/pages/care-guide\">care guide</a>. Avoid pouring melted wax down the drain.</p>",
                     "width": "100%",
                     "max_width": "none",
                     "alignment": "left",
@@ -201,7 +201,7 @@
                   "type": "text",
                   "name": "t:names.text",
                   "settings": {
-                    "text": "<p>Unused, unopened items within 14 days. Contact: <a href=\"mailto:contact@notwhatyouexpect.fr\">contact@notwhatyouexpect.fr</a>.</p>",
+                    "text": "<p>See our <a href=\"/policies/refund-policy\">return and refund policy</a> for eligibility, deadlines and instructions. For questions, contact <a href=\"mailto:contact@notwhatyouexpect.fr\">contact@notwhatyouexpect.fr</a>.</p>",
                     "width": "100%",
                     "max_width": "none",
                     "alignment": "left",
@@ -240,7 +240,7 @@
                 "text_rEbPGw": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>Our scented candles are hand-poured in Paris. Discover <a href=\"/pages/about\">our story</a> and the design behind each object.</p>",
+                    "text": "<p>NOT WHAT YOU EXPECT (NWYE) is an independent Parisian brand. Our scented candles are hand-poured in Paris in small batches using soy wax. Discover <a href=\"/pages/about\">our story</a>.</p>",
                     "width": "100%",
                     "max_width": "none",
                     "alignment": "left",
@@ -279,7 +279,7 @@
                 "text_rEbPGw": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>The City of Paris awarded the Fabriqué à Paris 2027 label to the collection submitted by NOT WHAT YOU EXPECT. <a href=\"/blogs/blog/fabrique-a-paris-2027-made-in-paris-candles\">Read about the recognition</a>.</p>",
+                    "text": "<p>The Fabriqué à Paris 2027 label was awarded to the collection submitted by NWYE. Discover <a href=\"/blogs/blog/fabrique-a-paris-2027-made-in-paris-candles\">our recognition</a> and the <a href=\"https://www.bdmma.paris/les-prix/le-label-fabrique-a-paris/\">official label programme</a>.</p>",
                     "width": "100%",
                     "max_width": "none",
                     "alignment": "left",
@@ -318,7 +318,7 @@
                 "text_rEbPGw": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>We use fragrances from Grasse, France. Explore our scent profiles on <a href=\"/pages/find-your-object\">Find Your Object</a>.</p>",
+                    "text": "<p>NWYE uses fragrances from Grasse, France. Discover the top, heart and base notes of the six objects in our <a href=\"/collections/shop\">collection and fragrance comparison</a>, or try <a href=\"/pages/find-your-object\">Find Your Object</a>.</p>",
                     "width": "100%",
                     "max_width": "none",
                     "alignment": "left",
@@ -422,6 +422,123 @@
               "block_order": [
                 "text_rEbPGw"
               ]
+            },
+            "accordion_row_nwy_merci": {
+              "type": "_accordion-row",
+              "settings": {
+                "heading": "Where can I find NWYE candles in Paris?",
+                "open_by_default": false,
+                "icon": "none",
+                "width": 20
+              },
+              "blocks": {
+                "text_nwy_merci": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>A selection of NWYE scented candles is listed by Merci Paris, including <a href=\"https://merci-merci.com/products/not-what-you-expect-bougie-obj-01-watch-me-glow-1609990\">OBJECT 01 – Watch Me Glow</a>. You can also explore our <a href=\"/collections/shop\">online collection</a>. Check the retailer for current availability.</p>",
+                    "width": "100%",
+                    "max_width": "none",
+                    "alignment": "left",
+                    "type_preset": "rte",
+                    "font": "var(--font-body--family)",
+                    "font_size": "",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "color": "var(--color-foreground)",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_nwy_merci"
+              ]
+            },
+            "accordion_row_nwy_design": {
+              "type": "_accordion-row",
+              "settings": {
+                "heading": "What makes NWYE candles different?",
+                "open_by_default": false,
+                "icon": "none",
+                "width": 20
+              },
+              "blocks": {
+                "text_nwy_design": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>NWYE turns familiar industrial forms and sculptural glass into scented objects. Each vessel is designed to be kept and reused after the wax is gone. Explore <a href=\"/pages/concept\">the concept</a> and <a href=\"/pages/after-the-burn\">After the Burn</a>.</p>",
+                    "width": "100%",
+                    "max_width": "none",
+                    "alignment": "left",
+                    "type_preset": "rte",
+                    "font": "var(--font-body--family)",
+                    "font_size": "",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "color": "var(--color-foreground)",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_nwy_design"
+              ]
+            },
+            "accordion_row_nwy_shipping": {
+              "type": "_accordion-row",
+              "settings": {
+                "heading": "Do you offer delivery in France?",
+                "open_by_default": false,
+                "icon": "none",
+                "width": 20
+              },
+              "blocks": {
+                "text_nwy_shipping": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>NWYE offers free shipping in France as advertised on the site. For delivery times, other destinations and conditions, see the <a href=\"/policies/shipping-policy\">shipping policy</a>.</p>",
+                    "width": "100%",
+                    "max_width": "none",
+                    "alignment": "left",
+                    "type_preset": "rte",
+                    "font": "var(--font-body--family)",
+                    "font_size": "",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "color": "var(--color-foreground)",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_nwy_shipping"
+              ]
             }
           },
           "block_order": [
@@ -433,7 +550,10 @@
             "accordion_row_nwy_label",
             "accordion_row_nwy_fragrance",
             "accordion_row_nwy_reuse",
-            "accordion_row_nwy_retail"
+            "accordion_row_nwy_retail",
+            "accordion_row_nwy_merci",
+            "accordion_row_nwy_design",
+            "accordion_row_nwy_shipping"
           ]
         }
       },
