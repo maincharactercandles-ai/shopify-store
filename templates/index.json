@@ -79,6 +79,7 @@
     },
     "divider_MjJEye": {
       "type": "divider",
+      "disabled": true,
       "name": "t:names.divider_section",
       "settings": {
         "color_scheme": "",
@@ -123,7 +124,7 @@
         "title": "THE COLLECTION",
         "collection": "shop",
         "products_count": 4,
-        "columns": 3,
+        "columns": 4,
         "show_view_all": true,
         "view_all_label": "View all"
       }
