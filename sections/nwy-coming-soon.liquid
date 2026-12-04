@@ -128,7 +128,7 @@
                       <span class="nwy-coming-card__veil" aria-hidden="true"></span>
                     {% endif %}
 
-                    {% if section.settings.badge_text != blank %}
+                    {% if product.available == false %}<span class="nwy-coming-card__badge">{{ "products.product.sold_out" | t }}</span>{% elsif section.settings.badge_text != blank %}
                       <span class="nwy-coming-card__badge">
                         {{ section.settings.badge_text | escape }}
                       </span>
@@ -143,6 +143,7 @@
                     {% endif %}
 
                     <h3 class="nwy-coming-card__title">{{ product.title | escape }}</h3>
+                    {% unless product.available %}<p class="nwy-coming-card__object">{{ "products.product.sold_out" | t }}</p>{% endunless %}
 
                     {% if section.settings.show_description %}
                       {% assign short_description = product.metafields.custom.short_description.value | default: product.description %}

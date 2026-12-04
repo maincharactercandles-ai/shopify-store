@@ -107,6 +107,7 @@
                 <div class="nwy-object-index__card-copy">
                   {% if object_title != blank %}
                     <h2 class="nwy-object-index__card-title">{{ object_title }}</h2>
+                    {% if index_product != blank and index_product.available == false %}<p class="nwy-object-index__subtitle" style="text-transform: uppercase; font-weight: 600;">{{ 'products.product.sold_out' | t }}</p>{% endif %}
                   {% endif %}
 
                   {% if object_subtitle != blank %}

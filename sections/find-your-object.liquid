@@ -418,6 +418,7 @@
 
             <div class="fyo-product-title">
               {{ block.settings.scent_name }}
+              {% unless product.available %}<span style="display:block; text-transform:uppercase; font-weight:600; margin-top:4px;">{{ 'products.product.sold_out' | t }}</span>{% endunless %}
             </div>
 
           </a>

@@ -73,11 +73,18 @@
   content="{{ og_description | escape }}"
 >
 
-{%- if page_image -%}
+{%- liquid
+  assign social_image = page_image
+  if request.page_type == 'product' and social_image == blank
+    assign social_image = product.featured_image
+  endif
+-%}
+{%- if social_image != blank -%}
   {%- liquid
-    assign social_width = page_image.width | at_most: 1200
-    assign social_height = page_image.height | times: social_width | divided_by: page_image.width
-    assign social_image_url = page_image | image_url: width: social_width
+    assign social_width = social_image.width | at_most: 1200
+    assign social_height = social_image.height | times: social_width | divided_by: social_image.width
+    assign social_image_url = social_image | image_url: width: social_width
+    assign social_image_alt = social_image.alt | default: og_title
     assign social_prefix = social_image_url | slice: 0, 2
     if social_prefix == '//'
       assign social_image_url = social_image_url | prepend: 'https:'
@@ -99,17 +106,21 @@
     property="og:image:height"
     content="{{ social_height }}"
   >
+  <meta property="og:image:alt" content="{{ social_image_alt | escape }}">
+  <meta name="twitter:image" content="{{ social_image_url | escape }}">
+  <meta name="twitter:image:alt" content="{{ social_image_alt | escape }}">
 {%- endif -%}
 
 {%- if request.page_type == 'product' -%}
-  <meta
-    property="og:price:amount"
-    content="{{ product.selected_or_first_available_variant.price | default: product.price | divided_by: 100.0 }}"
-  >
-  <meta
-    property="og:price:currency"
-    content="{{ cart.currency.iso_code }}"
-  >
+  {%- liquid
+    assign social_variant = product.selected_or_first_available_variant
+    assign social_price = social_variant.price | default: product.price | divided_by: 100.0
+    assign social_currency = cart.currency.iso_code | default: shop.currency
+  -%}
+  <meta property="og:price:amount" content="{{ social_price }}">
+  <meta property="og:price:currency" content="{{ social_currency | escape }}">
+  <meta property="product:price:amount" content="{{ social_price }}">
+  <meta property="product:price:currency" content="{{ social_currency | escape }}">
 {%- endif -%}
 
 {%- if settings.social_twitter_link != blank -%}

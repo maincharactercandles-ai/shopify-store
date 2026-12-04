@@ -47,6 +47,11 @@
         {% liquid
           assign item_class = 'nwy-wild__item nwy-wild__item--' | append: block.settings.size
           assign has_link = false
+          assign linked_product = blank
+          if block.settings.link contains "/products/"
+            assign linked_handle = block.settings.link | split: "/products/" | last | split: "?" | first | split: "#" | first
+            assign linked_product = all_products[linked_handle]
+          endif
 
           if block.settings.link != blank
             assign has_link = true
@@ -92,6 +97,7 @@
                     {% if block.settings.title != blank %}
                       <p class="nwy-wild__item-title">
                         {{ block.settings.title | escape }}
+                        {% if linked_product != blank and linked_product.available == false %}<span class="nwy-wild__caption" style="display:block;text-transform:uppercase;">{{ 'products.product.sold_out' | t }}</span>{% endif %}
                       </p>
                     {% endif %}
 
