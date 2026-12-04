@@ -155,6 +155,7 @@
     },
     "hero_mh839J": {
       "type": "hero",
+      "disabled": true,
       "name": "t:names.hero",
       "settings": {
         "media_type_1": "image",
@@ -323,7 +324,6 @@
       "disabled": true,
       "name": "NWY — Double CTA",
       "settings": {
-        "left_image": "shopify://shop_images/drop-01-industrial-objects-full-set-7964669.png",
         "left_eyebrow": "DROP 01",
         "left_title": "AVAILABLE NOW.",
         "left_text": "<p>Industrial Objects are available now.</p>",
@@ -477,12 +477,27 @@
         "padding-block-start": 0,
         "padding-block-end": 32
       }
+    },
+    "divider_BBc3ip": {
+      "type": "divider",
+      "name": "t:names.divider_section",
+      "settings": {
+        "color_scheme": "",
+        "section_width": "full-width",
+        "thickness": 1,
+        "corner_radius": "square",
+        "width_percent": 100,
+        "alignment_horizontal": "center",
+        "padding-block-start": 16,
+        "padding-block-end": 16
+      }
     }
   },
   "order": [
     "slideshow_TqWa3H",
     "nwy_drop_JDJXgW",
     "hero_mh839J",
+    "divider_BBc3ip",
     "nwy_drop_GTxfQr",
     "hero_z6m4Xe",
     "nwy_process_YCMkKG",
