@@ -3,8 +3,11 @@
   assign desktop_widths = '750,1000,1250,1500,1800,2200,2600' | split: ','
   assign mobile_widths = '480,640,750,900,1040,1200,1500' | split: ','
   assign mobile_asset = mobile_image | default: desktop_image
+  assign image_quality = 78
+  assign square_max = desktop_image.width | at_most: desktop_image.height | at_most: 1200
+  assign wide_max = desktop_image.height | times: 3 | divided_by: 2 | at_most: desktop_image.width | at_most: 1500
   assign use_center_crop = false
-  if mobile_image == blank and desktop_image.width >= 1800 and desktop_image.height >= 1200 and desktop_image.aspect_ratio >= 1.5
+  if mobile_image == blank and desktop_image.width >= 1600 and desktop_image.height >= 800 and desktop_image.aspect_ratio >= 1.5
     assign use_center_crop = true
   endif
   assign fallback_width = 1500 | at_most: desktop_image.width
@@ -12,33 +15,35 @@
 {%- capture desktop_set -%}
   {%- for candidate in desktop_widths -%}
     {%- assign w = candidate | plus: 0 -%}
-    {%- if w < desktop_image.width and w < 2600 -%}{{ desktop_image | image_url: width: w }} {{ w }}w, {% endif -%}
+    {%- if w < desktop_image.width and w < 2600 -%}{{ desktop_image | image_url: width: w, quality: image_quality }} {{ w }}w, {% endif -%}
   {%- endfor -%}
   {%- assign max_width = desktop_image.width | at_most: 2600 -%}
-  {{ desktop_image | image_url: width: max_width }} {{ max_width }}w
+  {{ desktop_image | image_url: width: max_width, quality: image_quality }} {{ max_width }}w
 {%- endcapture -%}
 {%- capture narrow_set -%}
   {%- for candidate in mobile_widths -%}
     {%- assign w = candidate | plus: 0 -%}
     {%- if use_center_crop -%}
-      {%- if w < 1200 -%}{{ desktop_image | image_url: width: w, height: w, crop: 'center' }} {{ w }}w, {% endif -%}
+      {%- if w < square_max -%}{{ desktop_image | image_url: width: w, height: w, crop: 'center', quality: image_quality }} {{ w }}w, {% endif -%}
     {%- elsif w < mobile_asset.width and w < 1500 -%}
-      {{ mobile_asset | image_url: width: w }} {{ w }}w,
+      {{ mobile_asset | image_url: width: w, quality: image_quality }} {{ w }}w,
     {%- endif -%}
   {%- endfor -%}
   {%- if use_center_crop -%}
-    {{ desktop_image | image_url: width: 1200, height: 1200, crop: 'center' }} 1200w
+    {{ desktop_image | image_url: width: square_max, height: square_max, crop: 'center', quality: image_quality }} {{ square_max }}w
   {%- else -%}
     {%- assign mobile_max = mobile_asset.width | at_most: 1500 -%}
-    {{ mobile_asset | image_url: width: mobile_max }} {{ mobile_max }}w
+    {{ mobile_asset | image_url: width: mobile_max, quality: image_quality }} {{ mobile_max }}w
   {%- endif -%}
 {%- endcapture -%}
 {%- capture wide_mobile_set -%}
   {%- for candidate in mobile_widths -%}
     {%- assign w = candidate | plus: 0 -%}
     {%- assign h = w | times: 2 | divided_by: 3 -%}
-    {{ desktop_image | image_url: width: w, height: h, crop: 'center' }} {{ w }}w{% unless forloop.last %}, {% endunless %}
+    {%- if w < wide_max -%}{{ desktop_image | image_url: width: w, height: h, crop: 'center', quality: image_quality }} {{ w }}w, {% endif -%}
   {%- endfor -%}
+  {%- assign wide_height = wide_max | times: 2 | divided_by: 3 -%}
+  {{ desktop_image | image_url: width: wide_max, height: wide_height, crop: 'center', quality: image_quality }} {{ wide_max }}w
 {%- endcapture -%}
 {%- if use_center_crop -%}
   <link rel="preload" as="image" media="(max-width: 520px)" imagesrcset="{{ narrow_set | strip | escape }}" imagesizes="100vw" fetchpriority="high">
@@ -54,5 +59,5 @@
   {% else %}
     <source media="(max-width: 749px)" srcset="{{ narrow_set | strip | escape }}" sizes="100vw">
   {% endif %}
-  <img src="{{ desktop_image | image_url: width: fallback_width | escape }}" srcset="{{ desktop_set | strip | escape }}" sizes="100vw" width="{{ desktop_image.width }}" height="{{ desktop_image.height }}" class="nwy-home-hero__image" loading="eager" fetchpriority="high" alt="{{ hero_alt_text | escape }}">
+  <img src="{{ desktop_image | image_url: width: fallback_width, quality: image_quality | escape }}" srcset="{{ desktop_set | strip | escape }}" sizes="100vw" width="{{ desktop_image.width }}" height="{{ desktop_image.height }}" class="nwy-home-hero__image" loading="eager" fetchpriority="high" alt="{{ hero_alt_text | escape }}">
 </picture>
