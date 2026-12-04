@@ -225,21 +225,6 @@
         "padding-block-end": 0
       }
     },
-    "divider_iGfnQP": {
-      "type": "divider",
-      "disabled": true,
-      "name": "t:names.divider_section",
-      "settings": {
-        "color_scheme": "",
-        "section_width": "full-width",
-        "thickness": 1,
-        "corner_radius": "square",
-        "width_percent": 100,
-        "alignment_horizontal": "center",
-        "padding-block-start": 16,
-        "padding-block-end": 16
-      }
-    },
     "nwye_into_the_wild_4Xth6i": {
       "type": "nwye-into-the-wild",
       "blocks": {
@@ -330,6 +315,20 @@
         "mobile_padding_bottom": 64
       }
     },
+    "divider_iGfnQP": {
+      "type": "divider",
+      "name": "t:names.divider_section",
+      "settings": {
+        "color_scheme": "",
+        "section_width": "full-width",
+        "thickness": 1,
+        "corner_radius": "square",
+        "width_percent": 100,
+        "alignment_horizontal": "center",
+        "padding-block-start": 16,
+        "padding-block-end": 16
+      }
+    },
     "reviews_storelocator_nkmPTE": {
       "type": "reviews_storelocator",
       "name": "NWYE — Stores & Reviews",
@@ -382,8 +381,8 @@
     "nwy_process_73MqMA",
     "divider_MjJEye",
     "custom_liquid_we6d7m",
-    "divider_iGfnQP",
     "nwye_into_the_wild_4Xth6i",
+    "divider_iGfnQP",
     "reviews_storelocator_nkmPTE",
     "nwy_journal_KDWWTF"
   ]
