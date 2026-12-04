@@ -87,7 +87,7 @@
             "link": "",
             "image_ratio": "adapt",
             "width": "custom",
-            "custom_width": 52,
+            "custom_width": 29,
             "width_mobile": "fit-content",
             "custom_width_mobile": 100,
             "height": "fit",
@@ -146,7 +146,7 @@
               "name": "t:names.heading",
               "settings": {
                 "text": "<h1><strong>Proudly made in Paris.</strong></h1>",
-                "width": "fit-content",
+                "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
                 "type_preset": "h2",
