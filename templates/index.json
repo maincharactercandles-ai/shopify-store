@@ -91,6 +91,17 @@
         "padding-block-end": 16
       }
     },
+    "custom_liquid_iX3Eta": {
+      "type": "custom-liquid",
+      "name": "t:names.custom_liquid",
+      "settings": {
+        "custom_liquid": "<style>\n  .nwy-fap {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    gap: 64px;\n    max-width: 1440px;\n    margin: 0 auto;\n    padding: 40px 6%;\n  }\n\n  .nwy-fap__logo {\n    width: 210px;\n    flex-shrink: 0;\n  }\n\n  .nwy-fap__logo img {\n    width: 100%;\n    height: auto;\n    display: block;\n  }\n\n  .nwy-fap__content {\n    max-width: 740px;\n  }\n\n  .nwy-fap__eyebrow {\n    font-size: 10px;\n    text-transform: uppercase;\n    letter-spacing: 0.18em;\n    margin: 0 0 12px;\n    opacity: 0.65;\n  }\n\n  .nwy-fap h2 {\n    font-size: clamp(26px, 3vw, 40px);\n    font-weight: 600;\n    letter-spacing: -0.045em;\n    line-height: 1.1;\n    margin: 0 0 14px;\n  }\n\n  .nwy-fap__description {\n    font-size: 15px;\n    line-height: 1.6;\n    margin: 0 0 16px;\n  }\n\n  .nwy-fap__link {\n    display: inline-block;\n    font-size: 11px;\n    font-weight: 600;\n    text-transform: uppercase;\n    letter-spacing: 0.1em;\n    color: inherit;\n    text-decoration: none;\n    border-bottom: 1px solid currentColor;\n    padding-bottom: 4px;\n    transition: opacity 0.2s ease;\n  }\n\n  .nwy-fap__link:hover {\n    opacity: 0.55;\n  }\n\n  @media screen and (max-width: 749px) {\n    .nwy-fap {\n      flex-direction: column;\n      align-items: flex-start;\n      gap: 24px;\n      padding: 32px 24px;\n    }\n\n    .nwy-fap__logo {\n      width: 110px;\n    }\n\n    .nwy-fap h2 {\n      font-size: 30px;\n    }\n\n    .nwy-fap__description {\n      font-size: 14px;\n    }\n  }\n</style>\n\n<section class=\"nwy-fap\">\n  <div class=\"nwy-fap__logo\">\n    <img\nsrc=\"https://cdn.shopify.com/s/files/1/0940/6791/7178/files/FAP_LOGO_2027-fond-noir.jpg?v=1796355634\"\n      alt=\"Fabriqué à Paris 2027 — Ville de Paris\"\n      width=\"504\"\n      height=\"406\"\n      loading=\"lazy\"\n    >\n  </div>\n\n  <div class=\"nwy-fap__content\">\n    <p class=\"nwy-fap__eyebrow\">PARISIAN CRAFTSMANSHIP — 2027 EDITION\n    </p>\n\n    <h2>Proudly made in Paris.</h2>\n\n    <p class=\"nwy-fap__description\">\n      Awarded the <em>Fabriqué à Paris 2027</em> label\n      by the City of Paris, our recognised collection\n      embodies local craftsmanship, creative independence\n      and thoughtful design.\n    </p>\n\n    <a\n      class=\"nwy-fap__link\"\n      href=\"https://www.bdmma.paris/les-prix/le-label-fabrique-a-paris/\"\n      target=\"_blank\"\n      rel=\"noopener noreferrer\"\n    >\n      Discover the label ↗\n    </a>\n  </div>\n</section>",
+        "color_scheme": "",
+        "section_width": "page-width",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
     "divider_7VDWWi": {
       "type": "divider",
       "name": "t:names.divider_section",
@@ -226,17 +237,6 @@
         "card_background": "#e8e6e0",
         "padding_top": 56,
         "padding_bottom": 0
-      }
-    },
-    "custom_liquid_iX3Eta": {
-      "type": "custom-liquid",
-      "name": "t:names.custom_liquid",
-      "settings": {
-        "custom_liquid": "<style>\n  .nwy-fap {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    gap: 64px;\n    max-width: 1440px;\n    margin: 0 auto;\n    padding: 40px 6%;\n  }\n\n  .nwy-fap__logo {\n    width: 155px;\n    flex-shrink: 0;\n  }\n\n  .nwy-fap__logo img {\n    width: 100%;\n    height: auto;\n    display: block;\n  }\n\n  .nwy-fap__content {\n    max-width: 740px;\n  }\n\n  .nwy-fap__eyebrow {\n    font-size: 10px;\n    text-transform: uppercase;\n    letter-spacing: 0.18em;\n    margin: 0 0 12px;\n    opacity: 0.65;\n  }\n\n  .nwy-fap h2 {\n    font-size: clamp(26px, 3vw, 40px);\n    font-weight: 600;\n    letter-spacing: -0.045em;\n    line-height: 1.1;\n    margin: 0 0 14px;\n  }\n\n  .nwy-fap__description {\n    font-size: 15px;\n    line-height: 1.6;\n    margin: 0 0 16px;\n  }\n\n  .nwy-fap__link {\n    display: inline-block;\n    font-size: 11px;\n    font-weight: 600;\n    text-transform: uppercase;\n    letter-spacing: 0.1em;\n    color: inherit;\n    text-decoration: none;\n    border-bottom: 1px solid currentColor;\n    padding-bottom: 4px;\n    transition: opacity 0.2s ease;\n  }\n\n  .nwy-fap__link:hover {\n    opacity: 0.55;\n  }\n\n  @media screen and (max-width: 749px) {\n    .nwy-fap {\n      flex-direction: column;\n      align-items: flex-start;\n      gap: 24px;\n      padding: 32px 24px;\n    }\n\n    .nwy-fap__logo {\n      width: 110px;\n    }\n\n    .nwy-fap h2 {\n      font-size: 30px;\n    }\n\n    .nwy-fap__description {\n      font-size: 14px;\n    }\n  }\n</style>\n\n<section class=\"nwy-fap\">\n  <div class=\"nwy-fap__logo\">\n    <img\nsrc=\"https://cdn.shopify.com/s/files/1/0940/6791/7178/files/FAP_LOGO_2027-fond-noir.jpg?v=1796355634\"\n      alt=\"Fabriqué à Paris 2027 — Ville de Paris\"\n      width=\"504\"\n      height=\"406\"\n      loading=\"lazy\"\n    >\n  </div>\n\n  <div class=\"nwy-fap__content\">\n    <p class=\"nwy-fap__eyebrow\">\n      Parisian craftsmanship — Est. 2027\n    </p>\n\n    <h2>Proudly made in Paris.</h2>\n\n    <p class=\"nwy-fap__description\">\n      Awarded the <em>Fabriqué à Paris 2027</em> label\n      by the City of Paris, our recognised collection\n      embodies local craftsmanship, creative independence\n      and thoughtful design.\n    </p>\n\n    <a\n      class=\"nwy-fap__link\"\n      href=\"https://www.bdmma.paris/les-prix/le-label-fabrique-a-paris/\"\n      target=\"_blank\"\n      rel=\"noopener noreferrer\"\n    >\n      Discover the label ↗\n    </a>\n  </div>\n</section>",
-        "color_scheme": "",
-        "section_width": "page-width",
-        "padding-block-start": 0,
-        "padding-block-end": 0
       }
     },
     "divider_NmbJF8": {
