@@ -519,7 +519,7 @@
                             class="menu-drawer__featured-content menu-drawer__featured-content--childlist"
                             style="--menu-drawer-animation-index: {{ linklist.links.size | plus: 1 }};"
                           >
-                            <ul class="menu-drawer__featured-content-list list-unstyled">
+                            <ul class="menu-drawer__featured-content-list list-unstyled" role="list">
                               {% if featured_collections.size > 0 %}
                                 {%- for collection in featured_collections limit: max_featured_items -%}
                                   <li class="menu-drawer__featured-content-list-item menu-drawer__featured-content-list-item--collection">
@@ -726,7 +726,7 @@
           class="menu-drawer__featured-content"
           style="--menu-drawer-animation-index: {{ linklist.links.size | plus: 1 }};"
         >
-          <ul class="menu-drawer__featured-content-list menu-drawer__animated-element list-unstyled">
+          <ul class="menu-drawer__featured-content-list menu-drawer__animated-element list-unstyled" role="list">
             {% if top_level_featured_collections.size > 0 %}
               {%- for collection in top_level_featured_collections limit: max_featured_items -%}
                 <li class="menu-drawer__featured-content-list-item menu-drawer__featured-content-list-item--collection">

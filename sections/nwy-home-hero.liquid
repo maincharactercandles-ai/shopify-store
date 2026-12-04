@@ -4,7 +4,7 @@
   assign image_loading = 'lazy'
   assign image_fetchpriority = 'auto'
 
-  if section.index == 1 or section.index == nil
+  if section.index == 1 or section.index == nil or template.name == 'index'
     assign image_loading = 'eager'
     assign image_fetchpriority = 'high'
   endif
@@ -53,7 +53,7 @@
               sizes: '100vw',
               loading: image_loading,
               fetchpriority: image_fetchpriority,
-              alt: desktop_image.alt | default: ''
+              alt: desktop_image.alt | default: section.settings.heading
           }}
         </picture>
       {% else %}
