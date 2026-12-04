@@ -22,14 +22,9 @@
     <div class="nwy-split-cta__grid">
       <article class="nwy-split-cta__panel nwy-split-cta__panel--left">
         {% if section.settings.left_image != blank %}
-          {% liquid
-            assign left_image_url = section.settings.left_image | image_url: width: 1800
-            if template.name == 'index' and section.settings.left_image.src contains 'OBJECT-01-Citrus-Ambre-Scented-Candle-5'
-              assign left_image_url = section.settings.left_image | image_url: width: 1800, quality: 78
-            endif
-          %}
           {{
-            left_image_url
+            section.settings.left_image
+            | image_url: width: 1800
             | image_tag:
               class: 'nwy-split-cta__image',
               widths: '390, 540, 600, 750, 900, 1200, 1500, 1800',

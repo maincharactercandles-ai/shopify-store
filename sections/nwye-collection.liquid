@@ -34,15 +34,7 @@
         <a class="nwye-edit__card" href="{{ product.url }}">
           <div class="nwye-edit__photo">
             {% if product.featured_image %}
-              {% liquid
-                assign card_image_url = product.featured_image | image_url: width: 1500
-                if template.name == 'index'
-                  if product.handle == 'object-05-oriental-night-scented-candle' or product.handle == 'object-06-peach-musk-scented-candle'
-                    assign card_image_url = product.featured_image | image_url: width: 1500, quality: 78
-                  endif
-                endif
-              %}
-              {{ card_image_url | image_tag: widths: '240, 320, 400, 480, 640, 800, 900, 1200, 1500', sizes: image_sizes, loading: 'lazy', alt: product.featured_image.alt | default: product.title }}
+              {{ product.featured_image | image_url: width: 1500 | image_tag: widths: '240, 320, 400, 480, 640, 800, 900, 1200, 1500', sizes: image_sizes, loading: 'lazy', alt: product.featured_image.alt | default: product.title }}
             {% else %}
               {{ 'product-1' | placeholder_svg_tag }}
             {% endif %}
