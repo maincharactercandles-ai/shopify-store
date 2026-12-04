@@ -227,13 +227,213 @@
               "block_order": [
                 "text_khjpfW"
               ]
+            },
+            "accordion_row_nwy_made": {
+              "type": "_accordion-row",
+              "settings": {
+                "heading": "Where are NWYE candles made?",
+                "open_by_default": false,
+                "icon": "none",
+                "width": 20
+              },
+              "blocks": {
+                "text_rEbPGw": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Our scented candles are hand-poured in Paris. Discover <a href=\"/pages/about\">our story</a> and the design behind each object.</p>",
+                    "width": "100%",
+                    "max_width": "none",
+                    "alignment": "left",
+                    "type_preset": "rte",
+                    "font": "var(--font-body--family)",
+                    "font_size": "",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "color": "var(--color-foreground)",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_rEbPGw"
+              ]
+            },
+            "accordion_row_nwy_label": {
+              "type": "_accordion-row",
+              "settings": {
+                "heading": "What is the Fabriqué à Paris label?",
+                "open_by_default": false,
+                "icon": "none",
+                "width": 20
+              },
+              "blocks": {
+                "text_rEbPGw": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>The City of Paris awarded the Fabriqué à Paris 2027 label to the collection submitted by NOT WHAT YOU EXPECT. <a href=\"/blogs/blog/fabrique-a-paris-2027-made-in-paris-candles\">Read about the recognition</a>.</p>",
+                    "width": "100%",
+                    "max_width": "none",
+                    "alignment": "left",
+                    "type_preset": "rte",
+                    "font": "var(--font-body--family)",
+                    "font_size": "",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "color": "var(--color-foreground)",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_rEbPGw"
+              ]
+            },
+            "accordion_row_nwy_fragrance": {
+              "type": "_accordion-row",
+              "settings": {
+                "heading": "Where do NWYE fragrances come from?",
+                "open_by_default": false,
+                "icon": "none",
+                "width": 20
+              },
+              "blocks": {
+                "text_rEbPGw": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>We use fragrances from Grasse, France. Explore our scent profiles on <a href=\"/pages/find-your-object\">Find Your Object</a>.</p>",
+                    "width": "100%",
+                    "max_width": "none",
+                    "alignment": "left",
+                    "type_preset": "rte",
+                    "font": "var(--font-body--family)",
+                    "font_size": "",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "color": "var(--color-foreground)",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_rEbPGw"
+              ]
+            },
+            "accordion_row_nwy_reuse": {
+              "type": "_accordion-row",
+              "settings": {
+                "heading": "Can I reuse my candle vessel?",
+                "open_by_default": false,
+                "icon": "none",
+                "width": 20
+              },
+              "blocks": {
+                "text_rEbPGw": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Yes. Once the candle has finished and the vessel has cooled, clean out the remaining wax and reuse the container for everyday objects. See <a href=\"/pages/after-the-burn\">After the Burn</a>.</p>",
+                    "width": "100%",
+                    "max_width": "none",
+                    "alignment": "left",
+                    "type_preset": "rte",
+                    "font": "var(--font-body--family)",
+                    "font_size": "",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "color": "var(--color-foreground)",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_rEbPGw"
+              ]
+            },
+            "accordion_row_nwy_retail": {
+              "type": "_accordion-row",
+              "settings": {
+                "heading": "Do you offer wholesale partnerships?",
+                "open_by_default": false,
+                "icon": "none",
+                "width": 20
+              },
+              "blocks": {
+                "text_rEbPGw": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Yes. Independent retailers and concept stores can explore our <a href=\"/pages/wholesale\">wholesale page</a> for partnership enquiries.</p>",
+                    "width": "100%",
+                    "max_width": "none",
+                    "alignment": "left",
+                    "type_preset": "rte",
+                    "font": "var(--font-body--family)",
+                    "font_size": "",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "color": "var(--color-foreground)",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_rEbPGw"
+              ]
             }
           },
           "block_order": [
             "accordion_row_FRn9ad",
             "accordion_row_FRErNk",
             "accordion_row_xk9WVr",
-            "accordion_row_adhYkb"
+            "accordion_row_adhYkb",
+            "accordion_row_nwy_made",
+            "accordion_row_nwy_label",
+            "accordion_row_nwy_fragrance",
+            "accordion_row_nwy_reuse",
+            "accordion_row_nwy_retail"
           ]
         }
       },

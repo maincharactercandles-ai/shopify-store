@@ -1,3 +1,6 @@
+{% if request.page_type == "product" %}
+<script type="application/ld+json">{{ product | structured_data }}</script>
+{% endif %}
 {% liquid
   assign section_id = 'nwy-product-hero-' | append: section.id
   assign selected_variant = product.selected_or_first_available_variant
