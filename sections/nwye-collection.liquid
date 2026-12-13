@@ -30,6 +30,14 @@
       {% if section.settings.title != blank %}
         <h2>{{ section.settings.title | escape }}</h2>
       {% endif %}
+      {% if request.page_type == 'index' %}
+        {% assign edition_intro = section.settings.edition_intro %}
+        {% if edition_intro != blank %}
+          <div class="nwye-edit__intro rte">{{ edition_intro }}</div>
+        {% else %}
+          <p class="nwye-edit__intro">{% case localization.language.iso_code %}{% when 'fr' %}Des objets du quotidien réinventés en bougies parfumées.{% when 'es' %}Objetos cotidianos reinventados como velas aromáticas.{% else %}A series of everyday objects reimagined as scented candles.{% endcase %}</p>
+        {% endif %}
+      {% endif %}
       {% if section.settings.show_view_all and col != blank %}
         <a href="{{ col.url }}">{{ section.settings.view_all_label | escape }}</a>
       {% endif %}
@@ -39,15 +47,25 @@
       {% for product in products limit: section.settings.products_count %}
         <a class="nwye-edit__card" href="{{ product.url }}">
           <div class="nwye-edit__photo">
-            {% if product.featured_image %}
-              {% assign card_alt = product.featured_image.alt | default: product.title %}
-              {{ product.featured_image | image_url: width: 1500 | image_tag: widths: '240, 320, 400, 480, 640, 800, 900, 1200, 1500', sizes: image_sizes, loading: 'lazy', alt: card_alt }}
+            {% assign edition_card_image = product.featured_image %}
+            {% if request.page_type == 'index' and section.settings.edition_secondary_image and product.images.size > 1 %}
+              {% assign edition_card_image = product.images[1] %}
+            {% endif %}
+            {% if edition_card_image != blank %}
+              {% assign card_alt = edition_card_image.alt | default: product.title %}
+              {{ edition_card_image | image_url: width: 1500 | image_tag: widths: '240, 320, 400, 480, 640, 800, 900, 1200, 1500', sizes: image_sizes, loading: 'lazy', alt: card_alt }}
             {% else %}
               {{ 'product-1' | placeholder_svg_tag }}
             {% endif %}
           </div>
           <div class="nwye-edit__caption">
-            <h3>{{ product.title | escape }}</h3>
+            {% if request.page_type == 'index' and product.title contains ' - ' %}
+              {% assign edition_object = product.title | split: ' - ' | first %}
+              {% assign edition_scent = product.title | remove_first: edition_object | remove_first: ' - ' %}
+              <h3><span class="nwye-edition-object">{{ edition_object | escape }}</span><span class="nwye-edition-scent">{{ edition_scent | escape }}</span></h3>
+            {% else %}
+              <h3>{{ product.title | escape }}</h3>
+            {% endif %}
             <span>{% if product.price_varies %}{% assign min_price = product.price_min | money %}{{ 'content.price_from' | t: price: min_price }}{% else %}{{ product.price | money }}{% endif %}</span>
             {% unless product.available %}<span class="nwye-edit__availability">{{ 'products.product.sold_out' | t }}</span>{% endunless %}
           </div>
@@ -161,6 +179,8 @@
   "tag": "section",
   "settings": [
     { "type": "text", "id": "title", "label": "Section title", "default": "The Collection." },
+    {"type":"richtext","id":"edition_intro","label":"Editorial introduction — homepage"},
+    {"type":"checkbox","id":"edition_secondary_image","label":"Use alternate product packshot on homepage","default":false},
     { "type": "collection", "id": "collection", "label": "Collection" },
     { "type": "range", "id": "products_count", "label": "Number of products", "min": 2, "max": 8, "step": 1, "default": 4 },
     { "type": "range", "id": "columns", "label": "Columns (desktop)", "min": 2, "max": 4, "step": 1, "default": 4 },

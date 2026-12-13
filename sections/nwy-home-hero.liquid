@@ -1,4 +1,18 @@
 {% liquid
+  assign edition_headline = section.settings.heading
+  if request.page_type == 'index'
+    assign edition_headline = section.settings.edition_headline
+    if edition_headline == blank
+      case localization.language.iso_code
+        when 'fr'
+          assign edition_headline = 'Des objets devenus bougies.'
+        when 'es'
+          assign edition_headline = 'Objetos convertidos en velas.'
+        else
+          assign edition_headline = 'Objects turned into candles.'
+      endcase
+    endif
+  endif
   assign desktop_image = section.settings.desktop_image
   assign hero_alt = 'nwye_seo.hero_alt' | t
   assign hero_image_alt = desktop_image.alt | default: hero_alt
@@ -81,8 +95,8 @@
           <p class="nwy-home-hero__eyebrow">{{ section.settings.eyebrow | escape }}</p>
         {% endif %}
 
-        {% if section.settings.heading != blank %}
-          <h1 class="nwy-home-hero__heading">{{ section.settings.heading | newline_to_br }}</h1>
+        {% if edition_headline != blank %}
+          <h1 class="nwy-home-hero__heading">{{ edition_headline | escape | newline_to_br }}</h1>
         {% endif %}
 
         {% if section.settings.text != blank %}
@@ -338,12 +352,23 @@
 }
 @media(prefers-reduced-motion:reduce){#NWY-Hero-{{ section.id }} .nwy-home-hero__button{transition:none;transform:none;}}
 {% endstyle %}
+{% if request.page_type == "index" %}
+{% render "nwye-home-edition-v2", section: section %}
+{% if section.settings.edition_signature %}{% render "nwye-edition-strip" %}{% endif %}
+{% endif %}
 {% schema %}
 {
   "name": "NWY — Home hero",
   "tag": "section",
   "class": "section-nwy-home-hero",
   "settings": [
+    {"type":"header","content":"NWYE — Editorial edition V2"},
+    {"type":"font_picker","id":"edition_display_font","label":"Display font — homepage","default":"archivo_black_n4"},
+    {"type":"font_picker","id":"edition_body_font","label":"Text font — homepage","default":"space_grotesk_n4"},
+    {"type":"color","id":"edition_paper","label":"Paper colour — homepage","default":"#F1EDE5"},
+    {"type":"color","id":"edition_ink","label":"Ink colour — homepage","default":"#111111"},
+    {"type":"textarea","id":"edition_headline","label":"Editorial headline — homepage","info":"Leave blank for the original V2 headline, automatically localized in English, French and Spanish."},
+    {"type":"checkbox","id":"edition_signature","label":"Show craftsmanship signature strip","default":true},
     {
       "type": "header",
       "content": "Images"

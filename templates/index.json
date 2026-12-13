@@ -34,7 +34,12 @@
         "accent_color": "#f2a900",
         "side_gutter": 0,
         "max_width": 2600,
-        "mobile_image": "shopify://shop_images/OBJECT-01-Citrus-Ambre-Scented-Candle-2.png"
+        "mobile_image": "shopify://shop_images/OBJECT-01-Citrus-Ambre-Scented-Candle-2.png",
+        "edition_display_font": "archivo_black_n4",
+        "edition_body_font": "space_grotesk_n4",
+        "edition_paper": "#F1EDE5",
+        "edition_ink": "#111111",
+        "edition_signature": true
       }
     },
     "marquee_mqh9yJ": {
@@ -98,7 +103,7 @@
       "type": "custom-liquid",
       "name": "t:names.custom_liquid",
       "settings": {
-        "custom_liquid": "{% liquid\n  case localization.language.iso_code\n    when 'fr'\n      assign fap_heading = 'Fabriqué à Paris.'\n      assign fap_copy = 'Notre collection de bougies-objets industriels a reçu le label Fabriqué à Paris 2027, décerné par la Ville de Paris.'\n      assign fap_link = 'Voir notre fiche officielle'\n      assign fap_materials = 'Parfums de Grasse · Contenants réutilisables'\n    when 'es'\n      assign fap_heading = 'Hecho en París.'\n      assign fap_copy = 'Nuestra colección de velas inspiradas en objetos industriales ha recibido el sello Fabriqué à Paris 2027, otorgado por la Ciudad de París.'\n      assign fap_link = 'Ver nuestra ficha oficial'\n      assign fap_materials = 'Fragancias de Grasse · Recipientes reutilizables'\n    else\n      assign fap_heading = 'Made in Paris.'\n      assign fap_copy = 'Our industrial-object candle collection has been awarded the Fabriqué à Paris 2027 label by the City of Paris.'\n      assign fap_link = 'View our official listing'\n      assign fap_materials = 'Grasse fragrances · Reusable vessels'\n  endcase\n%}\n<style>\n.nwy-fap {width:100%;max-width:1480px;margin:auto;padding:20px clamp(16px,3vw,40px);box-sizing:border-box;color:var(--color-foreground,#111);}\n.nwy-fap__line {display:grid;grid-template-columns:76px minmax(0,1fr) minmax(0,1fr) auto;gap:24px;align-items:center;}\n.nwy-fap__logo img {display:block;width:100%;height:auto;}\n.nwy-fap h2 {font-size:clamp(24px,2.1vw,32px);line-height:1.04;letter-spacing:-.045em;margin:0 0 5px;color:inherit;}\n.nwy-fap__materials {font-size:12px;line-height:1.45;margin:0;color:inherit;}\n.nwy-fap__description {font-size:13px;line-height:1.5;margin:0;max-width:47ch;color:inherit;}\n.nwy-fap__link {display:inline-flex;min-height:44px;align-items:center;gap:12px;font-size:11px;line-height:1.4;font-weight:700;letter-spacing:.06em;text-transform:uppercase;text-decoration:underline;text-underline-offset:5px;color:inherit;}\n.nwy-fap__link:focus-visible {outline:2px solid currentColor;outline-offset:4px;}\n@media(max-width:950px){.nwy-fap__line{grid-template-columns:70px minmax(0,1fr) minmax(0,1fr);gap:16px;}.nwy-fap__link{grid-column:2/-1;min-height:36px;}}\n@media(max-width:600px){.nwy-fap{padding-block:20px;}.nwy-fap__line{grid-template-columns:64px minmax(0,1fr);gap:10px 16px;}.nwy-fap__logo{grid-row:1/3;align-self:start;}.nwy-fap__description,.nwy-fap__link{grid-column:2;}.nwy-fap__link{min-height:44px;}.nwy-fap h2{font-size:25px;}}\n</style>\n<section class=\"nwy-fap\" aria-labelledby=\"nwy-fap-title\">\n <div class=\"nwy-fap__line\">\n  <div class=\"nwy-fap__logo\"><img src=\"https://cdn.shopify.com/s/files/1/0940/6791/7178/files/FAP_LOGO_2027-fond-noir.jpg?v=1796355634&amp;width=220\" width=\"504\" height=\"406\" alt=\"Fabriqué à Paris 2027 — Ville de Paris\" loading=\"lazy\"></div>\n  <div><h2 id=\"nwy-fap-title\">{{ fap_heading | escape }}</h2><p class=\"nwy-fap__materials\">{{ fap_materials | escape }}</p></div>\n  <p class=\"nwy-fap__description\">{{ fap_copy | escape }}</p>\n  <a class=\"nwy-fap__link\" href=\"https://www.fabriqueaparis.fr/produits/bougies-comme-objet-industriel/\" target=\"_blank\" rel=\"noopener noreferrer\">{{ fap_link | escape }} <span aria-hidden=\"true\">↗</span></a>\n </div>\n</section>",
+        "custom_liquid": "{% liquid\n  case localization.language.iso_code\n    when 'fr'\n      assign fap_heading = 'Fabriqué à Paris.'\n      assign fap_copy = 'Notre collection de bougies-objets industriels a reçu le label Fabriqué à Paris 2027, décerné par la Ville de Paris.'\n      assign fap_link = 'Voir notre fiche officielle'\n    when 'es'\n      assign fap_heading = 'Hecho en París.'\n      assign fap_copy = 'Nuestra colección de velas inspiradas en objetos industriales ha recibido el sello Fabriqué à Paris 2027, otorgado por la Ciudad de París.'\n      assign fap_link = 'Ver nuestra ficha oficial'\n    else\n      assign fap_heading = 'Made in Paris.'\n      assign fap_copy = 'Our industrial-object candle collection has been awarded the Fabriqué à Paris 2027 label by the City of Paris.'\n      assign fap_link = 'View our official listing'\n  endcase\n  assign fap_photo = images['OBJECT-01-Citrus-Ambre-Scented-Candle-4.png']\n  assign fap_alt = fap_photo.alt | default: 'NWYE industrial aluminium packaging'\n%}\n<section class=\"nwy-fap\" aria-labelledby=\"nwy-fap-title\">\n <div class=\"nwy-fap__layout{% if fap_photo == blank %} nwy-fap__layout--no-photo{% endif %}\">\n  {% if fap_photo != blank %}\n    <div class=\"nwy-fap__photo\">{{ fap_photo | image_url: width: 1400 | image_tag: widths: '400,640,900,1200,1400', sizes: '(max-width: 749px) 100vw, 44vw', loading: 'lazy', alt: fap_alt }}</div>\n  {% endif %}\n  <div class=\"nwy-fap__copy\">\n    <p class=\"nwy-fap__year\">PARIS, 2027</p>\n    <h2 id=\"nwy-fap-title\">{{ fap_heading | escape }}</h2>\n    <p class=\"nwy-fap__description\">{{ fap_copy | escape }}</p>\n    <a class=\"nwy-fap__link\" href=\"https://www.fabriqueaparis.fr/produits/bougies-comme-objet-industriel/\" target=\"_blank\" rel=\"noopener noreferrer\">{{ fap_link | escape }} <span aria-hidden=\"true\">↗</span></a>\n  </div>\n  <div class=\"nwy-fap__logo\"><img src=\"https://cdn.shopify.com/s/files/1/0940/6791/7178/files/FAP_LOGO_2027-fond-noir.jpg?v=1796355634&amp;width=420\" width=\"504\" height=\"406\" alt=\"Fabriqué à Paris 2027 — Ville de Paris\" loading=\"lazy\"></div>\n </div>\n</section>",
         "color_scheme": "scheme-2",
         "section_width": "full-width",
         "padding-block-start": 0,
@@ -129,7 +134,8 @@
         "products_count": 3,
         "columns": 3,
         "show_view_all": true,
-        "view_all_label": "View all"
+        "view_all_label": "View all",
+        "edition_secondary_image": true
       }
     },
     "nwy_split_cta_iWLffL": {
@@ -143,7 +149,7 @@
         "left_text": "<p>Discover our signature collection.</p>",
         "left_button_label": "Explore Drop 01",
         "left_link": "shopify://collections/drop-01",
-        "right_image": "shopify://shop_images/OBJECT-06-Peach-Musk-Scented-Candle-5.png",
+        "right_image": "shopify://shop_images/OBJECT-04-Mint-Basil-Scented-Candle.png",
         "right_eyebrow": "DROP 02 - GLASS OBJECTS",
         "right_title": "JUST RELEASED.",
         "right_text": "<p>Discover the new Glass Objects collection.</p>",
@@ -229,8 +235,8 @@
       "settings": {
         "eyebrow": "",
         "title": "WHY NOT WHAT YOU EXPECT?",
-        "button_label": "",
-        "button_link": "shopify://collections/shop",
+        "button_label": "Our story",
+        "button_link": "shopify://pages/about",
         "image_ratio": "4 / 3",
         "side_gutter": 40,
         "max_width": 1500,
@@ -433,9 +439,9 @@
     "nwy_home_hero_Wainfp",
     "marquee_mqh9yJ",
     "divider_MjJEye",
-    "custom_liquid_iX3Eta",
     "divider_7VDWWi",
     "nwye_collection_8WxrwB",
+    "custom_liquid_iX3Eta",
     "nwy_split_cta_iWLffL",
     "nwy_concept_intro_BLVFmz",
     "nwy_process_73MqMA",

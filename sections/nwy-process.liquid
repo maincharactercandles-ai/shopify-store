@@ -5,6 +5,9 @@
   endif
 %}
 
+{% if request.page_type == "index" %}
+{% render "nwye-home-story-v2", section: section %}
+{% else %}
 <section
   id="NWY-Process-{{ section.id }}"
   class="nwy-process"
@@ -103,6 +106,7 @@
     {% endif %}
   </div>
 </section>
+{% endif %}
 
 {% style %}
   #NWY-Process-{{ section.id }} {
