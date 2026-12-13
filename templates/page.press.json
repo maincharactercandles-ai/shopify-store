@@ -21,9 +21,9 @@
             "color_scheme": "",
             "background": false,
             "background_color": "#00000026",
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
+            "padding-block-start": 47,
+            "padding-block-end": 62,
+            "padding-inline-start": 16,
             "padding-inline-end": 0
           },
           "blocks": {}
