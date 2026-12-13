@@ -9,7 +9,8 @@
  */
 {
   "current": {
-    "logo": "shopify://shop_images/Logo-NWYE.png",
+    "logo": "shopify://shop_images/55263ca378a3_nwye-logo-long-noir-transparent.png",
+    "logo_inverse": "shopify://shop_images/12d68a769ac0_nwye-logo-long-blanc-transparent.png",
     "logo_height": 61,
     "logo_height_mobile": 38,
     "type_body_font": "inter_n4",
