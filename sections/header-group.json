@@ -49,6 +49,8 @@
           "static": true,
           "settings": {
             "hide_logo_on_home_page": false,
+            "homepage_logo": "shopify://shop_images/55263ca378a3_nwye-logo-long-noir-transparent.png",
+            "homepage_inverse_logo": "shopify://shop_images/12d68a769ac0_nwye-logo-long-blanc-transparent.png",
             "padding-block-start": 0,
             "padding-block-end": 0
           },
