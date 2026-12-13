@@ -6,7 +6,7 @@ A contemporary object gallery with the precision and bold typography of an indep
 ## Colors
 Existing Shopify color schemes remain authoritative: white #ffffff, ink #111111, warm paper #f6f5f1, muted grey #666666. Existing accent colors remain section-controlled.
 ## Typography
-Instrument Sans 400 body and 500 secondary; Space Grotesk 700 display and 600 accent, via Shopify font settings. Sans-serif fallback. Display 48–96px desktop / 40–60px mobile; section headings 36–64px desktop / 32–44px mobile; body 16px, line height 1.55; labels 11–12px, uppercase, tracking .09em. Heading leading 1.0–1.1; balanced wrapping.
+Instrument Sans 400 body and 500 secondary; Inter 700 display and Space Grotesk 600 accent, via Shopify font settings. Sans-serif fallback. Display 48–96px desktop / 40–60px mobile; section headings 36–64px desktop / 32–44px mobile; body 16px, line height 1.55; labels 11–12px, uppercase, tracking .09em. Heading leading 1.0–1.1; balanced wrapping.
 ## Spacing and composition
 16px mobile rail, 40px desktop rail where appropriate; 8/16/24/32/48/64px rhythm. Full-bleed editorial photography is intentional. Square corners; no decorative shadows. Preserve existing responsive crops and scrollable galleries.
 ## Components
@@ -30,7 +30,7 @@ NWYE is a Parisian independent object studio, not a generic candle shop. Express
 These are creative interpretations of the references, not claims that NWYE should copy any of their sites.
 
 ### Visual grammar
-- Keep the existing NWYE wordmark, Space Grotesk and Instrument Sans theme font roles. Use scale, weight, composition and photographic contrast to make type expressive. Do not introduce a font or global token change without approval.
+- Keep the existing NWYE wordmark, Inter, Space Grotesk and Instrument Sans theme font roles. Use scale, weight, composition and photographic contrast to make type expressive. Do not introduce a font or global token change without approval.
 - Ink #111111, white #ffffff, warm paper #f6f5f1 and grey #666666 are the existing base. Aluminium, amber, olive green, cobalt blue and golden yellow are product/material cues; use colour deliberately from the photography, not as arbitrary decoration. Check contrast and use existing color schemes where possible.
 - Desktop composition: 12-column editorial grid as a planning tool, aligned outer rails, generally 40–80px depending on the existing section; mobile 16–24px rail, 4-column planning grid. Use 8/16/24/32/48/64px spacing and 96px only when justified. Preserve purposeful full bleed. Avoid unexplained empty strips, nested boxes, uneven edges and cramped copy.
 - Display: existing 48–96px desktop and 40–60px mobile range, responsive without clipping; section titles 36–64px desktop and 32–44px mobile, body approximately 16px with 1.5–1.65 leading. Aim for 55–75 characters per desktop text line. Use compact labels only for actual information. Never scatter eyebrows, numbers, arrows, badges, horizontal lines or uppercase merely to simulate editorial design.
