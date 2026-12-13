@@ -408,5 +408,16 @@
   },
   "nwy_editorial": {
     "note": "Certains articles du Journal bénéficient d’une assistance de l’IA pour la recherche ou la rédaction. NWYE partage son expérience de créateur de bougies ; les informations techniques et sanitaires sont générales et ne constituent ni un avis médical ni des essais indépendants de nos produits."
+  },
+  "nwy_journal_cro": {
+    "kicker": "LE JOURNAL / LES OBJETS",
+    "heading": "Du Journal à votre intérieur.",
+    "description": "Coulée à la main à Paris. Une fragrance inattendue, un objet pensé pour durer.",
+    "product_cta": "Découvrir cet objet",
+    "collection_cta": "Explorer tous les objets",
+    "care_kicker": "LE JOURNAL / UTILISATION",
+    "care_heading": "Prendre soin de votre bougie.",
+    "care_text": "Retrouvez nos conseils d’utilisation responsable et d’entretien de votre bougie.",
+    "care_cta": "Lire le guide d’utilisation"
   }
 }

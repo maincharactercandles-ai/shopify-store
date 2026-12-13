@@ -408,5 +408,16 @@
   },
   "nwy_editorial": {
     "note": "Some Journal articles are researched or edited with AI assistance. NWYE shares a candle maker’s perspective; technical and health information is general and does not constitute medical advice or independent product testing."
+  },
+  "nwy_journal_cro": {
+    "kicker": "THE JOURNAL / THE OBJECTS",
+    "heading": "From the Journal to your home.",
+    "description": "Hand-poured in Paris. An unexpected fragrance, designed to remain.",
+    "product_cta": "Discover this object",
+    "collection_cta": "Explore all objects",
+    "care_kicker": "THE JOURNAL / CANDLE CARE",
+    "care_heading": "Make the most of your candle.",
+    "care_text": "Read our guide to responsible use and caring for your candle.",
+    "care_cta": "Read the candle care guide"
   }
 }

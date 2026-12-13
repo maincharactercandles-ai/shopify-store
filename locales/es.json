@@ -417,5 +417,16 @@
   },
   "nwy_editorial": {
     "note": "Algunos artículos del Journal cuentan con asistencia de IA para la investigación o la edición. NWYE comparte su experiencia en la creación de velas; la información técnica y sanitaria es general y no constituye asesoramiento médico ni pruebas independientes de nuestros productos."
+  },
+  "nwy_journal_cro": {
+    "kicker": "EL JOURNAL / LOS OBJETOS",
+    "heading": "Del Journal a tu hogar.",
+    "description": "Vertida a mano en París. Una fragancia inesperada, un objeto diseñado para perdurar.",
+    "product_cta": "Descubrir este objeto",
+    "collection_cta": "Explorar todos los objetos",
+    "care_kicker": "EL JOURNAL / CUIDADO DE VELAS",
+    "care_heading": "Cuida tu vela.",
+    "care_text": "Consulta nuestra guía de uso responsable y cuidado de las velas.",
+    "care_cta": "Leer la guía de cuidado"
   }
 }

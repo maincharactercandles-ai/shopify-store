@@ -1,0 +1,175 @@
+{% doc %}
+  Displays a contextual Journal recommendation using live product data.
+  @param {article} article - The current Journal article.
+{% enddoc %}
+{%- liquid
+  assign article_key = article.id | append: ''
+  assign handles = 'object-03-green-tea-matcha-scented-candle,object-02-leather-wood-scented-candle,object-01-citrus-ambre-scented-candle'
+  assign care_only = false
+  case article_key
+    when '1002755752314', '1001514008954'
+      assign care_only = true
+    when '1003331813754'
+      assign handles = 'object-03-green-tea-matcha-scented-candle'
+    when '1002755719546', '1001934258554', '1001934291322', '1001893429626', '1003442176378'
+      assign handles = 'object-02-leather-wood-scented-candle,object-03-green-tea-matcha-scented-candle,object-01-citrus-ambre-scented-candle'
+    when '1002755654010', '1003336925562'
+      assign handles = 'object-01-citrus-ambre-scented-candle,object-03-green-tea-matcha-scented-candle,object-02-leather-wood-scented-candle'
+  endcase
+  assign selected_product = blank
+  assign selected_variant = blank
+  assign root = routes.root_url
+  assign root_end = root | slice: -1
+  if root_end == '/'
+    assign root_length = root | size | minus: 1
+    assign root = root | slice: 0, root_length
+  endif
+  assign collection_path = collections['shop'].url | default: routes.all_products_collection_url
+  assign collection_prefix = collection_path | slice: 0, 13
+  if collection_prefix == '/collections/'
+    assign collection_path = root | append: collection_path
+  endif
+  assign care_path = pages['care-guide'].url
+  assign care_prefix = care_path | slice: 0, 7
+  if care_prefix == '/pages/'
+    assign care_path = root | append: care_path
+  endif
+  unless care_only
+    assign candidate_handles = handles | split: ','
+    for candidate_handle in candidate_handles
+      assign candidate = all_products[candidate_handle]
+      if candidate != blank and candidate.available
+        for variant in candidate.variants
+          if variant.available
+            if variant.inventory_management == blank or variant.inventory_quantity > 0
+              assign selected_product = candidate
+              assign selected_variant = variant
+              break
+            endif
+          endif
+        endfor
+      endif
+      if selected_product != blank
+        break
+      endif
+    endfor
+  endunless
+  if selected_product != blank
+    assign product_path = selected_product.url
+    assign product_prefix = product_path | slice: 0, 10
+    if product_prefix == '/products/'
+      assign product_path = root | append: product_path
+    endif
+    if selected_product.variants.size > 1
+      assign product_path = product_path | append: '?variant=' | append: selected_variant.id
+    endif
+  endif
+-%}
+{%- if care_only and care_path != blank -%}
+  <section class="nwy-journal-cro" aria-label="{{ 'nwy_journal_cro.care_heading' | t | escape }}">
+    <p class="nwy-journal-cro__kicker">{{ 'nwy_journal_cro.care_kicker' | t }}</p>
+    <h2 class="nwy-journal-cro__heading">{{ 'nwy_journal_cro.care_heading' | t }}</h2>
+    <p>{{ 'nwy_journal_cro.care_text' | t }}</p>
+    <a class="nwy-journal-cro__link" href="{{ care_path | escape }}">{{ 'nwy_journal_cro.care_cta' | t }} <span aria-hidden="true">→</span></a>
+  </section>
+{%- elsif care_only == false -%}
+  <section class="nwy-journal-cro" aria-label="{{ 'nwy_journal_cro.heading' | t | escape }}">
+    <p class="nwy-journal-cro__kicker">{{ 'nwy_journal_cro.kicker' | t }}</p>
+    <h2 class="nwy-journal-cro__heading">{{ 'nwy_journal_cro.heading' | t }}</h2>
+    {%- if selected_product != blank -%}
+      <div class="nwy-journal-cro__grid{% if selected_product.featured_image == blank %} nwy-journal-cro__grid--no-image{% endif %}">
+        {%- if selected_product.featured_image != blank -%}
+          <a class="nwy-journal-cro__image" href="{{ product_path | escape }}" aria-label="{{ selected_product.title | escape }}">
+            {%- assign image_alt = selected_product.featured_image.alt | default: selected_product.title -%}
+            {{ selected_product.featured_image | image_url: width: 720 | image_tag: loading: 'lazy', widths: '240, 360, 480, 720', sizes: '(max-width: 600px) 90vw, 320px', alt: image_alt }}
+          </a>
+        {%- endif -%}
+        <div class="nwy-journal-cro__details">
+          <h3 class="nwy-journal-cro__name"><a href="{{ product_path | escape }}">{{ selected_product.title | escape }}</a></h3>
+          <p class="nwy-journal-cro__price">{{ selected_variant.price | money }}</p>
+          <p class="nwy-journal-cro__description">{{ 'nwy_journal_cro.description' | t }}</p>
+          <a class="nwy-journal-cro__cta" href="{{ product_path | escape }}" data-journal-product="{{ selected_product.id }}">{{ 'nwy_journal_cro.product_cta' | t }} <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    {%- endif -%}
+    <a class="nwy-journal-cro__link" href="{{ collection_path | escape }}">{{ 'nwy_journal_cro.collection_cta' | t }} <span aria-hidden="true">→</span></a>
+  </section>
+{%- endif -%}
+{% stylesheet %}
+  .nwy-journal-cro {
+    width: 100%;
+    max-width: 740px;
+    margin-inline: auto;
+    padding-block: clamp(24px, 4vw, 42px);
+    border-block: 1px solid rgb(var(--color-foreground-rgb) / .16);
+  }
+  .nwy-journal-cro__kicker {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    margin: 0 0 10px;
+  }
+  .nwy-journal-cro__heading {
+    font-size: clamp(24px, 3.2vw, 36px);
+    letter-spacing: -.035em;
+    line-height: 1.12;
+    margin: 0 0 24px;
+  }
+  .nwy-journal-cro__grid {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    gap: clamp(20px, 4vw, 38px);
+    align-items: center;
+    margin-bottom: 24px;
+  }
+  .nwy-journal-cro__grid--no-image { grid-template-columns: 1fr; }
+  .nwy-journal-cro__image { display: block; }
+  .nwy-journal-cro__image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+  .nwy-journal-cro__details { min-width: 0; }
+  .nwy-journal-cro__name {
+    font-size: clamp(18px, 2.4vw, 24px);
+    line-height: 1.24;
+    margin: 0 0 10px;
+    overflow-wrap: anywhere;
+  }
+  .nwy-journal-cro__name a { color: inherit; text-decoration: none; }
+  .nwy-journal-cro__price { font-size: 17px; margin: 0 0 14px; }
+  .nwy-journal-cro__description { font-size: 15px; line-height: 1.65; margin: 0 0 20px; }
+  .nwy-journal-cro__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 44px;
+    padding: 12px 18px;
+    background: #111;
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .nwy-journal-cro__cta:hover { background: #333; color: #fff; }
+  .nwy-journal-cro__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    gap: 12px;
+    color: inherit;
+    font-size: 14px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .nwy-journal-cro a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+  @media screen and (max-width: 600px) {
+    .nwy-journal-cro__grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    .nwy-journal-cro__cta { width: 100%; }
+  }
+{% endstylesheet %}
+
