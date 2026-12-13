@@ -11,6 +11,27 @@
   "sections": {
     "main": {
       "type": "main-page",
+      "blocks": {
+        "page_V7qN6G": {
+          "type": "page",
+          "name": "t:names.page",
+          "settings": {
+            "page": "",
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "background": false,
+            "background_color": "#00000026",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "page_V7qN6G"
+      ],
       "settings": {
         "content_direction": "column",
         "gap": 12,
