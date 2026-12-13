@@ -2,7 +2,21 @@
 
 <div class="blog-post-content rte">
   <rte-formatter>
-    {{ article.content }}
+    {% liquid
+      assign journal_body = article.content | strip
+      assign leading_tag = journal_body | slice: 0, 3 | downcase
+      if leading_tag == "<h1" and journal_body contains "</h1>"
+        assign first_heading = journal_body | split: "</h1>" | first
+        assign heading_text = first_heading | strip_html | strip | downcase | replace: "&amp;", "&"
+        assign page_heading_text = article.title | strip_html | strip | downcase | replace: "&amp;", "&"
+        if heading_text == page_heading_text
+          assign first_heading_markup = first_heading | append: "</h1>"
+          assign journal_body = journal_body | remove_first: first_heading_markup
+        endif
+      endif
+      assign journal_body = journal_body | replace: "<h1>", "<h2>" | replace: "<h1 ", "<h2 " | replace: "</h1>", "</h2>"
+      echo journal_body
+    %}
   </rte-formatter>
   <p class="nwy-editorial-note">{{ "nwy_editorial.note" | t | escape }}</p>
 </div>
