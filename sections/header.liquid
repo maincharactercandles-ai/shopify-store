@@ -289,7 +289,9 @@
     "@context": "https://schema.org",
     "@type": "OnlineStore",
     "alternateName": "NWYE",
-    "sameAs": ["https://www.instagram.com/notwhatyouexpect.co/", "https://www.tiktok.com/@not.what.you.expe1"],
+    "sameAs": ["https://www.instagram.com/notwhatyouexpect.co/", "https://www.tiktok.com/@not.what.you.expe1", "https://www.pinterest.com/notwhatyouexpectstudio/"],
+    "award": "Fabriqué à Paris 2027 — Ville de Paris (recognised collection)",
+    "subjectOf": {"@type": "WebPage", "name": "Bougies comme objet industriel — Fabriqué à Paris", "url": "https://www.fabriqueaparis.fr/produits/bougies-comme-objet-industriel/"},
     "name": {{ shop.name | json }},
     {% if settings.logo %}
       "logo": {{ settings.logo | image_url: width: 500 | prepend: "https:" | json }},
