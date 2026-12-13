@@ -61,7 +61,20 @@
 </div>
 
 <script type="application/ld+json">
-  {{ article | structured_data }}
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": {{ canonical_url | append: "#article" | json }},
+    "mainEntityOfPage": {{ canonical_url | json }},
+    "headline": {{ article.title | json }},
+    {% if article.excerpt != blank %}"description": {{ article.excerpt | strip_html | strip_newlines | json }},{% endif %}
+    "datePublished": {{ article.published_at | date: "%Y-%m-%dT%H:%M:%S%z" | json }},
+    {% if article.updated_at != blank %}"dateModified": {{ article.updated_at | date: "%Y-%m-%dT%H:%M:%S%z" | json }},{% endif %}
+    "inLanguage": {{ request.locale.iso_code | json }},
+    "author": {"@type": {% if article.author == shop.name %}"Organization"{% else %}"Person"{% endif %}, "name": {{ article.author | json }}},
+    {% if article.image %}"image": {{ article.image | image_url: width: 1200 | prepend: "https:" | json }},{% endif %}
+    "publisher": {"@id": {{ shop.url | append: "/#organization" | json }}}
+  }
 </script>
 
 {% stylesheet %}

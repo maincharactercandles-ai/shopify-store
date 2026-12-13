@@ -134,13 +134,6 @@
                   },
                   "blocks": {}
                 },
-                "essential_trust_badges_app_block_jXKFhx": {
-                  "type": "shopify://apps/essential-trust-badges/blocks/app-block/0ff65b25-07e1-408e-950f-f54dd3d1751b",
-                  "settings": {
-                    "banner_display": "all",
-                    "banner_id": ""
-                  }
-                },
                 "text_xrnftG": {
                   "type": "text",
                   "name": "Product title",
@@ -258,7 +251,6 @@
               },
               "block_order": [
                 "text_cDWbNN",
-                "essential_trust_badges_app_block_jXKFhx",
                 "text_xrnftG",
                 "text_PEgt4r",
                 "price_tVjtKg",
@@ -414,7 +406,7 @@
                     "text_WqQpk3": {
                       "type": "text",
                       "settings": {
-                        "text": "<p>We accept returns on unused, unopened items within 14 days of delivery. Once a candle has been lit, it cannot be returned.</p><p>To request a return, contact us at <a href=\"mailto:contact@notwhatyouexpect.fr\">contact@notwhatyouexpect.fr</a>. Return shipping is at the customer's expense. Refunds are processed within 14 days of receiving the item.</p>",
+                        "text": "<p>Our voluntary return policy allows eligible unused and unburned items to be returned within 30 days of delivery. Statutory withdrawal and consumer guarantee rights remain unaffected.</p><p>To request a return, contact us at <a href=\"mailto:contact@notwhatyouexpect.fr\">contact@notwhatyouexpect.fr</a>. Please consult our refund policy for return instructions, costs and refund timing. Statutory deadlines apply where required.</p>",
                         "width": "100%",
                         "max_width": "normal",
                         "alignment": "left",
@@ -924,7 +916,7 @@
                   "type": "text",
                   "name": "t:names.text",
                   "settings": {
-                    "text": "<p>Unused, unopened items within 14 days. Contact <a href=\"mailto:contact@notwhatyouexpect.fr\">contact@notwhatyouexpect.fr</a>.</p>",
+                    "text": "<p>Eligible unused items: 30-day voluntary returns. Statutory rights remain unaffected. Contact <a href=\"mailto:contact@notwhatyouexpect.fr\">contact@notwhatyouexpect.fr</a>.</p>",
                     "width": "100%",
                     "max_width": "none",
                     "alignment": "left",
@@ -995,17 +987,6 @@
     },
     "17842891663a0b2a44": {
       "type": "_blocks",
-      "blocks": {
-        "square_instagram_feed_insta_feed_JgkMU7": {
-          "type": "shopify://apps/square-instagram-feed/blocks/insta-feed/8c9f3786-8bb5-488d-a397-b1285ed978df",
-          "settings": {
-            "hide_mock_data": false
-          }
-        }
-      },
-      "block_order": [
-        "square_instagram_feed_insta_feed_JgkMU7"
-      ],
       "settings": {
         "content_direction": "column",
         "vertical_on_mobile": true,
