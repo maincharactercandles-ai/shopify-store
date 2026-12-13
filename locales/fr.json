@@ -431,5 +431,10 @@
     "help": "Encore une question ?",
     "help_text": "Nous sommes là pour vous aider.",
     "contact": "CONTACTEZ-NOUS"
+  },
+  "nwye_retailer_feedback": {
+    "heading": "Témoignage de revendeur",
+    "source": "Avis professionnel sur Faire — résumé traduit",
+    "summary": "Yes Studio Berlin apprécie les parfums et le packaging, et cite OBJECT 02 comme son préféré."
   }
 }

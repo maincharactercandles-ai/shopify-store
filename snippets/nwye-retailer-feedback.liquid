@@ -1,0 +1,17 @@
+{% assign feedback = product.metafields.custom.ai_catalog_facts.value.retailer_testimonial %}
+{% if feedback != blank and feedback.quote != blank %}
+  <details class="nwy-product-hero__accordion" open>
+    <summary>
+      <span>{{ 'nwye_retailer_feedback.heading' | t | escape }}</span>
+      <span class="nwy-product-hero__accordion-icon" aria-hidden="true">⌄</span>
+    </summary>
+    <div class="nwy-product-hero__accordion-content rte">
+      {% if request.locale.iso_code == 'fr' or request.locale.iso_code == 'es' %}
+        <p>{{ 'nwye_retailer_feedback.summary' | t | escape }}</p>
+      {% else %}
+        <p>“{{ feedback.quote | escape }}”</p>
+      {% endif %}
+      <p><strong>{{ feedback.retailer | escape }}</strong><br>{{ 'nwye_retailer_feedback.source' | t | escape }}</p>
+    </div>
+  </details>
+{% endif %}

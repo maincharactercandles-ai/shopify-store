@@ -440,5 +440,10 @@
     "help": "¿Tienes otra pregunta?",
     "help_text": "Estamos aquí para ayudarte.",
     "contact": "CONTÁCTANOS"
+  },
+  "nwye_retailer_feedback": {
+    "heading": "Opinión de un distribuidor",
+    "source": "Opinión profesional en Faire — resumen traducido",
+    "summary": "Yes Studio Berlin destaca las fragancias y el embalaje, y señala OBJECT 02 como su favorito."
   }
 }

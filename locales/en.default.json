@@ -431,5 +431,10 @@
     "help": "Still have a question?",
     "help_text": "We’re here to help.",
     "contact": "CONTACT US"
+  },
+  "nwye_retailer_feedback": {
+    "heading": "Retailer feedback",
+    "source": "Professional retailer feedback on Faire",
+    "summary": ""
   }
 }

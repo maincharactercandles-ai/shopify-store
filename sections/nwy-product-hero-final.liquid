@@ -277,6 +277,7 @@
           {% endfor %}
         </div>
         <div class="nwy-product-hero__accordions">
+          {% render "nwye-retailer-feedback", product: product %}
           {% for block in section.blocks %}
             {% if block.type == 'accordion' %}
               <details class="nwy-product-hero__accordion" {% if block.settings.heading == 'The fragrance' and product.metafields.custom.description_de_la_bougie.value != blank %}open{% endif %} {{ block.shopify_attributes }}>
