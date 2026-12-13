@@ -16,7 +16,7 @@
           "type": "page",
           "name": "t:names.page",
           "settings": {
-            "page": "",
+            "page": "press",
             "inherit_color_scheme": true,
             "color_scheme": "",
             "background": false,
