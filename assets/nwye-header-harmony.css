@@ -1,0 +1,40 @@
+/* Shared header proportions, matching the homepage. */
+#header-group .announcement-bar {
+  --padding-block-start: 8px;
+  --padding-block-end: 8px;
+  padding-block: 8px;
+}
+#header-group .announcement-bar .announcement-bar__text {
+  font-size: 11px;
+  line-height: 1.45;
+  letter-spacing: .045em;
+}
+#header-component .header-logo .header-logo__image {
+  height: 44px;
+  width: auto;
+  max-width: 100%;
+}
+#header-component .header__row--top .header__columns {
+  --padding-block-start: 10px;
+  --padding-block-end: 10px;
+}
+@media (min-width: 750px) {
+  #header-component .menu-list__link {
+    font-size: 13px;
+    letter-spacing: .035em;
+  }
+}
+@media (max-width: 749px) {
+  #header-component .header-logo .header-logo__image {
+    height: 30px;
+    width: auto;
+    max-width: 110px;
+  }
+  #header-component .header__row--top .header__columns {
+    --padding-block-start: 8px;
+    --padding-block-end: 8px;
+  }
+  #header-group .announcement-bar .announcement-bar__text {
+    font-size: 10px;
+  }
+}

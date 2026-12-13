@@ -29,6 +29,7 @@
     {%- render 'nwy-breadcrumb-schema' -%}
     {%- render 'nwye-website-schema' -%}
     {%- render 'stylesheets' -%}
+    {{ "nwye-header-harmony.css" | asset_url | stylesheet_tag }}
     {% if request.page_type == "index" %}
       {{ "nwye-home-harmony.css" | asset_url | stylesheet_tag }}
     {% endif %}
