@@ -3,6 +3,9 @@
   assign hero_alt = 'nwye_seo.hero_alt' | t
   assign hero_image_alt = desktop_image.alt | default: hero_alt
   assign mobile_image = section.settings.mobile_image
+  if mobile_image != blank
+    assign hero_image_alt = hero_alt
+  endif
   assign image_loading = 'lazy'
   assign image_fetchpriority = 'auto'
   assign image_preload = false
@@ -320,6 +323,21 @@
   }
 {% endstyle %}
 
+{% style %}
+#NWY-Hero-{{ section.id }} .nwy-home-hero__button:focus-visible {outline:2px solid currentColor;outline-offset:4px;}
+@media(max-width:749px) {
+  #NWY-Hero-{{ section.id }} .nwy-home-hero__inner {display:flex;flex-direction:column;min-height:0;}
+  #NWY-Hero-{{ section.id }} .nwy-home-hero__media {position:relative;inset:auto;min-height:0;aspect-ratio:4/3;}
+  #NWY-Hero-{{ section.id }} .nwy-home-hero__image {object-position:center;object-fit:cover;}
+  #NWY-Hero-{{ section.id }} .nwy-home-hero__overlay {display:none;}
+  #NWY-Hero-{{ section.id }} .nwy-home-hero__content {min-height:0;display:block;padding:24px 16px 32px;background:var(--hero-bg);}
+  #NWY-Hero-{{ section.id }} .nwy-home-hero__heading {font-size:clamp(40px,11vw,56px);max-width:100%;line-height:.98;text-wrap:balance;}
+  #NWY-Hero-{{ section.id }} .nwy-home-hero__text {margin-top:16px;}
+  #NWY-Hero-{{ section.id }} .nwy-home-hero__actions {margin-top:20px;gap:8px;}
+  #NWY-Hero-{{ section.id }} .nwy-home-hero__button {line-height:1.4;text-align:center;white-space:normal;}
+}
+@media(prefers-reduced-motion:reduce){#NWY-Hero-{{ section.id }} .nwy-home-hero__button{transition:none;transform:none;}}
+{% endstyle %}
 {% schema %}
 {
   "name": "NWY — Home hero",

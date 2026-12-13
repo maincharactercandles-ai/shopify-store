@@ -48,13 +48,21 @@
             <div class="nwy-process-card__media">
               {% if block.settings.image != blank %}
                 {% assign process_alt = block.settings.image.alt | default: block.settings.title %}
+                {% assign process_sizes = "(min-width: 990px) 31vw, (min-width: 750px) 48vw, 86vw" %}
+                {% if request.page_type == "index" %}
+                  {% if forloop.first %}
+                    {% assign process_sizes = "(min-width: 750px) 50vw, 100vw" %}
+                  {% else %}
+                    {% assign process_sizes = "(min-width: 750px) 23vw, 40vw" %}
+                  {% endif %}
+                {% endif %}
                 {{
                   block.settings.image
                   | image_url: width: 1600
                   | image_tag:
                     class: 'nwy-process-card__image',
                     widths: '320, 360, 480, 540, 640, 720, 900, 1200, 1600',
-                    sizes: '(min-width: 990px) 31vw, (min-width: 750px) 48vw, 86vw',
+                    sizes: process_sizes,
                     loading: 'lazy',
                     alt: process_alt
                 }}
@@ -365,6 +373,24 @@
 }
 </style>
 
+{% if request.page_type == 'index' %}
+{% style %}
+#NWY-Process-{{ section.id }} .nwy-process__grid {grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:24px 40px;align-items:start;}
+#NWY-Process-{{ section.id }} .nwy-process-card:first-child {grid-row:span 2;}
+#NWY-Process-{{ section.id }} .nwy-process-card:first-child .nwy-process-card__media {aspect-ratio:5/4;}
+#NWY-Process-{{ section.id }} .nwy-process-card:not(:first-child) {display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);gap:20px;align-items:center;border-top:1px solid var(--nwy-process-line);padding-top:16px;}
+#NWY-Process-{{ section.id }} .nwy-process-card:not(:first-child) .nwy-process-card__media {aspect-ratio:1/1;}
+#NWY-Process-{{ section.id }} .nwy-process-card:not(:first-child) .nwy-process-card__content {padding-top:0;}
+#NWY-Process-{{ section.id }} .nwy-process-card:first-child .nwy-process-card__title {font-size:clamp(26px,3vw,42px);}
+#NWY-Process-{{ section.id }} a:focus-visible {outline:2px solid currentColor;outline-offset:4px;}
+@media(max-width:749px){
+ #NWY-Process-{{ section.id }} .nwy-process__grid {grid-template-columns:1fr;grid-auto-flow:row;grid-auto-columns:auto;overflow:visible;scroll-snap-type:none;gap:24px;}
+ #NWY-Process-{{ section.id }} .nwy-process-card:first-child {grid-row:auto;}
+ #NWY-Process-{{ section.id }} .nwy-process-card:not(:first-child) {grid-template-columns:minmax(0,40%) minmax(0,1fr);gap:16px;}
+ #NWY-Process-{{ section.id }} .nwy-process-card__text {font-size:14px;}
+}
+{% endstyle %}
+{% endif %}
 {% schema %}
 {
   "name": "NWY — Process",

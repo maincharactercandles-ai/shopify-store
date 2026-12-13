@@ -560,6 +560,31 @@
   }
 {% endstyle %}
 
+{% style %}
+#{{ section_id }} .nwy-wild__grid {grid-auto-flow:row;align-items:start;gap:24px 20px;}
+#{{ section_id }} .nwy-wild__item {grid-row:auto;grid-column:span 4;}
+#{{ section_id }} .nwy-wild__item:first-child {grid-column:span 7;}
+#{{ section_id }} .nwy-wild__item:nth-child(2) {grid-column:span 5;}
+#{{ section_id }} .nwy-wild__item .nwy-wild__media {height:auto;min-height:0;aspect-ratio:3/4;}
+#{{ section_id }} .nwy-wild__item:first-child .nwy-wild__media {aspect-ratio:7/5;}
+#{{ section_id }} .nwy-wild__item:first-child .nwy-wild__image {object-position:center 75%;}
+#{{ section_id }} .nwy-wild__item:nth-child(2) .nwy-wild__media {aspect-ratio:1/1;}
+#{{ section_id }} .nwy-wild__item:nth-child(2) .nwy-wild__image {object-fit:contain;background:#e8e6e0;}
+#{{ section_id }} .nwy-wild__overlay {position:static;opacity:1;background:none;color:inherit;align-items:flex-start;padding:12px 0 0;gap:12px;}
+#{{ section_id }} .nwy-wild__meta,#{{ section_id }} .nwy-wild__arrow {transform:none;}
+#{{ section_id }} .nwy-wild__index {display:none;}
+#{{ section_id }} .nwy-wild__caption {font-size:13px;line-height:1.4;overflow-wrap:anywhere;}
+#{{ section_id }} .nwy-wild__item-title {font-size:12px;line-height:1.4;}
+#{{ section_id }} .nwy-wild__link:focus-visible {outline:2px solid currentColor;outline-offset:4px;}
+@media(max-width:749px){
+ #{{ section_id }} .nwy-wild__grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;scroll-snap-type:none;padding-bottom:0;gap:20px 12px;}
+ #{{ section_id }} .nwy-wild__item,#{{ section_id }} .nwy-wild__item:nth-child(even),#{{ section_id }} .nwy-wild__item:nth-child(2){width:auto;grid-column:span 1;flex:none;}
+ #{{ section_id }} .nwy-wild__item:first-child {grid-column:1/-1;}
+ #{{ section_id }} .nwy-wild__item .nwy-wild__media,#{{ section_id }} .nwy-wild__item:nth-child(2) .nwy-wild__media{aspect-ratio:3/4;}
+ #{{ section_id }} .nwy-wild__item:first-child .nwy-wild__media {aspect-ratio:4/3;}
+ #{{ section_id }} .nwy-wild__overlay {padding:10px 0 0;}
+}
+{% endstyle %}
 {% schema %}
 {
   "name": "NWY — In the wild",

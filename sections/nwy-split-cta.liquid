@@ -1,6 +1,12 @@
 {% liquid
   assign left_link = section.settings.left_link
   assign right_link = section.settings.right_link
+  assign left_heading = section.settings.left_title
+  assign right_heading = section.settings.right_title
+  if request.page_type == 'index'
+    assign left_heading = section.settings.left_eyebrow | default: section.settings.left_title
+    assign right_heading = section.settings.right_eyebrow | default: section.settings.right_title
+  endif
 %}
 
 <section
@@ -40,12 +46,12 @@
         <span class="nwy-split-cta__overlay" aria-hidden="true"></span>
 
         <div class="nwy-split-cta__content">
-          {% if section.settings.left_eyebrow != blank %}
+          {% if section.settings.left_eyebrow != blank and request.page_type != 'index' %}
             <p class="nwy-split-cta__eyebrow">{{ section.settings.left_eyebrow | escape }}</p>
           {% endif %}
 
-          {% if section.settings.left_title != blank %}
-            <h2 class="nwy-split-cta__title">{{ section.settings.left_title | escape }}</h2>
+          {% if left_heading != blank %}
+            <h2 class="nwy-split-cta__title">{{ left_heading | escape }}</h2>
           {% endif %}
 
           {% if section.settings.left_text != blank %}
@@ -81,12 +87,12 @@
         <span class="nwy-split-cta__overlay" aria-hidden="true"></span>
 
         <div class="nwy-split-cta__content">
-          {% if section.settings.right_eyebrow != blank %}
+          {% if section.settings.right_eyebrow != blank and request.page_type != 'index' %}
             <p class="nwy-split-cta__eyebrow">{{ section.settings.right_eyebrow | escape }}</p>
           {% endif %}
 
-          {% if section.settings.right_title != blank %}
-            <h2 class="nwy-split-cta__title">{{ section.settings.right_title | escape }}</h2>
+          {% if right_heading != blank %}
+            <h2 class="nwy-split-cta__title">{{ right_heading | escape }}</h2>
           {% endif %}
 
           {% if section.settings.right_text != blank %}
@@ -285,6 +291,29 @@
   }
 {% endstyle %}
 
+{% if request.page_type == 'index' %}
+{% style %}
+#NWY-SplitCTA-{{ section.id }} .nwy-split-cta__grid {grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:stretch;}
+#NWY-SplitCTA-{{ section.id }} .nwy-split-cta__panel--left {min-height:clamp(420px,42vw,610px);}
+#NWY-SplitCTA-{{ section.id }} .nwy-split-cta__panel--left .nwy-split-cta__content {min-height:clamp(420px,42vw,610px);height:100%;}
+#NWY-SplitCTA-{{ section.id }} .nwy-split-cta__panel--left .nwy-split-cta__overlay {opacity:.52;}
+#NWY-SplitCTA-{{ section.id }} .nwy-split-cta__title {max-width:16ch;overflow-wrap:anywhere;line-height:1.02;}
+#NWY-SplitCTA-{{ section.id }} .nwy-split-cta__panel--right {background:#f6f5f1;color:#111;display:flex;flex-direction:column;min-height:0;}
+#NWY-SplitCTA-{{ section.id }} .nwy-split-cta__panel--right .nwy-split-cta__image,
+#NWY-SplitCTA-{{ section.id }} .nwy-split-cta__panel--right .nwy-split-cta__placeholder {position:static;inset:auto;width:100%;height:auto;aspect-ratio:5/4;object-fit:contain;background:#e8e6e0;transform:none;}
+#NWY-SplitCTA-{{ section.id }} .nwy-split-cta__panel--right .nwy-split-cta__overlay {display:none;}
+#NWY-SplitCTA-{{ section.id }} .nwy-split-cta__panel--right .nwy-split-cta__content {min-height:0;flex:1;justify-content:center;padding:clamp(24px,3vw,40px);}
+#NWY-SplitCTA-{{ section.id }} .nwy-split-cta__panel--right .nwy-split-cta__title {font-size:clamp(30px,3.3vw,48px);}
+#NWY-SplitCTA-{{ section.id }} .nwy-split-cta__panel--right .nwy-split-cta__button:hover {background:#111;color:#fff;}
+#NWY-SplitCTA-{{ section.id }} .nwy-split-cta__button {white-space:normal;line-height:1.3;}
+#NWY-SplitCTA-{{ section.id }} a:focus-visible {outline:2px solid currentColor;outline-offset:4px;}
+@media(max-width:749px){
+ #NWY-SplitCTA-{{ section.id }} .nwy-split-cta__grid {grid-template-columns:1fr;gap:16px;min-height:0;}
+ #NWY-SplitCTA-{{ section.id }} .nwy-split-cta__panel--left,#NWY-SplitCTA-{{ section.id }} .nwy-split-cta__panel--left .nwy-split-cta__content {min-height:340px;}
+ #NWY-SplitCTA-{{ section.id }} .nwy-split-cta__panel--right .nwy-split-cta__content {padding:24px;}
+}
+{% endstyle %}
+{% endif %}
 {% schema %}
 {
   "name": "NWY — Double CTA",
