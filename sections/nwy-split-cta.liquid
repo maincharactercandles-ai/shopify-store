@@ -4,8 +4,8 @@
   assign left_heading = section.settings.left_title
   assign right_heading = section.settings.right_title
   if request.page_type == 'index'
-    assign left_heading = section.settings.left_eyebrow | split: " - " | last | default: section.settings.left_title
-    assign right_heading = section.settings.right_eyebrow | split: " - " | last | default: section.settings.right_title
+    assign left_heading = section.settings.left_eyebrow | default: section.settings.left_title
+    assign right_heading = section.settings.right_eyebrow | default: section.settings.right_title
   endif
 %}
 
@@ -46,8 +46,8 @@
         <span class="nwy-split-cta__overlay" aria-hidden="true"></span>
 
         <div class="nwy-split-cta__content">
-          {% if section.settings.left_eyebrow != blank %}
-            <p class="nwy-split-cta__eyebrow">{% if request.page_type == "index" %}{{ section.settings.left_eyebrow | split: " - " | first | escape }}{% else %}{{ section.settings.left_eyebrow | escape }}{% endif %}</p>
+          {% if section.settings.left_eyebrow != blank and request.page_type != 'index' %}
+            <p class="nwy-split-cta__eyebrow">{{ section.settings.left_eyebrow | escape }}</p>
           {% endif %}
 
           {% if left_heading != blank %}
@@ -87,8 +87,8 @@
         <span class="nwy-split-cta__overlay" aria-hidden="true"></span>
 
         <div class="nwy-split-cta__content">
-          {% if section.settings.right_eyebrow != blank %}
-            <p class="nwy-split-cta__eyebrow">{% if request.page_type == "index" %}{{ section.settings.right_eyebrow | split: " - " | first | escape }}{% else %}{{ section.settings.right_eyebrow | escape }}{% endif %}</p>
+          {% if section.settings.right_eyebrow != blank and request.page_type != 'index' %}
+            <p class="nwy-split-cta__eyebrow">{{ section.settings.right_eyebrow | escape }}</p>
           {% endif %}
 
           {% if right_heading != blank %}
