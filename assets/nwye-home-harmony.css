@@ -1,0 +1,195 @@
+/* NWYE homepage only: editorial hierarchy and balanced vertical rhythm. */
+#MainContent {
+  --nwy-type-display: clamp(44px, 4.8vw, 72px);
+  --nwy-type-section: clamp(32px, 3vw, 40px);
+  --nwy-type-card: clamp(17px, 1.45vw, 22px);
+  --nwy-type-body: 16px;
+  --nwy-type-label: 11px;
+  --nwy-leading-display: 1.06;
+  --nwy-leading-body: 1.6;
+  --nwy-tracking-display: -.04em;
+  --nwye-home-rail: clamp(24px, 4vw, 64px);
+}
+
+/* Header: retain the new mark, reduce its weight, keep comfortable hit targets. */
+#header-group .announcement-bar {
+  --padding-block-start: 8px;
+  --padding-block-end: 8px;
+  padding-block: 8px;
+}
+#header-group .announcement-bar .announcement-bar__text {
+  font-size: 11px;
+  line-height: 1.45;
+  letter-spacing: .045em;
+}
+#header-component .header-logo .header-logo__image {
+  height: 44px;
+  width: auto;
+  max-width: 100%;
+}
+#header-component .header__row--top .header__columns {
+  --padding-block-start: 10px;
+  --padding-block-end: 10px;
+}
+@media (min-width: 750px) {
+  #header-component .menu-list__link {
+    font-size: 13px;
+    letter-spacing: .035em;
+  }
+}
+
+/* Hero: two deliberate headline lines where space permits. */
+#MainContent .nwy-home-hero .nwy-home-hero__content {
+  padding: clamp(32px, 4vw, 64px) var(--nwye-home-rail);
+}
+#MainContent .nwy-home-hero .nwy-home-hero__heading {
+  max-width: 100%;
+  font-size: var(--nwy-type-display);
+  line-height: 1.06;
+  letter-spacing: -.045em;
+  text-wrap: initial;
+}
+#MainContent .nwy-home-hero .nwy-home-hero__text {
+  margin-top: 20px;
+  max-width: 43ch;
+  font-size: 16px;
+  line-height: 1.6;
+}
+#MainContent .nwy-home-hero .nwy-home-hero__text p {
+  margin-block: 0;
+}
+#MainContent .nwy-home-hero .nwy-home-hero__actions {
+  margin-top: 24px;
+  gap: 10px;
+}
+#MainContent .nwy-home-hero .nwy-home-hero__button {
+  padding: 12px 18px;
+  min-height: 48px;
+  font-size: 11px;
+  line-height: 1.35;
+  letter-spacing: .06em;
+}
+@media (min-width: 750px) {
+  #MainContent .nwy-home-hero .nwy-home-hero__image {
+    object-position: 65% center;
+  }
+}
+
+/* Section rhythm: calmer headings and aligned editorial rails. */
+#MainContent .nwye-edit {
+  padding: clamp(40px, 4.2vw, 64px) clamp(16px, 3vw, 40px);
+}
+#MainContent .nwye-edit .nwye-edit__header,
+#MainContent .nwy-process .nwy-process__header,
+#MainContent .nwy-journal .nwy-journal__header,
+#MainContent .nwy-wild .nwy-wild__header {
+  margin-bottom: clamp(24px, 2.5vw, 36px);
+}
+#MainContent .nwy-process .nwy-process-card:first-child .nwy-process-card__title,
+#MainContent .nwy-journal .nwy-journal-card:first-child .nwy-journal-card__title {
+  font-size: clamp(23px, 2.3vw, 32px);
+  line-height: 1.13;
+}
+#MainContent .nwy-split-cta .nwy-split-cta__title,
+#MainContent .nwy-split-cta .nwy-split-cta__panel--right .nwy-split-cta__title {
+  font-size: clamp(30px, 3vw, 40px);
+  line-height: 1.06;
+  letter-spacing: -.04em;
+}
+#MainContent .nwy-wild .nwy-wild__container {
+  max-width: 1560px;
+}
+#MainContent .nwy-wild .nwy-wild__description {
+  padding-top: 0;
+  font-size: 16px;
+  line-height: 1.6;
+}
+#MainContent .nwye-finder-banner {
+  padding: 40px clamp(16px, 3vw, 40px);
+}
+#MainContent .nwye-finder-banner .nwye-finder-main {
+  gap: clamp(24px, 3vw, 40px);
+}
+#MainContent .nwye-finder-banner .nwye-finder-main h2 {
+  font-size: var(--nwy-type-section);
+  line-height: 1.08;
+  letter-spacing: -.04em;
+}
+#MainContent .section-nwye-stores-reviews .nwye-merci-feature__title,
+#MainContent .section-nwye-stores-reviews .nwye-retail__headline,
+#MainContent .section-nwye-stores-reviews .nwye-reviews__headline {
+  font-size: var(--nwy-type-section);
+  line-height: 1.08;
+  letter-spacing: -.04em;
+  font-weight: 700;
+}
+#MainContent .section-nwye-stores-reviews .nwye-merci-feature__description,
+#MainContent .section-nwye-stores-reviews .nwye-retail__description,
+#MainContent .section-nwye-stores-reviews .nwye-reviews__intro {
+  font-size: 16px;
+  line-height: 1.6;
+}
+#MainContent .section-nwye-stores-reviews .nwye-merci-feature {
+  padding-block: 40px 48px;
+}
+#MainContent .section-nwye-stores-reviews .nwye-reviews {
+  padding-block: 40px 48px;
+  gap: clamp(24px, 3vw, 40px);
+}
+
+@media (max-width: 749px) {
+  #MainContent {
+    --nwy-type-display: clamp(32px, 9.5vw, 42px);
+    --nwy-type-section: clamp(26px, 7.5vw, 32px);
+    --nwye-home-rail: 16px;
+  }
+  #header-component .header-logo .header-logo__image {
+    height: 30px;
+    width: auto;
+    max-width: 110px;
+  }
+  #header-component .header__row--top .header__columns {
+    --padding-block-start: 8px;
+    --padding-block-end: 8px;
+  }
+  #header-group .announcement-bar .announcement-bar__text {
+    font-size: 10px;
+  }
+  #MainContent .nwy-home-hero .nwy-home-hero__content {
+    padding: 24px var(--nwye-home-rail) 32px;
+  }
+  #MainContent .nwy-home-hero .nwy-home-hero__heading {
+    font-size: var(--nwy-type-display);
+    line-height: 1.08;
+    overflow-wrap: break-word;
+  }
+  #MainContent .nwy-home-hero .nwy-home-hero__text {
+    font-size: 15px;
+    margin-top: 16px;
+  }
+  #MainContent .nwy-home-hero .nwy-home-hero__actions {
+    margin-top: 20px;
+  }
+  #MainContent .nwye-edit {
+    padding: 36px 16px;
+  }
+  #MainContent .nwy-wild .nwy-wild__description {
+    font-size: 15px;
+  }
+  #MainContent .nwy-split-cta .nwy-split-cta__title,
+  #MainContent .nwy-split-cta .nwy-split-cta__panel--right .nwy-split-cta__title {
+    font-size: var(--nwy-type-section);
+  }
+  #MainContent .nwye-finder-banner {
+    padding-block: 32px;
+  }
+  #MainContent .section-nwye-stores-reviews .nwye-merci-feature,
+  #MainContent .section-nwye-stores-reviews .nwye-reviews {
+    padding-block: 32px;
+  }
+  #MainContent .section-nwye-stores-reviews .nwye-merci-feature__description,
+  #MainContent .section-nwye-stores-reviews .nwye-retail__description,
+  #MainContent .section-nwye-stores-reviews .nwye-reviews__intro {
+    font-size: 15px;
+  }
+}

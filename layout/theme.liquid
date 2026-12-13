@@ -29,6 +29,9 @@
     {%- render 'nwy-breadcrumb-schema' -%}
     {%- render 'nwye-website-schema' -%}
     {%- render 'stylesheets' -%}
+    {% if request.page_type == "index" %}
+      {{ "nwye-home-harmony.css" | asset_url | stylesheet_tag }}
+    {% endif %}
     {%- render 'fonts' -%}
     {%- render 'scripts' -%}
     {%- render 'theme-styles-variables' -%}
