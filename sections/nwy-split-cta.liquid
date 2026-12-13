@@ -5,6 +5,10 @@
   assign right_heading = section.settings.right_title
   if request.page_type == 'index'
     assign left_heading = section.settings.left_eyebrow | default: section.settings.left_title
+    assign left_handle = left_link | split: "?" | first | split: "/" | last
+    assign right_handle = right_link | split: "?" | first | split: "/" | last
+    assign left_collection = collections[left_handle]
+    assign right_collection = collections[right_handle]
     assign right_heading = section.settings.right_eyebrow | default: section.settings.right_title
   endif
 %}
@@ -59,10 +63,14 @@
           {% endif %}
 
           {% if section.settings.left_button_label != blank and left_link != blank %}
+            {% if request.page_type == 'index' and left_collection != blank %}
+              {% render 'nwy-drop-disclosure', collection: left_collection, label: section.settings.left_button_label, collection_link: left_link %}
+            {% else %}
             <a class="nwy-split-cta__button" href="{{ left_link }}">
               <span>{{ section.settings.left_button_label | escape }}</span>
               <span aria-hidden="true">↗</span>
             </a>
+            {% endif %}
           {% endif %}
         </div>
       </article>
@@ -100,10 +108,14 @@
           {% endif %}
 
           {% if section.settings.right_button_label != blank and right_link != blank %}
+            {% if request.page_type == 'index' and right_collection != blank %}
+              {% render 'nwy-drop-disclosure', collection: right_collection, label: section.settings.right_button_label, collection_link: right_link %}
+            {% else %}
             <a class="nwy-split-cta__button" href="{{ right_link }}">
               <span>{{ section.settings.right_button_label | escape }}</span>
               <span aria-hidden="true">↗</span>
             </a>
+            {% endif %}
           {% endif %}
         </div>
       </article>
@@ -293,24 +305,32 @@
 
 {% if request.page_type == 'index' %}
 {% style %}
-#NWY-SplitCTA-{{ section.id }} .nwy-split-cta__grid {grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:stretch;}
-#NWY-SplitCTA-{{ section.id }} .nwy-split-cta__panel--left {min-height:clamp(420px,42vw,610px);}
-#NWY-SplitCTA-{{ section.id }} .nwy-split-cta__panel--left .nwy-split-cta__content {min-height:clamp(420px,42vw,610px);height:100%;}
-#NWY-SplitCTA-{{ section.id }} .nwy-split-cta__panel--left .nwy-split-cta__overlay {opacity:.52;}
-#NWY-SplitCTA-{{ section.id }} .nwy-split-cta__title {max-width:16ch;overflow-wrap:anywhere;line-height:1.02;}
-#NWY-SplitCTA-{{ section.id }} .nwy-split-cta__panel--right {background:#f6f5f1;color:#111;display:flex;flex-direction:column;min-height:0;}
-#NWY-SplitCTA-{{ section.id }} .nwy-split-cta__panel--right .nwy-split-cta__image,
-#NWY-SplitCTA-{{ section.id }} .nwy-split-cta__panel--right .nwy-split-cta__placeholder {position:static;inset:auto;width:100%;height:auto;aspect-ratio:5/4;object-fit:contain;background:#e8e6e0;transform:none;}
-#NWY-SplitCTA-{{ section.id }} .nwy-split-cta__panel--right .nwy-split-cta__overlay {display:none;}
-#NWY-SplitCTA-{{ section.id }} .nwy-split-cta__panel--right .nwy-split-cta__content {min-height:0;flex:1;justify-content:center;padding:clamp(24px,3vw,40px);}
-#NWY-SplitCTA-{{ section.id }} .nwy-split-cta__panel--right .nwy-split-cta__title {font-size:clamp(30px,3.3vw,48px);}
-#NWY-SplitCTA-{{ section.id }} .nwy-split-cta__panel--right .nwy-split-cta__button:hover {background:#111;color:#fff;}
-#NWY-SplitCTA-{{ section.id }} .nwy-split-cta__button {white-space:normal;line-height:1.3;}
-#NWY-SplitCTA-{{ section.id }} a:focus-visible {outline:2px solid currentColor;outline-offset:4px;}
+#NWY-SplitCTA-{{ section.id }} .nwy-split-cta__grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start;min-height:0;}
+#NWY-SplitCTA-{{ section.id }} .nwy-split-cta__panel {display:flex;flex-direction:column;min-height:0;overflow:visible;background:#f6f5f1;color:#111;}
+#NWY-SplitCTA-{{ section.id }} .nwy-split-cta__image,
+#NWY-SplitCTA-{{ section.id }} .nwy-split-cta__placeholder {position:static;inset:auto;width:100%;height:auto;aspect-ratio:5/4;object-fit:cover;transform:none;}
+#NWY-SplitCTA-{{ section.id }} .nwy-split-cta__panel:hover .nwy-split-cta__image {transform:none;}
+#NWY-SplitCTA-{{ section.id }} .nwy-split-cta__overlay {display:none;}
+#NWY-SplitCTA-{{ section.id }} .nwy-split-cta__content {min-height:0;justify-content:flex-start;padding:clamp(20px,3vw,40px);width:100%;}
+#NWY-SplitCTA-{{ section.id }} .nwy-split-cta__title {max-width:none;min-height:2.12em;font-size:clamp(26px,3vw,40px);line-height:1.06;letter-spacing:-.04em;text-wrap:balance;}
+#NWY-SplitCTA-{{ section.id }} .nwy-split-cta__text {max-width:none;min-height:2.9em;margin-top:12px;}
+#NWY-SplitCTA-{{ section.id }} .nwy-split-cta__button {width:100%;justify-content:space-between;margin-top:16px;white-space:normal;line-height:1.3;cursor:pointer;transform:none;}
+#NWY-SplitCTA-{{ section.id }} .nwy-split-cta__button:hover {background:#111;color:#fff;transform:none;}
+#NWY-SplitCTA-{{ section.id }} .nwy-drop-disclosure {width:100%;}
+#NWY-SplitCTA-{{ section.id }} summary {list-style:none;}
+#NWY-SplitCTA-{{ section.id }} summary::-webkit-details-marker {display:none;}
+#NWY-SplitCTA-{{ section.id }} details[open] .nwy-drop-chevron {transform:rotate(180deg);}
+#NWY-SplitCTA-{{ section.id }} .nwy-drop-list {list-style:none;margin:0;padding:0;border:1px solid #111;border-top:0;background:#fff;}
+#NWY-SplitCTA-{{ section.id }} .nwy-drop-list li+li {border-top:1px solid #d8d7d1;}
+#NWY-SplitCTA-{{ section.id }} .nwy-drop-list a {display:flex;gap:12px;align-items:center;min-height:48px;padding:12px;color:#111;text-decoration:none;font-size:14px;}
+#NWY-SplitCTA-{{ section.id }} .nwy-drop-list a:hover {background:#f6f5f1;text-decoration:underline;}
+#NWY-SplitCTA-{{ section.id }} .nwy-drop-list img {width:48px;height:48px;object-fit:contain;flex-shrink:0;}
+#NWY-SplitCTA-{{ section.id }} .nwy-drop-list a span:last-child {margin-left:auto;}
+#NWY-SplitCTA-{{ section.id }} :is(a,summary):focus-visible {outline:2px solid currentColor;outline-offset:3px;}
 @media(max-width:749px){
- #NWY-SplitCTA-{{ section.id }} .nwy-split-cta__grid {grid-template-columns:1fr;gap:16px;min-height:0;}
- #NWY-SplitCTA-{{ section.id }} .nwy-split-cta__panel--left,#NWY-SplitCTA-{{ section.id }} .nwy-split-cta__panel--left .nwy-split-cta__content {min-height:340px;}
- #NWY-SplitCTA-{{ section.id }} .nwy-split-cta__panel--right .nwy-split-cta__content {padding:24px;}
+ #NWY-SplitCTA-{{ section.id }} .nwy-split-cta__grid {grid-template-columns:1fr;gap:24px;}
+ #NWY-SplitCTA-{{ section.id }} .nwy-split-cta__content {padding:24px 16px;}
+ #NWY-SplitCTA-{{ section.id }} .nwy-split-cta__title,#NWY-SplitCTA-{{ section.id }} .nwy-split-cta__text {min-height:0;}
 }
 {% endstyle %}
 {% endif %}

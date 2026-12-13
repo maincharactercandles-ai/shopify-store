@@ -1,0 +1,14 @@
+<details class="nwy-drop-disclosure">
+  <summary class="nwy-split-cta__button">
+    <span>{{ label | escape }}</span><span class="nwy-drop-chevron" aria-hidden="true">⌄</span>
+  </summary>
+  <ul class="nwy-drop-list" role="list">
+    <li><a href="{{ collection_link }}">{{ 'actions.view_all' | t }}</a></li>
+    {% for item in collection.products %}
+      <li><a href="{{ item.url }}">
+        {% if item.featured_image != blank %}{{ item.featured_image | image_url: width: 120 | image_tag: loading: 'lazy', widths: '60, 120', alt: '' }}{% endif %}
+        <span>{{ item.title | escape }}</span><span aria-hidden="true">↗</span>
+      </a></li>
+    {% endfor %}
+  </ul>
+</details>
