@@ -1,0 +1,55 @@
+{% liquid
+  assign gift_collection = section.settings.collection
+  assign gift_products = gift_collection.products | sort: 'title'
+  assign available_count = 0
+  for item in gift_products
+    if item.available
+      assign available_count = available_count | plus: 1
+    endif
+  endfor
+%}
+<section id="Gift-{{ section.id }}" class="nwy-gift-edit">
+  <header class="ng-hero">
+    <div><h1>{{ page.title | escape }}</h1><div class="ng-copy">{{ page.content }}</div><a class="ng-button" href="#Gift-selection-{{ section.id }}">{{ section.settings.cta | escape }} <span aria-hidden="true">↘</span></a></div>
+    {% if section.settings.image != blank %}{{ section.settings.image | image_url: width: 1400 | image_tag: widths: '480,750,1000,1400', sizes: '(min-width: 750px) 50vw, 100vw', loading: 'eager' }}{% endif %}
+  </header>
+  <div id="Gift-selection-{{ section.id }}" class="ng-selection">
+    <h2>{{ section.settings.selection_title | escape }}</h2>
+    <div class="ng-grid">
+    {% for item in gift_products %}
+      {% if item.available %}
+      <article><a href="{{ item.url }}">
+        {% if item.featured_image != blank %}{{ item.featured_image | image_url: width: 900 | image_tag: widths: '320,480,640,900', sizes: '(min-width: 750px) 33vw, 100vw', loading: 'lazy', alt: item.title }}{% endif %}
+        <div class="ng-meta"><h3>{{ item.title | escape }}</h3><span>{{ item.price | money }}</span></div>
+      </a></article>
+      {% endif %}
+    {% endfor %}
+    </div>
+    {% if available_count == 0 %}<a class="ng-button" href="{{ gift_collection.url | default: routes.all_products_collection_url }}">{{ section.settings.shop_label | escape }}</a>{% endif %}
+  </div>
+  <div class="ng-footer"><div><h2>{{ section.settings.guide_title | escape }}</h2><p>{{ section.settings.guide_text | escape }}</p></div><a class="ng-button" href="{{ section.settings.guide_link }}">{{ section.settings.guide_label | escape }} <span aria-hidden="true">↗</span></a></div>
+</section>
+{% style %}
+#Gift-{{ section.id }}{padding:clamp(24px,4vw,64px) clamp(16px,3vw,48px);background:#f6f5f1;color:#111}
+#Gift-{{ section.id }} .ng-hero,#Gift-{{ section.id }} .ng-selection,#Gift-{{ section.id }} .ng-footer{max-width:1480px;margin-inline:auto}
+#Gift-{{ section.id }} .ng-hero{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+#Gift-{{ section.id }} h1{font-size:clamp(44px,6.5vw,96px);line-height:.98;letter-spacing:-.06em;margin:0 0 24px;color:inherit}
+#Gift-{{ section.id }} h2{font-size:var(--nwy-type-section,32px);line-height:1.1;margin:0 0 24px;color:inherit}
+#Gift-{{ section.id }} .ng-copy{max-width:56ch;line-height:1.6}
+#Gift-{{ section.id }} .ng-hero img{width:100%;height:auto;aspect-ratio:5/4;object-fit:cover;display:block}
+#Gift-{{ section.id }} .ng-button{display:inline-flex;align-items:center;justify-content:space-between;gap:24px;padding:12px 20px;min-height:48px;border:1px solid currentColor;color:inherit;text-decoration:none;margin-top:16px}
+#Gift-{{ section.id }} a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+#Gift-{{ section.id }} .ng-selection{padding-block:64px}
+#Gift-{{ section.id }} .ng-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#Gift-{{ section.id }} .ng-grid a{display:block;color:inherit;text-decoration:none}
+#Gift-{{ section.id }} .ng-grid img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;background:#e8e6e0}
+#Gift-{{ section.id }} .ng-meta{display:flex;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid #ccc}
+#Gift-{{ section.id }} .ng-meta h3{font-size:15px;line-height:1.35;margin:0;color:inherit}
+#Gift-{{ section.id }} .ng-meta span{white-space:nowrap}
+#Gift-{{ section.id }} .ng-footer{border-top:1px solid #111;padding-block:32px;display:flex;justify-content:space-between;align-items:center;gap:24px}
+#Gift-{{ section.id }} .ng-footer h2{margin-bottom:8px}
+@media(max-width:749px){#Gift-{{ section.id }} .ng-hero{grid-template-columns:1fr;gap:24px}#Gift-{{ section.id }} .ng-grid{grid-template-columns:1fr 1fr;gap:12px}#Gift-{{ section.id }} .ng-meta{flex-direction:column;gap:4px}#Gift-{{ section.id }} .ng-footer{display:block}#Gift-{{ section.id }} .ng-selection{padding-block:40px}}
+{% endstyle %}
+{% schema %}
+{"name":"NWY — Gift Edit","settings":[{"type":"image_picker","id":"image","label":"Hero image"},{"type":"collection","id":"collection","label":"Gift collection"},{"type":"text","id":"cta","label":"Hero button","default":"Explore the gift edit"},{"type":"text","id":"selection_title","label":"Selection heading","default":"The gift selection."},{"type":"text","id":"shop_label","label":"Shop fallback","default":"Explore the collection"},{"type":"text","id":"guide_title","label":"Guide heading","default":"Find their object."},{"type":"text","id":"guide_text","label":"Guide copy","default":"Choose a fragrance that feels like them."},{"type":"text","id":"guide_label","label":"Guide button","default":"Find your object"},{"type":"url","id":"guide_link","label":"Guide link"}],"presets":[{"name":"NWY — Gift Edit"}]}
+{% endschema %}
