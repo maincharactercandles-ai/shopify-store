@@ -405,5 +405,14 @@
     "home_title": "Bougies design fabriquées à Paris | NOT WHAT YOU EXPECT.",
     "home_description": "Découvrez NOT WHAT YOU EXPECT : des bougies design coulées à la main à Paris, en cire de soja, aux fragrances de Grasse et aux contenants réutilisables.",
     "hero_alt": "Bougies parfumées et objets design NOT WHAT YOU EXPECT"
+  },
+  "shopify": {
+    "checkout": {
+      "payment": {
+        "pending_payment": {
+          "open_test_payment": "Ouvrir le paiement test"
+        }
+      }
+    }
   }
 }
