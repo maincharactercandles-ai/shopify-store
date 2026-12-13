@@ -428,5 +428,17 @@
     "care_heading": "Cuida tu vela.",
     "care_text": "Consulta nuestra guía de uso responsable y cuidado de las velas.",
     "care_cta": "Leer la guía de cuidado"
+  },
+  "nwye_faq": {
+    "kicker": "AYUDA E INFORMACIÓN",
+    "title": "Preguntas frecuentes.",
+    "intro": "Nuestros objetos, su segunda vida y tu pedido.",
+    "objects": "Los objetos",
+    "care": "Cuidado y reutilización",
+    "orders": "Pedidos y envíos",
+    "studio": "Estudio y distribuidores",
+    "help": "¿Tienes otra pregunta?",
+    "help_text": "Estamos aquí para ayudarte.",
+    "contact": "CONTÁCTANOS"
   }
 }

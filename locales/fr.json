@@ -419,5 +419,17 @@
     "care_heading": "Prendre soin de votre bougie.",
     "care_text": "Retrouvez nos conseils d’utilisation responsable et d’entretien de votre bougie.",
     "care_cta": "Lire le guide d’utilisation"
+  },
+  "nwye_faq": {
+    "kicker": "AIDE & INFORMATIONS",
+    "title": "Questions fréquentes.",
+    "intro": "Nos objets, leur seconde vie et votre commande.",
+    "objects": "Les objets",
+    "care": "Entretien et réutilisation",
+    "orders": "Commandes et livraison",
+    "studio": "Studio et revendeurs",
+    "help": "Encore une question ?",
+    "help_text": "Nous sommes là pour vous aider.",
+    "contact": "CONTACTEZ-NOUS"
   }
 }

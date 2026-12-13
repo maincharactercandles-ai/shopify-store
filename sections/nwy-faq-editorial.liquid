@@ -1,18 +1,18 @@
 <section id="NWY-FAQ-{{ section.id }}" class="nwy-faq-ed">
   <div class="nf-inner">
     <header class="nf-header">
-      <p class="nf-kicker">HELP &amp; INFORMATION</p>
-      <h1>Frequently asked questions.</h1>
-      <p>About our objects, their second life and your order.</p>
+      <p class="nf-kicker">{{ 'nwye_faq.kicker' | t | escape }}</p>
+      <h1>{{ 'nwye_faq.title' | t | escape }}</h1>
+      <p>{{ 'nwye_faq.intro' | t | escape }}</p>
     </header>
     {% assign categories = 'objects,care,orders,studio' | split: ',' %}
     <div class="nf-content">
       {% for category in categories %}
         {% case category %}
-          {% when 'objects' %}{% assign title = 'The objects' %}
-          {% when 'care' %}{% assign title = 'Care & reuse' %}
-          {% when 'orders' %}{% assign title = 'Orders & delivery' %}
-          {% when 'studio' %}{% assign title = 'Studio & retailers' %}
+          {% when 'objects' %}{% assign title = 'nwye_faq.objects' | t %}
+          {% when 'care' %}{% assign title = 'nwye_faq.care' | t %}
+          {% when 'orders' %}{% assign title = 'nwye_faq.orders' | t %}
+          {% when 'studio' %}{% assign title = 'nwye_faq.studio' | t %}
         {% endcase %}
         <section class="nf-group">
           <h2>{{ title | escape }}</h2>
@@ -28,8 +28,8 @@
       {% endfor %}
     </div>
     <footer class="nf-help">
-      <div><h2>Still have a question?</h2><p>We’re here to help.</p></div>
-      <a href="mailto:contact@notwhatyouexpect.fr">CONTACT US <span aria-hidden="true">↗</span></a>
+      <div><h2>{{ 'nwye_faq.help' | t | escape }}</h2><p>{{ 'nwye_faq.help_text' | t | escape }}</p></div>
+      <a href="mailto:contact@notwhatyouexpect.fr">{{ 'nwye_faq.contact' | t | escape }} <span aria-hidden="true">↗</span></a>
     </footer>
   </div>
 </section>

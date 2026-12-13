@@ -419,5 +419,17 @@
     "care_heading": "Make the most of your candle.",
     "care_text": "Read our guide to responsible use and caring for your candle.",
     "care_cta": "Read the candle care guide"
+  },
+  "nwye_faq": {
+    "kicker": "HELP & INFORMATION",
+    "title": "Frequently asked questions.",
+    "intro": "About our objects, their second life and your order.",
+    "objects": "The objects",
+    "care": "Care & reuse",
+    "orders": "Orders & delivery",
+    "studio": "Studio & retailers",
+    "help": "Still have a question?",
+    "help_text": "We’re here to help.",
+    "contact": "CONTACT US"
   }
 }
