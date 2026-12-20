@@ -18,6 +18,21 @@
     endif
   endif
 %}
+{% case localization.language.iso_code %}
+{% when 'fr' %}
+  {% assign tagline = 'Bougies parfumées / Paris' %}
+  {% assign note = 'Pêche & musc' %}
+  {% assign object_alt = 'Une main allume la bougie jaune OBJECT 06 dans son verre sculptural.' %}
+{% when 'es' %}
+  {% assign tagline = 'Velas aromáticas / París' %}
+  {% assign note = 'Melocotón y almizcle' %}
+  {% assign object_alt = 'Una mano enciende la vela amarilla OBJECT 06 en su vaso de vidrio escultural.' %}
+{% else %}
+  {% assign tagline = 'Scented candles / Paris' %}
+  {% assign note = 'Peach & musk' %}
+  {% assign object_alt = 'A hand lights the yellow OBJECT 06 candle in its sculptural glass vessel.' %}
+{% endcase %}
+{% if desktop_image.src contains 'OBJECT-06-Peach-Musk' %}{% assign hero_image_alt = object_alt %}{% endif %}
 
 <section
   id="NWY-Hero-{{ section.id }}"
@@ -59,7 +74,7 @@
             | image_tag:
               class: 'nwy-home-hero__image',
               widths: '390, 480, 640, 750, 900, 1000, 1250, 1500, 1800, 2200, 2600',
-              sizes: '100vw',
+              sizes: "(max-width: 749px) 100vw, 51vw",
               loading: image_loading,
               fetchpriority: image_fetchpriority,
               preload: image_preload,
@@ -73,13 +88,12 @@
       {% if section.settings.show_overlay %}
         <span class="nwy-home-hero__overlay" aria-hidden="true"></span>
       {% endif %}
+      {% if desktop_image.src contains 'OBJECT-06-Peach-Musk' %}<span class="nwye-caption">OBJECT 06 &nbsp; — &nbsp; {{ note | upcase | escape }}</span>{% endif %}
     </div>
 
     <div class="nwy-home-hero__content nwy-home-hero__content--{{ section.settings.content_position }}">
       <div class="nwy-home-hero__content-inner">
-        {% if section.settings.eyebrow != blank %}
-          <p class="nwy-home-hero__eyebrow">{{ section.settings.eyebrow | escape }}</p>
-        {% endif %}
+        <p class="nwy-home-hero__eyebrow">{{ section.settings.eyebrow | default: tagline | escape }}</p>
 
         {% if section.settings.heading != blank %}
           <h1 class="nwy-home-hero__heading">{{ section.settings.heading | newline_to_br }}</h1>
@@ -104,6 +118,17 @@
             {% endif %}
           </div>
         {% endif %}
+{% if template.name == 'index' %}
+{% case localization.language.iso_code %}
+{% when 'fr' %}{% assign subtitle = 'Label décerné par la Ville de Paris' %}{% assign listing = 'Voir la fiche officielle' %}
+{% when 'es' %}{% assign subtitle = 'Sello otorgado por la Ciudad de París' %}{% assign listing = 'Ver la ficha oficial' %}
+{% else %}{% assign subtitle = 'Label awarded by the City of Paris' %}{% assign listing = 'View official listing' %}
+{% endcase %}
+<a class="nwye-cert" href="https://www.fabriqueaparis.fr/produits/bougies-comme-objet-industriel/" target="_blank" rel="noopener noreferrer" title="{{ listing }}">
+<img src="https://cdn.shopify.com/s/files/1/0940/6791/7178/files/FAP_LOGO_2027-fond-noir.jpg?v=1796355634&amp;width=220" width="504" height="406" alt="" loading="lazy">
+<span><strong>Fabriqué à Paris 2027</strong>{{ subtitle }}</span><span aria-hidden="true">↗</span>
+</a>
+{% endif %}
       </div>
     </div>
   </div>
@@ -338,6 +363,73 @@
 }
 @media(prefers-reduced-motion:reduce){#NWY-Hero-{{ section.id }} .nwy-home-hero__button{transition:none;transform:none;}}
 {% endstyle %}
+{% if template.name == 'index' %}
+{% style %}
+#NWY-Hero-{{ section.id }} {
+  .nwy-home-hero__inner{display:grid;grid-template-columns:49% 51%;min-height:clamp(470px,42.2vw,780px);height:auto}
+  .nwy-home-hero__media{position:relative;grid-column:2;grid-row:1;inset:auto;height:auto;align-self:stretch}
+  .nwy-home-hero__media picture{position:absolute;inset:0;display:block}
+  .nwy-home-hero__media img{width:100%;height:100%;object-fit:cover;object-position:50% 42%}
+  .nwy-home-hero__content{grid-column:1;grid-row:1;position:relative;inset:auto;padding:3.5vw 4.44vw;display:flex;align-items:center;min-height:0;height:auto;color:var(--hero-text)}
+  .nwy-home-hero__content-inner{max-width:none;width:100%}
+  .nwy-home-hero__heading{max-width:100%;font-size:clamp(27px,3.81vw,96px);letter-spacing:-.068em;line-height:1.02;margin:0;text-wrap:balance}
+  .nwy-home-hero__text{font-size:clamp(16px,1.32vw,23px);line-height:1.45;max-width:42ch;margin:24px 0 0}
+  .nwy-home-hero__eyebrow{font-size:12px;letter-spacing:.06em;margin-bottom:32px}
+  .nwy-home-hero__actions{margin-top:32px}
+  .nwy-home-hero__button--primary{display:inline-flex;justify-content:space-between;align-items:center;gap:32px;padding:0 22px;min-height:56px;background:#101010;color:white;border:1px solid #101010;font-size:12px}
+  .nwy-home-hero__button--primary:after{content:'→';font-size:21px;font-weight:400}
+  .nwy-home-hero__button--primary:hover{color:#101010;background:white}
+  .nwye-caption{position:absolute;left:4%;bottom:4%;color:white;font-size:11px;font-weight:700;letter-spacing:.045em;line-height:1.4}
+}
+@media(max-width:749px){
+ #NWY-Hero-{{ section.id }} {
+  .nwy-home-hero__inner{display:flex;flex-direction:column;min-height:0}
+  .nwy-home-hero__media{height:min(89vw,480px);aspect-ratio:auto;width:100%;flex:none}
+  .nwy-home-hero__content{padding:28px 20px 30px;width:100%}
+  .nwy-home-hero__heading{font-size:clamp(26px,8.75vw,57px)}
+  .nwy-home-hero__text{margin-top:15px;font-size:16px}
+  .nwy-home-hero__eyebrow{font-size:11px;margin-bottom:16px}
+  .nwy-home-hero__actions{margin-top:21px}
+  .nwy-home-hero__button--primary{width:100%;min-height:48px;font-size:11px;gap:8px}
+  .nwye-caption{font-size:9px;left:20px}
+ }
+}
+{% endstyle %}
+{% style %}
+@media(min-width:750px){
+  #NWY-Hero-{{ section.id }} .nwy-home-hero__content .nwy-home-hero__heading{
+    font-size:clamp(27px,3.8vw,96px)!important;
+    max-width:100%!important;
+    letter-spacing:-.068em!important;
+    line-height:1.04!important;
+  }
+}
+#NWY-Hero-{{ section.id }} .nwye-cert{display:flex;align-items:center;color:#111;gap:18px;border-top:1px solid #ccc9c2;padding-top:26px;margin-top:clamp(34px,4.6vw,78px);font-size:14px;line-height:1.35;text-decoration:none}
+#NWY-Hero-{{ section.id }} .nwye-cert strong{display:block;font:700 21px/1.2 var(--font-heading--family);letter-spacing:-.04em;margin-bottom:4px}
+#NWY-Hero-{{ section.id }} .nwye-cert img{width:74px;height:auto}
+#NWY-Hero-{{ section.id }} .nwye-cert span:last-child{margin-left:auto;font-size:23px}
+#NWY-Hero-{{ section.id }} .nwye-cert:hover strong{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:749px){
+#NWY-Hero-{{ section.id }} .nwye-cert{font-size:11px;gap:12px;padding-top:16px;margin-top:20px}
+#NWY-Hero-{{ section.id }} .nwye-cert strong{font-size:16px}
+#NWY-Hero-{{ section.id }} .nwye-cert img{width:50px}
+#NWY-Hero-{{ section.id }} .nwye-cert span:last-child{font-size:18px}
+}
+#NWY-Hero-{{ section.id }}{max-width:1440px;width:calc(100% - 80px);margin:24px auto 0}
+#NWY-Hero-{{ section.id }} .nwy-home-hero__inner{grid-template-columns:45% 55%;min-height:clamp(470px,41vw,620px)}
+#NWY-Hero-{{ section.id }} .nwy-home-hero__content{padding:clamp(28px,3.8vw,56px)}
+@media(min-width:750px){
+#NWY-Hero-{{ section.id }} .nwy-home-hero__content .nwy-home-hero__heading{font-size:clamp(26px,3.52vw,53px)!important}}
+@media(max-width:989px){#NWY-Hero-{{ section.id }}{width:calc(100% - 40px)}}
+@media(max-width:749px){
+#NWY-Hero-{{ section.id }}{width:calc(100% - 32px);margin-top:16px}
+#NWY-Hero-{{ section.id }} .nwy-home-hero__inner{min-height:0}
+#NWY-Hero-{{ section.id }} .nwy-home-hero__media{height:min(81vw,460px)}
+#NWY-Hero-{{ section.id }} .nwy-home-hero__content{padding:24px 20px 20px}
+#NWY-Hero-{{ section.id }} .nwy-home-hero__content .nwy-home-hero__heading{font-size:clamp(23px,8.35vw,54px)!important}
+}
+{% endstyle %}
+{% endif %}
 {% schema %}
 {
   "name": "NWY — Home hero",

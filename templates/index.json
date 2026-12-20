@@ -13,8 +13,8 @@
       "type": "nwy-home-hero",
       "name": "NWY — Home hero",
       "settings": {
-        "desktop_image": "shopify://shop_images/Bougie_ambree_chez_Merci.png",
-        "mobile_image": "shopify://shop_images/Bougie_ambree_chez_Merci.png",
+        "desktop_image": "shopify://shop_images/OBJECT-06-Peach-Musk-Scented-Candle.png",
+        "mobile_image": "",
         "layout": "full",
         "height_desktop": 540,
         "height_mobile": 520,
@@ -25,13 +25,13 @@
         "content_width": 560,
         "primary_label": "Discover the collection",
         "primary_link": "shopify://collections/shop",
-        "secondary_label": "Discover the concept",
-        "secondary_link": "shopify://pages/concept",
-        "show_overlay": true,
+        "secondary_label": "",
+        "secondary_link": "",
+        "show_overlay": false,
         "overlay_color": "#080700",
         "overlay_opacity": 40,
-        "background_color": "#151414",
-        "text_color": "#f6f5f1",
+        "background_color": "#f6f5f1",
+        "text_color": "#111111",
         "accent_color": "#f2a900",
         "side_gutter": 0,
         "max_width": 2600
@@ -98,12 +98,13 @@
       "type": "custom-liquid",
       "name": "t:names.custom_liquid",
       "settings": {
-        "custom_liquid": "{% liquid\n  case localization.language.iso_code\n    when 'fr'\n      assign fap_kicker = 'DISTINCTION DE LA VILLE DE PARIS'\n      assign fap_heading = 'LAURÉAT'\n      assign fap_copy = 'DES OBJETS PARFUMÉS COULÉS À LA MAIN À PARIS'\n      assign fap_link = 'Voir notre fiche officielle'\n    when 'es'\n      assign fap_kicker = 'DISTINCIÓN DE LA CIUDAD DE PARÍS'\n      assign fap_heading = 'GALARDONADOS'\n      assign fap_copy = 'OBJETOS PERFUMADOS VERTIDOS A MANO EN PARÍS'\n      assign fap_link = 'Ver nuestra ficha oficial'\n    else\n      assign fap_kicker = 'RECOGNISED BY THE CITY OF PARIS'\n      assign fap_heading = 'AWARDED'\n      assign fap_copy = 'SCENTED OBJECTS HAND-POURED IN PARIS'\n      assign fap_link = 'View our official listing'\n  endcase\n%}\n<style>\n.nwy-fap-v2{background:#f6f5f1;color:#111;display:grid;grid-template-columns:clamp(104px,17vw,184px) minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,48px);max-width:1000px;margin:0 auto;padding:clamp(20px,3vw,36px) clamp(20px,4vw,48px);box-sizing:border-box}\n.nwy-fap-v2__mark{display:flex;align-items:center;justify-content:center;padding-right:clamp(20px,4vw,40px);border-right:1px solid #111;min-width:0}\n.nwy-fap-v2__mark img{display:block;width:100%;height:auto;max-width:144px;object-fit:contain}\n.nwy-fap-v2__copy{min-width:0}\n.nwy-fap-v2__kicker{font-size:10px;font-weight:600;letter-spacing:.08em;line-height:1.4;margin:0 0 8px}\n.nwy-fap-v2 h2{font-family:var(--font-heading--family);font-weight:700;font-size:clamp(24px,2.7vw,38px);letter-spacing:-.04em;line-height:1.08;margin:0;color:#111;overflow-wrap:normal}\n.nwy-fap-v2__text{font-size:12px;line-height:1.45;font-weight:600;letter-spacing:.035em;margin:10px 0 0;color:#111}\n.nwy-fap-v2__link{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:11px;letter-spacing:.035em;font-weight:700;text-transform:uppercase;text-decoration:underline;text-underline-offset:4px;color:#111}\n.nwy-fap-v2__link:focus-visible{outline:2px solid currentColor;outline-offset:3px}\n@media(max-width:600px){.nwy-fap-v2{grid-template-columns:78px minmax(0,1fr);gap:14px;padding:20px 16px}.nwy-fap-v2__mark{padding-right:12px}.nwy-fap-v2 h2{font-size:clamp(19px,5vw,25px)}.nwy-fap-v2__kicker{font-size:9px;margin-bottom:6px}.nwy-fap-v2__text{font-size:11px;margin-top:8px}}\n</style>\n<section class=\"nwy-fap-v2\" aria-labelledby=\"nwy-fap-title\">\n  <div class=\"nwy-fap-v2__mark\"><img src=\"https://cdn.shopify.com/s/files/1/0940/6791/7178/files/FAP_LOGO_2027-fond-noir.jpg?v=1796355634&amp;width=220\" width=\"504\" height=\"406\" alt=\"Fabriqué à Paris 2027 — Ville de Paris\" loading=\"lazy\"></div>\n  <div class=\"nwy-fap-v2__copy\">\n    <p class=\"nwy-fap-v2__kicker\">{{ fap_kicker | escape }}</p>\n    <h2 id=\"nwy-fap-title\">{{ fap_heading | escape }}<br>FABRIQUÉ À PARIS 2027</h2>\n    <p class=\"nwy-fap-v2__text\">{{ fap_copy | escape }}</p>\n    <a class=\"nwy-fap-v2__link\" href=\"https://www.fabriqueaparis.fr/produits/bougies-comme-objet-industriel/\" target=\"_blank\" rel=\"noopener noreferrer\">{{ fap_link | escape }} <span aria-hidden=\"true\">↗</span></a>\n  </div>\n</section>\n",
-        "color_scheme": "scheme-2",
+        "custom_liquid": "{% case localization.language.iso_code %}\n{% when 'fr' %}{% assign subtitle = 'Label décerné par la Ville de Paris' %}{% assign listing = 'Voir la fiche officielle' %}\n{% when 'es' %}{% assign subtitle = 'Sello otorgado por la Ciudad de París' %}{% assign listing = 'Ver la ficha oficial' %}\n{% else %}{% assign subtitle = 'Label awarded by the City of Paris' %}{% assign listing = 'View official listing' %}\n{% endcase %}\n<style>\n.nwye-label{display:flex;align-items:center;padding:23px 4.44vw;gap:22px;background:#fff;color:#111;border-bottom:1px solid #eee}\n.nwye-label img{width:81px;height:auto}\n.nwye-label h2{color:inherit;font:700 25px/1.1 var(--font-heading--family);letter-spacing:-.05em;margin:0;text-transform:none}\n.nwye-label p{font-size:15px;line-height:1.35;margin:4px 0 0}\n.nwye-label a{margin-left:auto;display:flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;gap:12px;color:inherit;font-size:12px;text-transform:uppercase;font-weight:700;text-decoration:underline;text-underline-offset:4px}\n.nwye-label a span{font-size:19px}\n@media(max-width:749px){.nwye-label{padding:20px 10px 20px 18px;gap:12px}.nwye-label img{width:16vw;max-width:66px}.nwye-label h2{font-size:clamp(16px,4.9vw,20px)}.nwye-label p{font-size:12px}.nwye-label a{font-size:0;gap:0;text-decoration:none}}\n</style>\n<section class=\"nwye-label\" aria-labelledby=\"nwy-fap-title\">\n<img src=\"https://cdn.shopify.com/s/files/1/0940/6791/7178/files/FAP_LOGO_2027-fond-noir.jpg?v=1796355634&amp;width=220\" width=\"504\" height=\"406\" alt=\"\" loading=\"lazy\">\n<div><h2 id=\"nwy-fap-title\">Fabriqué à Paris 2027</h2><p>{{ subtitle }}</p></div>\n<a href=\"https://www.fabriqueaparis.fr/produits/bougies-comme-objet-industriel/\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"{{ listing }}\">{{ listing }}<span aria-hidden=\"true\">↗</span></a>\n</section>\n",
+        "color_scheme": "scheme-1",
         "section_width": "full-width",
         "padding-block-start": 0,
         "padding-block-end": 0
-      }
+      },
+      "disabled": true
     },
     "divider_7VDWWi": {
       "type": "divider",
@@ -120,7 +121,13 @@
         "padding-block-end": 16
       }
     },
-    "nwye_matcha": {"type":"nwye-matcha","settings":{"item":"object-03-green-tea-matcha-scented-candle","photo":"shopify://shop_images/Bougie_ambree_et_matcha_lumiere_parisienne-1.png"}},
+    "nwye_matcha": {
+      "type": "nwye-matcha",
+      "settings": {
+        "item": "object-03-green-tea-matcha-scented-candle",
+        "photo": "shopify://shop_images/Bougie_ambree_et_matcha_lumiere_parisienne-1.png"
+      }
+    },
     "nwye_collection_8WxrwB": {
       "type": "nwye-collection",
       "name": "The Collection",

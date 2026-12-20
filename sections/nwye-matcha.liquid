@@ -14,7 +14,7 @@
 {% if item != blank and s.photo != blank %}
   <section class="nwye-matcha" aria-labelledby="matcha-{{ section.id }}">
     <div class="nwye-matcha__media">
-      {{ s.photo | image_url: width: 1122 | image_tag: loading: 'lazy', widths: '400,600,800,960,1122', sizes: '(max-width: 749px) 100vw, 55vw', alt: img_alt }}
+      {{ s.photo | image_url: width: 1122 | image_tag: loading: 'lazy', widths: '400,600,800,960,1122', sizes: '(max-width: 749px) 100vw, 45vw', alt: img_alt }}
     </div>
     <div class="nwye-matcha__text">
       <div>{{ s[label] | escape }}</div>
@@ -26,21 +26,21 @@
   </section>
 {% endif %}
 <style>
-  .nwye-matcha {display:grid;grid-template-columns:55% 45%;max-width:1520px;margin:40px auto 0;padding-inline:40px;font-family:var(--font-body--family);color:#111}
-  .nwye-matcha__media {position:relative;min-height:clamp(420px,41vw,620px)}
+  .nwye-matcha {display:grid;grid-template-columns:45% 55%;max-width:1520px;margin:18px auto 0;padding-inline:40px;font-family:var(--font-body--family);color:#111}
+  .nwye-matcha__media {position:relative;min-height:clamp(370px,32vw,490px)}
   .nwye-matcha__media img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 54%}
-  .nwye-matcha__text {display:flex;flex-direction:column;justify-content:center;align-items:flex-start;background:#f6f5f1;padding:clamp(28px,4vw,64px);font-size:12px;letter-spacing:.1em;font-weight:600;line-height:1.4}
-  .nwye-matcha h2 {font:700 clamp(32px,4.7vw,72px)/.97 var(--font-heading--family);letter-spacing:-.065em;margin:32px 0 24px;color:inherit;text-wrap:normal}
+  .nwye-matcha__text {display:flex;flex-direction:column;justify-content:center;align-items:flex-start;background:#f6f5f1;padding:clamp(24px,3vw,48px);font-size:12px;letter-spacing:.1em;font-weight:600;line-height:1.4}
+  .nwye-matcha h2 {font:700 clamp(32px,4vw,60px)/.97 var(--font-heading--family);letter-spacing:-.065em;margin:32px 0 24px;color:inherit;text-wrap:normal}
   .nwye-matcha p {font:400 clamp(16px,1.3vw,19px)/1.5 var(--font-body--family);letter-spacing:-.02em;max-width:46ch;margin:0;color:inherit}
   .nwye-matcha strong {font:700 24px/1.2 var(--font-heading--family);letter-spacing:-.03em;margin:32px 0 18px}
   .nwye-matcha a {display:flex;align-items:center;justify-content:space-between;gap:12px;background:#111;color:#fff;text-decoration:none;text-transform:uppercase;min-height:56px;padding:12px 22px;width:min(100%,302px);font:600 12px/1.4 var(--font-body--family);letter-spacing:.09em}
   .nwye-matcha a span {font-size:21px}
   .nwye-matcha a:focus-visible {outline:2px solid #111;outline-offset:4px}
   .nwye-matcha a:hover {background:#333}
-  @media(max-width:989px){.nwye-matcha{padding-inline:20px;grid-template-columns:51% 49%}}
+  @media(max-width:989px){.nwye-matcha{padding-inline:20px;grid-template-columns:45% 55%}}
   @media(max-width:749px){
-    .nwye-matcha{display:block;margin-top:20px;padding-inline:16px}
-    .nwye-matcha__media{min-height:0;aspect-ratio:1.15}
+    .nwye-matcha{display:block;margin-top:16px;padding-inline:16px}
+    .nwye-matcha__media{min-height:0;aspect-ratio:1.39}
     .nwye-matcha__text{padding:26px 20px 24px;font-size:11px}
     .nwye-matcha h2{font-size:clamp(30px,10.6vw,60px);margin:22px 0 16px}
     .nwye-matcha strong{font-size:21px;margin:20px 0 14px}
