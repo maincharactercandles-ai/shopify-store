@@ -1,3 +1,122 @@
+{% if section.settings.panorama %}
+{% liquid
+  case localization.language.iso_code
+    when 'fr'
+      assign locations = 'Dîner, Paris.|Au lavabo.|Côté vinyles.|Sur le bureau.' | split: '|'
+      assign shop = 'DÉCOUVRIR'
+      assign previous = 'Photo précédente'
+      assign following = 'Photo suivante'
+      assign all = 'VOIR LA COLLECTION'
+      assign desc = 'Bougie jaune sur une table de dîner|Bougie bleue au bord d’un évier en inox|Bougie ambrée devant des vinyles|Pot ambré réutilisé comme porte-crayons' | split: '|'
+    when 'es'
+      assign locations = 'Cena, París.|En el lavabo.|Entre vinilos.|En el escritorio.' | split: '|'
+      assign shop = 'VER'
+      assign previous = 'Foto anterior'
+      assign following = 'Foto siguiente'
+      assign all = 'VER LA COLECCIÓN'
+      assign desc = 'Vela amarilla en la mesa durante la cena|Vela azul junto al lavabo de acero|Vela ámbar entre vinilos|Tarro ámbar reutilizado como portalápices' | split: '|'
+    else
+      assign locations = 'Dinner, Paris.|By the sink.|On the record shelf.|At the desk.' | split: '|'
+      assign shop = 'SHOP'
+      assign previous = 'Previous photo'
+      assign following = 'Next photo'
+      assign all = 'SHOP THE COLLECTION'
+      assign desc = 'Yellow candle on a dinner table|Blue candle beside a steel sink|Amber candle on a record shelf|Amber jar reused as a pencil pot' | split: '|'
+  endcase
+  assign scenes = 'dinner|sink|vinyl|desk' | split: '|'
+  assign nums = '06|05|01|01' | split: '|'
+  assign handles = 'object-06-peach-musk-scented-candle|object-05-oriental-night-scented-candle|object-01-citrus-ambre-scented-candle|object-01-citrus-ambre-scented-candle' | split: '|'
+%}
+<nwye-panorama class="nwp" role="region" aria-labelledby="nwp-{{ section.id }}">
+  <div class="nwp-head">
+    <h2 id="nwp-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+    <div class="nwp-nav">
+      <span aria-live="polite" aria-atomic="true" data-page>01 / 04</span>
+      <button type="button" aria-label="{{ previous }}" data-step="-1">←</button>
+      <button type="button" aria-label="{{ following }}" data-step="1">→</button>
+    </div>
+  </div>
+  {% for scene in scenes %}
+    {% assign i = forloop.index0 %}
+    {% assign file = 'nwye-' | append: scene | append: '.webp' %}
+    {% assign handle = handles[i] %}
+    {% assign item = all_products[handle] %}
+    <a class="nwp-scene" data-scene href="{{ item.url | default: section.settings.button_link }}" {% unless forloop.first %}hidden{% endunless %}>
+      <img src="{{ file | asset_url }}" alt="{{ desc[i] | escape }}" width="{% if forloop.first %}1568{% else %}384{% endif %}" height="{% if forloop.first %}609{% else %}204{% endif %}" loading="lazy">
+      <span class="nwp-line"><strong>{{ locations[i] }}</strong><span>{% if item != blank %}{{ shop }} OBJECT {{ nums[i] }}{% else %}{{ all }}{% endif %} ↗</span></span>
+    </a>
+  {% endfor %}
+  <div class="nwp-strip">
+    {% for scene in scenes %}
+      {% assign file = 'nwye-' | append: scene | append: '.webp' %}
+      <button type="button" data-thumb="{{ forloop.index0 }}" aria-label="{{ locations[forloop.index0] | escape }}" aria-pressed="{{ forloop.first }}"><img alt="" loading="lazy" src="{{ file | asset_url }}" width="386" height="204"></button>
+    {% endfor %}
+  </div>
+</nwye-panorama>
+{% style %}
+.nwp{display:block;color:#111;background:#f6f5f1;margin:40px auto;max-width:1800px}
+.nwp [hidden]{display:none!important}
+.nwp button{appearance:none;display:grid;place-items:center;cursor:pointer;background:none;color:inherit;padding:0;border:0;border-radius:0}
+.nwp-head,.nwp-line,.nwp-nav{display:flex;align-items:center;justify-content:space-between}
+.nwp-head,.nwp-line{padding:16px clamp(16px,2vw,32px);gap:14px}
+.nwp h2,.nwp-line strong,.nwp-nav{color:inherit;margin:0;font:700 clamp(32px,3.8vw,64px)/1 var(--font-heading--family);letter-spacing:-.065em}
+.nwp-nav{font-size:clamp(17px,2vw,30px);letter-spacing:-.04em;gap:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.nwp-nav button{width:48px;height:48px;font:400 36px/1 Arial}
+.nwp-nav button:hover{opacity:.55}
+.nwp-scene{display:block;color:inherit;text-decoration:none;touch-action:pan-y pinch-zoom}
+.nwp img{display:block;width:100%;height:auto;object-fit:cover}
+.nwp .nwp-scene img{aspect-ratio:1568/609}
+.nwp-line strong{font-size:clamp(22px,2.4vw,40px);letter-spacing:-.05em}
+.nwp-line span{font-size:clamp(14px,1.55vw,24px);font-weight:700;letter-spacing:-.035em;text-decoration:underline;text-underline-offset:.2em}
+.nwp-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:white}
+.nwp-strip img{aspect-ratio:1.9}
+.nwp-strip button{position:relative}
+.nwp-strip button[aria-pressed=true]:after{content:'';position:absolute;inset:auto 0 0;height:4px;background:#111;border-top:1px solid white}
+.nwp :focus-visible{outline:3px solid white;outline-offset:-5px;box-shadow:inset 0 0 0 6px black}
+@media(max-width:749px){
+.nwp{margin:24px auto}
+.nwp-head{padding:16px;gap:5px}
+.nwp h2{font-size:clamp(23px,6.6vw,36px);max-width:10ch}
+.nwp-nav{gap:0;font-size:14px}
+.nwp-nav button{font-size:24px;width:40px;height:44px}
+.nwp .nwp-scene img{aspect-ratio:1.18}
+.nwp-line{padding:15px 14px;gap:8px}
+.nwp-line strong{font-size:clamp(17px,5.1vw,24px)}
+.nwp-line span{font-size:12px;white-space:nowrap}
+.nwp-strip{gap:3px}
+.nwp-strip img{aspect-ratio:1.24}
+}
+{% endstyle %}
+<script>
+if (!customElements.get('nwye-panorama')) customElements.define('nwye-panorama',class extends HTMLElement {
+ connectedCallback(){
+  if(this.initialized) return;
+  this.initialized=true;
+  const scenes=[...this.querySelectorAll('[data-scene]')],thumbs=[...this.querySelectorAll('[data-thumb]')];
+  let index=0,start=null;
+  const show=n=>{
+    index=(n+scenes.length)%scenes.length;
+    scenes.forEach((s,i)=>{s.hidden=i!==index;thumbs[i].setAttribute('aria-pressed',String(i===index))});
+    this.querySelector('[data-page]').textContent='0'+(index+1)+' / 04';
+  };
+  thumbs.forEach((t,i)=>t.addEventListener('click',()=>show(i)));
+  this.querySelectorAll('[data-step]').forEach(b=>b.addEventListener('click',()=>show(index+Number(b.dataset.step))));
+  this.addEventListener('keydown',e=>{
+    if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+    e.preventDefault();show(index+(e.key==='ArrowRight'?1:-1));
+    if(e.target.matches('[data-scene]'))scenes[index].focus({preventScroll:true});
+  });
+  this.addEventListener('touchstart',e=>{start=e.touches.length===1&&e.target.closest('[data-scene]')?e.touches[0]:null},{passive:true});
+  this.addEventListener('touchend',e=>{
+    if(!start)return;
+    const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;
+    start=null;
+    if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5){if(e.cancelable)e.preventDefault();show(index+(dx<0?1:-1))}
+  },{passive:false});
+ }
+});
+</script>
+{% else %}
 {% liquid
   assign section_id = 'nwy-wild-' | append: section.id
 %}
@@ -169,6 +288,7 @@
  #{{ section_id }} .nwy-wild__item:nth-of-type(5):last-child .nwy-wild__media {aspect-ratio:16/10}
 }
 {% endstyle %}
+{% endif %}
 {% schema %}
 {
   "name": "NWY — In the wild",
@@ -176,6 +296,12 @@
   "class": "section-nwy-in-the-wild",
   "max_blocks": 10,
   "settings": [
+    {
+      "type": "checkbox",
+      "id": "panorama",
+      "label": "Galerie panoramique NWYE",
+      "default": false
+    },
     {
       "type": "text",
       "id": "eyebrow",
