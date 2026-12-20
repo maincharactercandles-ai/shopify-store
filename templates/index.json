@@ -197,34 +197,40 @@
         "step_zBEGML": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/canette_m_tallique_fond_neutre.png",
             "number": "",
             "title": "Ordinary objects.",
-            "text": "<p>Industrial cans.<br/>Laboratory glass.<br/>Unexpected materials.</p>",
+            "text": "<p>An industrial tin. An amber glass jar.</p>",
             "link_label": "",
-            "link": ""
+            "link": "",
+            "art": "Ordinary",
+            "caption_fr": "Une boîte en métal. Un pot en verre ambré.",
+            "caption_es": "Una lata de metal. Un tarro de vidrio ámbar."
           }
         },
         "step_fGmVpV": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/object-02-leather-wood-scented-candle-2657332.webp",
             "number": "",
             "title": "Reinvented.",
-            "text": "<p>Each object becomes a scented candle hand-poured in Paris.</p>",
+            "text": "<p>A scented candle, hand-poured in Paris.</p>",
             "link_label": "",
-            "link": ""
+            "link": "",
+            "art": "Reinvented",
+            "caption_fr": "Une bougie parfumée, coulée à la main à Paris.",
+            "caption_es": "Una vela aromática vertida a mano en París."
           }
         },
         "step_zaEjc7": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/OBJECT-01-Citrus-Ambre-Scented-Candle-10.png",
             "number": "",
             "title": "Designed to stay.",
-            "text": "<p>Once burned, every object is meant to become part of your home.</p>",
+            "text": "<p>A second life for the empty jar.</p>",
             "link_label": "",
-            "link": ""
+            "link": "",
+            "art": "Stay",
+            "caption_fr": "Une seconde vie pour le pot vide.",
+            "caption_es": "Una segunda vida para el tarro vacío."
           }
         }
       },
