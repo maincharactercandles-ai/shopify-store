@@ -39,9 +39,20 @@
       {% for product in products limit: section.settings.products_count %}
         <a class="nwye-edit__card" href="{{ product.url }}">
           <div class="nwye-edit__photo">
-            {% if product.featured_image %}
-              {% assign card_alt = product.featured_image.alt | default: product.title %}
-              {{ product.featured_image | image_url: width: 1500 | image_tag: widths: '240, 320, 400, 480, 640, 800, 900, 1200, 1500', sizes: image_sizes, loading: 'lazy', alt: card_alt }}
+            {% liquid
+              assign grid_image = product.featured_image
+              if request.page_type == 'index' and product.handle == 'object-03-green-tea-matcha-scented-candle'
+                for candidate in product.images
+                  if candidate.src contains 'object-03-green-tea-matcha-scented-candle-2077637.webp'
+                    assign grid_image = candidate
+                    break
+                  endif
+                endfor
+              endif
+            %}
+            {% if grid_image %}
+              {% assign card_alt = grid_image.alt | default: product.title %}
+              {{ grid_image | image_url: width: 1500 | image_tag: widths: '240, 320, 400, 480, 640, 800, 900, 1200, 1500', sizes: image_sizes, loading: 'lazy', alt: card_alt }}
             {% else %}
               {{ 'product-1' | placeholder_svg_tag }}
             {% endif %}
