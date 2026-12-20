@@ -373,8 +373,11 @@
       if (!mobileBar || !mainAdd || !mobileAdd || !mobilePrice) return;
       const focused = document.activeElement;
       const editing = focused && focused.matches('input, select, textarea');
-      const footer = document.querySelector('body > footer');
-      mobileBar.hidden = !section.isConnected || !window.matchMedia('(max-width: 749px)').matches || mainAdd.disabled || editing || mainAdd.getBoundingClientRect().bottom >= 0 || (footer && footer.getBoundingClientRect().top < window.innerHeight);
+      const footer = document.querySelector('.nwy-footer, body > footer');
+      const bounds = mainAdd.getBoundingClientRect();
+      const titleBottom = section.querySelector('h1')?.getBoundingClientRect().bottom || 0;
+      const inView = bounds.bottom > 0 && (bounds.top < window.innerHeight || titleBottom > window.innerHeight - 90);
+      mobileBar.hidden = !section.isConnected || !window.matchMedia('(max-width: 749px)').matches || mainAdd.disabled || editing || inView || Boolean(footer && footer.getBoundingClientRect().top < window.innerHeight);
       const nextPrice = section.querySelector('[data-nwy-price]').textContent.trim();
       if (mobilePrice.textContent.trim() !== nextPrice) mobilePrice.textContent = nextPrice;
       const nextLabel = section.querySelector('[data-nwy-add-text]').textContent.trim();

@@ -4,6 +4,33 @@
   assign max_items = section.settings.max_products
 %}
 
+{% liquid
+  if request.page_type == 'cart'
+    assign cart_ids = cart.items | map: 'product_id'
+    assign candidates = section.settings.collection.products | where: 'available', true
+    assign picks = '' | split: ','
+    for candidate in candidates
+      unless cart_ids contains candidate.id
+        assign one = candidates | where: 'id', candidate.id
+        assign picks = picks | concat: one
+      endunless
+      if picks.size >= max_items
+        break
+      endif
+    endfor
+    assign max_items = picks.size
+  endif
+%}
+{% if request.page_type == 'cart' %}
+  <script type="module">
+    import { sectionRenderer } from '@theme/section-renderer';
+    const id = {{ section.id | json }};
+    document.addEventListener('cart:update', () => {
+      if (document.getElementById('shopify-section-' + id)) sectionRenderer.renderSection(id, {cache:false});
+    });
+  </script>
+{% endif %}
+{% if max_items > 0 %}
 <div class="section-background color-{{ section.settings.color_scheme }}"></div>
 <div
   data-testid="product-list"
@@ -27,7 +54,9 @@
   {% capture list_items %}
     {% if section.settings.collection != blank and shop.products_count != 0 %}
       {% paginate section.settings.collection.products by max_items %}
-        {% for product in section.settings.collection.products limit: max_items %}
+      {% assign list_products = section.settings.collection.products %}
+      {% if request.page_type == 'cart' %}{% assign list_products = picks %}{% endif %}
+        {% for product in list_products limit: max_items %}
           <div
             class="resource-list__item"
           >
@@ -79,6 +108,7 @@
     {%- content_for 'blocks' -%}
   </div>
 </div>
+{% endif %}
 
 {% schema %}
 {

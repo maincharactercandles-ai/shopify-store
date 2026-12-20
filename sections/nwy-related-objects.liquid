@@ -6,6 +6,31 @@
   endif
 %}
 
+{% liquid
+  assign cart_ids = cart.items | map: 'product_id'
+  assign all_objects = collections['shop'].products
+  assign candidates = all_objects
+  if selected_collection != blank
+    assign same_drop = selected_collection.products | where: 'available', true
+    assign same_ids = same_drop | map: 'id'
+    assign candidates = same_drop
+    for other in all_objects
+      unless same_ids contains other.id
+        assign extra = all_objects | where: 'id', other.id
+        assign candidates = candidates | concat: extra
+      endunless
+    endfor
+  endif
+  assign eligible = candidates | where: 'available', true
+  assign show_related = false
+  for candidate in eligible
+    unless candidate.id == product.id or cart_ids contains candidate.id
+      assign show_related = true
+      break
+    endunless
+  endfor
+%}
+{% if show_related %}
 <section
   id="NWY-Related-{{ section.id }}"
   class="nwy-related"
@@ -42,7 +67,7 @@
       {% endif %}
     </div>
 
-    {% if selected_collection != blank and selected_collection.products_count > 0 %}
+    {% if show_related %}
       <div
         class="nwy-related__grid"
         role="list"
@@ -50,7 +75,8 @@
       >
         {% assign shown_count = 0 %}
 
-        {% for related_product in selected_collection.products %}
+        {% for related_product in eligible %}
+          {% if cart_ids contains related_product.id %}{% continue %}{% endif %}
           {% if related_product.id != product.id %}
             {% assign shown_count = shown_count | plus: 1 %}
 
@@ -111,6 +137,7 @@
     {% endif %}
   </div>
 </section>
+{% endif %}
 
 {% style %}
   #NWY-Related-{{ section.id }} {
