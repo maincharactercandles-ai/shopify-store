@@ -1,7 +1,51 @@
 {% liquid
   assign desktop_image = section.settings.image
+  assign focus_y = 50
+  assign detail_name = ''
+  if desktop_image.id == product.featured_image.id and product != blank
+    case product.handle
+      when 'object-01-citrus-ambre-scented-candle'
+        assign detail_name = 'OBJECT-01-Citrus-Ambre-Scented-Candle-9.png'
+        assign focus_y = 39
+      when 'object-02-leather-wood-scented-candle'
+        assign detail_name = 'object-02-leather-wood-scented-candle-5614895.webp'
+        assign focus_y = 52
+      when 'object-03-green-tea-matcha-scented-candle'
+        assign detail_name = 'OBJECT-03-Green-Tea-Matcha-Scented-Candle-4.png'
+        assign focus_y = 87
+      when 'object-04-mint-basil-scented-candle'
+        assign detail_name = 'OBJECT-04-Mint-Basil-Scented-Candle-3.png'
+        assign focus_y = 46
+      when 'object-05-oriental-night-scented-candle'
+        assign detail_name = 'OBJECT-05-Oriental-Night-Scented-Candle-8.png'
+        assign focus_y = 57
+      when 'object-06-peach-musk-scented-candle'
+        assign detail_name = 'OBJECT-06-Peach-Musk-Scented-Candle-4.png'
+        assign focus_y = 51
+    endcase
+  endif
+  assign detail_found = false
+  if detail_name != blank
+    for photo in product.images
+      if photo.src contains detail_name and photo.id != product.featured_image.id
+        assign desktop_image = photo
+        assign detail_found = true
+        break
+      endif
+    endfor
+  endif
   assign mobile_image = section.settings.mobile_image | default: desktop_image
+  assign media_alt = desktop_image.alt | default: product.title
 %}
+{% if detail_found %}
+{% style %}
+  #NWY-ProductMedia-{{ section.id }} .nwy-product-media__inner .nwy-product-media__frame {height:min(38vw,600px,var(--nwy-product-media-height-desktop))}
+  #NWY-ProductMedia-{{ section.id }} .nwy-product-media__frame .nwy-product-media__image {object-position:50% {{ focus_y }}%}
+  @media(max-width:749px){
+    #NWY-ProductMedia-{{ section.id }} .nwy-product-media__inner .nwy-product-media__frame {height:min(82vw,410px,var(--nwy-product-media-height-mobile))}
+  }
+{% endstyle %}
+{% endif %}
 
 <section
   id="NWY-ProductMedia-{{ section.id }}"
@@ -40,7 +84,7 @@
               widths: '750, 1000, 1250, 1500, 1800, 2100, 2400',
               sizes: '100vw',
               loading: 'lazy',
-              alt: desktop_image.alt | default: product.title
+              alt: media_alt
           }}
         </picture>
       {% else %}
