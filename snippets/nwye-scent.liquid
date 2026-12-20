@@ -1,0 +1,56 @@
+{% liquid
+  case product.handle
+    when 'object-01-citrus-ambre-scented-candle'
+      assign art_name = 'OBJECT-01-Citrus-Ambre-Scented-Candle.png'
+      assign atmospheres = 'Le citron et la mandarine ouvrent sur un santal doux et musqué.|El limón y la mandarina dan paso al sándalo suave y almizclado.|Lemon and mandarin give way to soft sandalwood and musk.' | split: '|'
+      assign accent = '#97611e'
+    when 'object-02-leather-wood-scented-candle'
+      assign art_name = 'object-02-leather-wood-scented-candle-2842735.webp'
+      assign atmospheres = 'Le safran et la framboise rencontrent le daim noir et les bois chauds.|Azafrán y frambuesa sobre ante negro y maderas cálidas.|Saffron and raspberry meet black suede and warm woods.' | split: '|'
+      assign accent = '#6e4131'
+    when 'object-03-green-tea-matcha-scented-candle'
+      assign art_name = 'Matcha_glace_et_bougie_Object_03-2.png'
+      assign atmospheres = 'Un départ vert et citronné, puis la douceur poudrée de l’iris et du musc.|Una salida verde y cítrica, seguida de iris y almizcle empolvados.|Bright green citrus softens into powdery iris and musk.' | split: '|'
+      assign accent = '#536232'
+    when 'object-04-mint-basil-scented-candle'
+      assign art_name = 'OBJECT-04-Mint-Basil-Scented-Candle-3.png'
+      assign atmospheres = 'La fraîcheur de la menthe et du basilic se prolonge sur une note de pin.|La frescura de la menta y la albahaca se prolonga en una nota de pino.|Cool mint and basil linger over a crisp pine base.' | split: '|'
+      assign accent = '#465a35'
+    when 'object-05-oriental-night-scented-candle'
+      assign art_name = 'OBJECT-05-Oriental-Night-Scented-Candle-4.png'
+      assign atmospheres = 'La cardamome réchauffe le cèdre, adouci par le miel et la vanille.|El cardamomo aviva el cedro, suavizado por miel y vainilla.|Cardamom warms the cedar, softened by honey and vanilla.' | split: '|'
+      assign accent = '#263675'
+    when 'object-06-peach-musk-scented-candle'
+      assign art_name = 'OBJECT-06-Peach-Musk-Scented-Candle-3.png'
+      assign atmospheres = 'Une pêche juteuse, du jasmin et un fond de vanille musquée.|Melocotón jugoso, jazmín y un fondo de vainilla almizclada.|Juicy peach and jasmine settle into vanilla and musk.' | split: '|'
+      assign accent = '#925620'
+  endcase
+  assign mood = atmospheres[2]
+  if localization.language.iso_code == 'fr'
+    assign mood = atmospheres[0]
+  elsif localization.language.iso_code == 'es'
+    assign mood = atmospheres[1]
+  endif
+%}
+{% if mood != blank %}
+  {% assign art = images[art_name] %}
+  <div class="nw-profile" style="--scent-tone:{{ accent }}">
+    <div class="nw-profile-intro">
+      {% if art %}{{ art | image_url: width: 320 | image_tag: loading: 'lazy', width: 100, height: 110, alt: '' }}{% endif %}
+      <p>{{ mood | escape }}</p>
+    </div>
+    {% render 'nwye-fragrance-notes', notes: notes %}
+  </div>
+{% else %}
+  {% render 'nwye-fragrance-notes', notes: notes %}
+{% endif %}
+{% style %}
+.nw-profile{margin:8px 0 16px}
+.nw-profile-intro{display:flex;align-items:center;background:#f6f5f1;color:#111;gap:0}
+.nw-profile-intro img{width:26%;height:auto;aspect-ratio:1;object-fit:cover;flex-shrink:0}
+.nw-profile .nw-profile-intro p{padding:14px 18px;font:600 clamp(15px,1.18vw,21px)/1.32 var(--font-heading--family);letter-spacing:-.03em;margin:0;text-wrap:pretty}
+.nw-profile .nwye-fragrance-notes__row{grid-template-columns: minmax(94px,30%) 1fr;align-items:baseline;color:#222;padding:14px 0;gap:8px}
+.nw-profile .nwye-fragrance-notes__row strong{color:var(--scent-tone);letter-spacing:.04em}
+.nw-profile .nwye-fragrance-notes__row span{font-size:15px;line-height:1.4}
+@media(max-width:749px){.nw-profile .nw-profile-intro p{padding:12px;font-size:15px}.nw-profile .nwye-fragrance-notes__row span{font-size:14px}}
+{% endstyle %}

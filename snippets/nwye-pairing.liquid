@@ -1,0 +1,83 @@
+{% liquid
+  case localization.language.iso_code
+    when 'fr'
+      assign cta = 'Ajouter'
+      assign discover = 'Découvrir'
+      assign pairing = 'À associer avec'
+      assign delivery = 'Livraison gratuite en France, sans minimum.'
+      assign finder = 'Trouver mon objet'
+    when 'es'
+      assign cta = 'Añadir'
+      assign discover = 'Descubrir'
+      assign pairing = 'Combínala con'
+      assign delivery = 'Envío gratis en Francia, sin mínimo.'
+      assign finder = 'Encontrar mi objeto'
+    else
+      assign cta = 'Add'
+      assign discover = 'Explore'
+      assign pairing = 'Pairs well with'
+      assign delivery = 'Free shipping in France, no minimum.'
+      assign finder = 'Find my object'
+  endcase
+%}
+{% if empty_view %}
+  <div class="nw-bag-empty"><a href="{{ pages['find-your-object'].url }}">{{ finder }} ↗</a></div>
+{% else %}
+  {% liquid
+    assign included = cart.items | map: 'product_id'
+    assign first_item = cart.items.first.product.handle
+    assign candidates = '03,06,01,05,02,04'
+    if first_item contains 'object-03' or first_item contains 'object-01'
+      assign candidates = '06,05,04,02,01,03'
+    endif
+    assign handles = 'object-01-citrus-ambre-scented-candle,object-02-leather-wood-scented-candle,object-03-green-tea-matcha-scented-candle,object-04-mint-basil-scented-candle,object-05-oriental-night-scented-candle,object-06-peach-musk-scented-candle' | split: ','
+    assign candidates = candidates | split: ','
+    for number in candidates
+      assign idx = number | minus: 1
+      assign handle = handles[idx]
+      assign candidate = all_products[handle]
+      if candidate != blank and candidate.available
+        unless included contains candidate.id
+          assign pick = candidate
+          assign code = number
+          break
+        endunless
+      endif
+    endfor
+  %}
+  {% if pick != blank %}
+    {% assign variant = pick.selected_or_first_available_variant %}
+    <aside class="nw-bag-pick">
+      <strong>{{ pairing }}</strong>
+      <div>
+        <a href="{{ pick.url }}">
+          {% if pick.featured_image %}{{ pick.featured_image | image_url: width: 168 | image_tag: loading: 'lazy', width: 68, height: 82, alt: '' }}{% endif %}
+          <span><b>OBJECT {{ code }}</b>{{ pick.title | split: ' - ' | last | remove: ' Scented Candle' | escape }}<br>{{ variant.price | money }}</span>
+        </a>
+        {% if pick.has_only_default_variant and variant.available and variant.quantity_rule.min == 1 and pick.requires_selling_plan == false %}
+          <form method="post" action="{{ routes.cart_add_url }}">
+            <input type="hidden" name="id" value="{{ variant.id }}">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" aria-label="{{ cta }} OBJECT {{ code }}">+ {{ cta }}</button>
+          </form>
+        {% else %}
+          <a class="nw-view" href="{{ pick.url }}">{{ discover }} ↗</a>
+        {% endif %}
+      </div>
+    </aside>
+  {% endif %}
+  {% if localization.country.iso_code == 'FR' and cart.requires_shipping %}<p class="nw-bag-delivery">{{ delivery }}</p>{% endif %}
+{% endif %}
+{% style %}
+.nw-bag-empty{text-align:center;margin:20px auto}
+.nw-bag-empty a{text-decoration:underline;text-underline-offset:4px;font-size:14px}
+.nw-bag-pick{background:#f6f5f1;color:#111;padding:14px;margin:16px 0}
+.nw-bag-pick>strong,.nw-bag-pick b{font-size:11px;letter-spacing:.065em;text-transform:uppercase;display:block;font-weight:700}
+.nw-bag-pick>div,.nw-bag-pick a{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.nw-bag-pick>div{margin-top:12px}
+.nw-bag-pick a{font-size:13px;line-height:1.35;color:inherit;text-decoration:none}
+.nw-bag-pick img{width:clamp(46px,15vw,68px);height:auto;aspect-ratio:4/5;object-fit:cover}
+.nw-bag-pick button,.nw-bag-pick .nw-view{display:flex;align-items:center;min-height:44px;background:transparent;border:0;text-decoration:underline;text-underline-offset:4px;cursor:pointer;color:inherit;font-weight:600;white-space:nowrap;font-size:13px;padding:0}
+.nw-bag-delivery{text-align:center;font-size:13px;margin:14px 0}
+.cart-drawer__summary .cart__checkout-button{min-height:54px;border-radius:0;font-weight:700}
+{% endstyle %}

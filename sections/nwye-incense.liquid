@@ -1,0 +1,68 @@
+{% liquid
+  case localization.language.iso_code
+    when 'fr'
+      assign title = 'Encens.'
+      assign small = 'Bientôt disponible'
+      assign copy = 'Après la cire, la fumée. Inscrivez-vous pour découvrir nos premiers encens dès leur lancement.'
+      assign email = 'Votre adresse e-mail'
+      assign submit = 'Rejoindre la liste'
+      assign consent = 'Recevez par e-mail les actualités de NWYE, dont le lancement du DROP 03. Désinscription à tout moment.'
+      assign thanks = 'Merci. Si vous recevez un e-mail de confirmation, validez votre inscription.'
+      assign privacy = 'Confidentialité'
+    when 'es'
+      assign title = 'Incienso.'
+      assign small = 'Próximamente'
+      assign copy = 'Tras la cera, el humo. Apúntate para descubrir nuestros primeros inciensos en cuanto salgan.'
+      assign email = 'Tu correo electrónico'
+      assign submit = 'Apuntarme a la lista'
+      assign consent = 'Recibe por correo las novedades de NWYE, incluido el lanzamiento del DROP 03. Puedes darte de baja cuando quieras.'
+      assign thanks = 'Gracias. Si recibes un correo de confirmación, confirma tu suscripción.'
+      assign privacy = 'Privacidad'
+    else
+      assign title = 'Incense.'
+      assign small = 'Coming soon'
+      assign copy = 'After wax, smoke. Join the list to discover our first incense collection when it launches.'
+      assign email = 'Your email address'
+      assign submit = 'Join the list'
+      assign consent = 'Get NWYE emails, including the DROP 03 launch announcement. Unsubscribe at any time.'
+      assign thanks = 'Thank you. If you receive a confirmation email, please confirm your subscription.'
+      assign privacy = 'Privacy'
+  endcase
+%}
+<section class="nw-inc">
+  <img src="{{ 'nwye-incense.webp' | asset_url }}" alt="" width="1254" height="1254" loading="eager" fetchpriority="high">
+  <div class="nw-inc-copy">
+    <strong>NWYE &nbsp; / &nbsp; {{ small | upcase }}</strong>
+    <h1>DROP 03<br>{{ title }}</h1>
+    <p>{{ copy }}</p>
+    {% form 'customer', id: 'IncenseSignup' %}
+      <input type="hidden" name="contact[tags]" value="newsletter,nwye-drop-03-incense">
+      {% if form.posted_successfully? %}
+        <p role="status">{{ thanks }}</p>
+      {% else %}
+        {% if form.errors %}<div role="alert">{{ form.errors | default_errors }}</div>{% endif %}
+        <input type="email" name="contact[email]" autocomplete="email" required aria-label="{{ email }}" placeholder="{{ email }}" value="{{ form.email | escape }}">
+        <button type="submit">{{ submit }} <span aria-hidden="true">→</span></button>
+        <small>{{ consent }} {% if shop.privacy_policy != blank %}<a href="{{ shop.privacy_policy.url }}">{{ privacy }}</a>{% endif %}</small>
+      {% endif %}
+    {% endform %}
+  </div>
+</section>
+{% style %}
+.nw-inc{background:#f6f5f1;color:#111;display:grid;grid-template-columns:52% 48%;align-items:center;margin:auto;max-width:1800px}
+.nw-inc img{width:100%;height:100%;object-fit:cover;min-height:0;max-height:850px}
+.nw-inc-copy{padding:clamp(32px,5vw,96px)}
+.nw-inc strong,.nw-inc button{font:700 12px/1.3 var(--font-body--family);letter-spacing:.08em;text-transform:uppercase}
+.nw-inc h1{font:700 clamp(52px,7vw,128px)/.93 var(--font-heading--family);letter-spacing:-.075em;margin:28px 0;color:inherit;text-transform:none}
+.nw-inc p{font-size:clamp(17px,1.42vw,22px);max-width:39ch;line-height:1.45;margin:0 0 24px}
+.nw-inc input,.nw-inc button{display:flex;width:100%;border-radius:0;padding:16px;border:1px solid #111;min-height:52px}
+.nw-inc input{background:transparent;color:inherit;font-size:16px}
+.nw-inc button{background:#111;color:#fff;cursor:pointer;justify-content:space-between;margin:9px 0 14px;align-items:center}
+.nw-inc button span{font-size:19px}
+.nw-inc small{display:block;color:#555;font-size:13px;line-height:1.45}
+.nw-inc a{color:inherit;text-decoration:underline}
+@media(max-width:749px){.nw-inc{display:block}.nw-inc img{height:clamp(215px,62vw,365px);object-position:50% 64%}.nw-inc-copy{padding:26px 20px 36px}.nw-inc h1{margin:18px 0;font-size:clamp(54px,15vw,80px)}}
+{% endstyle %}
+{% schema %}
+{"name":"NWYE — DROP 03","settings":[]}
+{% endschema %}

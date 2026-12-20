@@ -287,7 +287,7 @@
                 </summary>
                 <div class="nwy-product-hero__accordion-content rte">
                   {% if nwye_fragrance_headings contains block.settings.heading and product.metafields.custom.description_de_la_bougie.value != blank %}
-                    {% render 'nwye-fragrance-notes', notes: product.metafields.custom.description_de_la_bougie.value %}
+                    {% render 'nwye-scent', product: product, notes: product.metafields.custom.description_de_la_bougie.value %}
                     {% if product.handle == "object-03-green-tea-matcha-scented-candle" %}                       {% assign nwye_matcha_guide = articles["blog/matcha-candle-green-tea-scented-candles"] %}                       {% if nwye_matcha_guide != blank %}                         <p><a href="{{ nwye_matcha_guide.url | escape }}">{% case request.locale.iso_code %}{% when "fr" %}Lire le guide des bougies au thé vert et au matcha{% when "es" %}Leer la guía de velas de té verde y matcha{% else %}Read the green tea and matcha candle guide{% endcase %}</a></p>                       {% endif %}                     {% endif %}
                   {% elsif block.id == 'accordion_rw6bxA' %}{% if product.handle contains 'object-04-' or product.handle contains 'object-05-' or product.handle contains 'object-06-' %}<p>{{ 'nwye_p0_product.glass_object' | t }}</p>{% else %}{{ block.settings.content }}{% endif %}{% else %}{{ block.settings.content }}{% endif %}
                 </div>
