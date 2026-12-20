@@ -277,63 +277,53 @@
       }
     },
     "nwy_process_YCMkKG": {
-      "type": "nwy-process",
-      "blocks": {
-        "step_Bcpz6j": {
-          "type": "step",
-          "settings": {
-            "image": "shopify://shop_images/ChatGPT_Image_10_juil._2026_13_31_27_44b4b6aa-bf3d-4ecb-88f9-47ea274f7325.png",
-            "number": "01",
-            "title": "HAND-POURED",
-            "text": "<p>Each candle is hand-poured in small batches in our Parisian studio.</p>",
-            "link_label": "",
-            "link": ""
-          }
-        },
-        "step_MV6Wzx": {
-          "type": "step",
-          "settings": {
-            "image": "shopify://shop_images/ChatGPT_Image_10_juil._2026_13_48_19_69f22e63-839d-4c61-ae44-e8fbd3d2cddf.png",
-            "number": "02",
-            "title": "SELECTED MATERIALS",
-            "text": "<p>We source distinctive objects, vegan soy wax and premium fragrances.</p>",
-            "link_label": "",
-            "link": ""
-          }
-        },
-        "step_Up3w9C": {
-          "type": "step",
-          "settings": {
-            "image": "shopify://shop_images/ChatGPT_Image_10_juil._2026_12_44_02.png",
-            "number": "03",
-            "title": "CRAFTED WITH CARE",
-            "text": "<p>Every detail is finished with care to ensure quality, safety and longevity.</p>",
-            "link_label": "",
-            "link": ""
-          }
-        }
+      "type": "nwye-atelier",
+      "name": "NWYE — Atelier",
+      "settings": {
+        "journal": "shopify://blogs/blog"
       },
       "block_order": [
-        "step_Bcpz6j",
-        "step_MV6Wzx",
-        "step_Up3w9C"
+        "materials",
+        "blend",
+        "pour"
       ],
-      "name": "NWY — Process",
-      "settings": {
-        "eyebrow": "BEHIND EVERY OBJECT",
-        "title": "DISCOVER THE PROCESS.",
-        "button_label": "VIEW JOURNAL",
-        "button_link": "shopify://blogs/blog",
-        "image_ratio": "4 / 3",
-        "side_gutter": 40,
-        "max_width": 2000,
-        "background_color": "#f6f5f1",
-        "text_color": "#111111",
-        "muted_text_color": "#6e6e68",
-        "line_color": "#d8d7d1",
-        "card_background": "#e8e6e0",
-        "padding_top": 48,
-        "padding_bottom": 48
+      "blocks": {
+        "materials": {
+          "type": "step",
+          "settings": {
+            "title": "The materials.",
+            "text": "Soy wax and fragrance. A glass vessel to keep.",
+            "title_fr": "Les matières.",
+            "text_fr": "De la cire de soja, du parfum et un verre à garder.",
+            "title_es": "Los materiales.",
+            "text_es": "Cera de soja, perfume y un vaso para reutilizar.",
+            "image": "shopify://shop_images/ChatGPT_Image_10_juil._2026_13_48_19_69f22e63-839d-4c61-ae44-e8fbd3d2cddf.png"
+          }
+        },
+        "blend": {
+          "type": "step",
+          "settings": {
+            "title": "The blend.",
+            "text": "Fragrance meets warm soy wax. Each scent has its own balance.",
+            "title_fr": "Le mélange.",
+            "text_fr": "Le parfum se mêle à la cire de soja chaude. À chaque senteur son équilibre.",
+            "title_es": "La mezcla.",
+            "text_es": "El perfume se mezcla con la cera de soja caliente. Cada aroma tiene su equilibrio.",
+            "image": "shopify://shop_images/ChatGPT_Image_10_juil._2026_13_31_27_44b4b6aa-bf3d-4ecb-88f9-47ea274f7325.png"
+          }
+        },
+        "pour": {
+          "type": "step",
+          "settings": {
+            "title": "The pour.",
+            "text": "Poured by hand in small batches in Paris.",
+            "title_fr": "Le coulage.",
+            "text_fr": "Chaque bougie est coulée à la main en petite série à Paris.",
+            "title_es": "El vertido.",
+            "text_es": "Cada vela se vierte a mano en pequeños lotes en París.",
+            "image": "shopify://shop_images/ChatGPT_Image_10_juil._2026_12_44_02.png"
+          }
+        }
       }
     },
     "main": {
