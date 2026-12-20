@@ -1239,6 +1239,26 @@
     }
   }
 
+  /* Keep the desktop rail close to the portrait and reserve space for both arrows. */
+  @media screen and (min-width: 990px) {
+    #{{ section_id }} .nwy-product-hero__layout {
+      --nwy-rail: min(calc(54vh + 240px), 795px);
+      --nwy-rail: min(calc(54svh + 240px), 795px);
+      max-width: calc(var(--nwy-rail) + 588px);
+      margin-inline: auto;
+      grid-template-columns: minmax(0, min(54%, var(--nwy-rail))) minmax(0, 1fr);
+    }
+
+    #{{ section_id }} .nwy-product-hero__gallery {
+      padding-inline: 24px 12px;
+      gap: 8px;
+    }
+
+    #{{ section_id }} .nwy-product-hero__arrow--prev { left: 0; }
+    #{{ section_id }} .nwy-product-hero__arrow--next { right: 0; }
+    #{{ section_id }} .nwy-product-hero__details { justify-content: flex-start; }
+  }
+
 </style>
 
 {% schema %}
