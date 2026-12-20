@@ -1139,6 +1139,106 @@
     }
   }
 
+  /* NWYE — viewport-constrained product photography, without cropping. */
+  #{{ section_id }} .nwy-product-hero__gallery {
+    --nwy-gallery-height: min(72vh, 740px);
+    --nwy-gallery-height: min(72svh, 740px);
+    align-content: start;
+    grid-template-columns: 80px minmax(0, 1fr);
+  }
+
+  #{{ section_id }} .nwy-product-hero__main-media {
+    height: var(--nwy-gallery-height);
+    min-height: 0;
+    max-height: none;
+    background: rgb(var(--color-background));
+    aspect-ratio: auto;
+  }
+
+  #{{ section_id }} .nwy-product-hero__main-media:only-child {
+    grid-column: 1 / -1;
+  }
+
+  #{{ section_id }} .nwy-product-hero__main-media .nwy-product-hero__image,
+  #{{ section_id }} .nwy-product-hero__main-media .nwy-product-hero__video {
+    object-fit: contain;
+    object-position: center;
+  }
+
+  #{{ section_id }} .nwy-product-hero__thumbs {
+    max-height: var(--nwy-gallery-height);
+    gap: 8px;
+    scrollbar-width: thin;
+  }
+
+  #{{ section_id }} .nwy-product-hero__thumbs::-webkit-scrollbar {
+    display: block;
+    width: 4px;
+    height: 4px;
+  }
+
+  #{{ section_id }} .nwy-product-hero__thumb {
+    flex-shrink: 0;
+  }
+
+  #{{ section_id }} .nwy-product-hero__thumb:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -3px;
+  }
+
+  #{{ section_id }} .nwy-product-hero__price {
+    margin-top: 4px;
+  }
+
+  @media screen and (min-width: 990px) and (min-height: 560px) {
+    #{{ section_id }} .nwy-product-hero__gallery {
+      position: sticky;
+      align-self: start;
+      top: var(--header-group-height, 0px);
+      border-right: 0;
+    }
+
+    #{{ section_id }} .nwy-product-hero__details {
+      border-left: 1px solid rgb(var(--color-foreground-rgb) / 0.09);
+    }
+  }
+
+  @media screen and (min-width: 750px) and (max-width: 1199px) {
+    #{{ section_id }} .nwy-product-hero__gallery {
+      grid-template-columns: 64px minmax(0, 1fr);
+      gap: 12px;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    #{{ section_id }} .nwy-product-hero__gallery {
+      --nwy-gallery-height: min(58vh, 112vw, 520px);
+      --nwy-gallery-height: min(58svh, 112vw, 520px);
+      gap: 8px;
+      padding-bottom: 8px;
+    }
+
+    #{{ section_id }} .nwy-product-hero__thumbs {
+      order: 2;
+      flex-direction: row;
+      max-height: none;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0 16px 3px;
+      scroll-snap-type: x proximity;
+    }
+
+    #{{ section_id }} .nwy-product-hero__thumb {
+      flex: 0 0 64px;
+      width: 64px;
+      height: 64px;
+    }
+
+    #{{ section_id }} .nwy-product-hero__details {
+      padding-top: 20px;
+    }
+  }
+
 </style>
 
 {% schema %}
