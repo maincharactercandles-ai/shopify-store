@@ -120,6 +120,7 @@
         "padding-block-end": 16
       }
     },
+    "nwye_matcha": {"type":"nwye-matcha","settings":{"item":"object-03-green-tea-matcha-scented-candle","photo":"shopify://shop_images/Matcha_glace_et_bougie_Object_03-2.png"}},
     "nwye_collection_8WxrwB": {
       "type": "nwye-collection",
       "name": "The Collection",
@@ -436,6 +437,7 @@
     "divider_MjJEye",
     "custom_liquid_iX3Eta",
     "divider_7VDWWi",
+    "nwye_matcha",
     "nwye_collection_8WxrwB",
     "nwy_split_cta_iWLffL",
     "nwy_concept_intro_BLVFmz",
