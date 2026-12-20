@@ -1,10 +1,12 @@
 <section id="NWY-Shop-{{ section.id }}" class="nwy-catalogue">
   <header class="nc-header">
-    <div><p class="nc-label">{{ 'nwye_p0.index' | t }}</p><h1>{{ 'nwye_p0.heading' | t }}</h1></div>
-    <div class="nc-intro"><p><strong>{{ 'nwye_p0.intro_title' | t }}</strong></p><p>{{ 'nwye_p0.intro' | t }}</p><a href="{{ pages['concept'].url }}"> {{ 'nwye_p0.explore' | t }} ↗</a></div>
-  </header>
-  <div class="nc-toolbar">
+    <div>
+      <div class="nc-heading">
+        <h1>{% case localization.language.iso_code %}{% when 'fr' %}LA COLLECTION.{% when 'es' %}LA COLECCIÓN.{% else %}THE COLLECTION.{% endcase %}</h1>
     <p class="nc-label" data-count data-one="{{ 'nwye_p0.one' | t }}" data-other="{{ 'nwye_p0.other' | t }}" aria-live="polite">{{ collection.products_count }} {% if collection.products_count == 1 %}{{ 'nwye_p0.one' | t }}{% else %}{{ 'nwye_p0.other' | t }}{% endif %}</p>
+      </div>
+      <p class="nc-description">{{ 'nwye_p0.intro' | t }}</p>
+    </div>
     <div class="nc-filter" hidden>
       <label for="nc-family-{{ section.id }}">{{ 'nwye_p0.fragrance' | t }}</label>
       <select id="nc-family-{{ section.id }}" data-family>
@@ -12,7 +14,7 @@
       </select>
       <label class="nc-stock"><input type="checkbox" data-stock> {{ 'nwye_p0.in_stock' | t }}</label>
     </div>
-  </div>
+  </header>
   {% paginate collection.products by 24 %}
     {% assign ordered_products = collection.products | sort: 'title' %}
     <div class="nc-grid">
@@ -65,6 +67,7 @@
     <p class="nc-empty" hidden>{{ 'nwye_p0.empty' | t }}</p>
     {% if paginate.pages > 1 %}<nav aria-label="{{ 'nwye_p0.pages' | t }}">{{ paginate | default_pagination }}</nav>{% endif %}
   {% endpaginate %}
+  <div class="nc-intro"><a href="{{ pages['concept'].url }}">{{ 'nwye_p0.explore' | t }} ↗</a></div>
   <div class="nc-drops">
     <article><p class="nc-label">{{ 'nwye_p0.drop01_label' | t }}</p><h2>{{ 'nwye_p0.drop01_heading' | t }}</h2><p>{{ 'nwye_p0.drop01_copy' | t }}</p><a href="{{ collections['drop-01'].url }}">{{ 'nwye_p0.drop01_cta' | t }} ↗</a></article>
     <article><p class="nc-label">{{ 'nwye_p0.drop02_label' | t }}</p><h2>{{ 'nwye_p0.drop02_heading' | t }}</h2><p>{{ 'nwye_p0.drop02_copy' | t }}</p><a href="{{ collections['drop-02'].url }}">{{ 'nwye_p0.drop02_cta' | t }} ↗</a></article>
@@ -107,6 +110,30 @@
 #NWY-Shop-{{ section.id }} .nc-finder{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-top:32px;padding:24px 0;border-top:1px solid #aaa8a1}
 #NWY-Shop-{{ section.id }} .nc-empty{padding:24px 0}
 @media(max-width:749px){#NWY-Shop-{{ section.id }} .nc-header{grid-template-columns:1fr;gap:16px}#NWY-Shop-{{ section.id }} .nc-intro{justify-self:start}#NWY-Shop-{{ section.id }} .nc-toolbar{align-items:flex-start;flex-direction:column;gap:8px}#NWY-Shop-{{ section.id }} .nc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}#NWY-Shop-{{ section.id }} .nc-meta{font-size:10px;letter-spacing:0}#NWY-Shop-{{ section.id }} .nc-drops{grid-template-columns:1fr}#NWY-Shop-{{ section.id }} .nc-finder{align-items:flex-start;flex-direction:column}}
+#NWY-Shop-{{ section.id }}{padding-top:clamp(24px,3vw,46px)}
+#NWY-Shop-{{ section.id }} .nc-header{grid-template-columns:1fr auto;align-items:end;gap:20px;padding:0 0 24px}
+#NWY-Shop-{{ section.id }} .nc-heading{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}
+#NWY-Shop-{{ section.id }} .nc-heading h1{font-size:clamp(32px,3.8vw,60px);line-height:1.04;letter-spacing:-.062em;margin:0}
+#NWY-Shop-{{ section.id }} .nc-heading .nc-label{margin-top:4px;letter-spacing:.045em;font-size:11px;white-space:nowrap}
+#NWY-Shop-{{ section.id }} .nc-description{margin:10px 0 0;font-size:16px;line-height:1.4;letter-spacing:-.012em;text-wrap:balance}
+#NWY-Shop-{{ section.id }} .nc-filter{gap:22px;font-size:14px;line-height:1.2;font-weight:500;align-items:center}
+#NWY-Shop-{{ section.id }} .nc-filter>label:first-child{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#NWY-Shop-{{ section.id }} select{appearance:none;min-height:44px;padding:0 22px 0 0;max-width:100%;border:0;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 8'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23111' stroke-width='1.5'/%3E%3C/svg%3E") right center/12px 7px no-repeat;cursor:pointer}
+#NWY-Shop-{{ section.id }} .nc-stock{cursor:pointer;gap:9px}
+#NWY-Shop-{{ section.id }} .nc-stock input{appearance:none;flex:none;cursor:pointer;width:32px;height:18px;border:1px solid #83837f;border-radius:20px;background:transparent;margin:0;padding:2px;box-sizing:border-box}
+#NWY-Shop-{{ section.id }} .nc-stock input:before{content:'';display:block;width:12px;height:12px;border-radius:50%;background:#666}
+#NWY-Shop-{{ section.id }} .nc-stock input:checked{background:#111;border-color:#111}
+#NWY-Shop-{{ section.id }} .nc-stock input:checked:before{transform:translateX(14px);background:white}
+#NWY-Shop-{{ section.id }} .nc-intro{max-width:1480px;justify-self:stretch;margin:24px auto 0}
+@media(max-width:980px){
+#NWY-Shop-{{ section.id }} .nc-header{grid-template-columns:1fr;gap:12px;padding-bottom:14px}
+#NWY-Shop-{{ section.id }} .nc-heading{gap:8px}
+#NWY-Shop-{{ section.id }} .nc-heading h1{font-size:clamp(24px,8vw,42px)}
+#NWY-Shop-{{ section.id }} .nc-heading .nc-label{font-size:10px}
+#NWY-Shop-{{ section.id }} .nc-description{font-size:14px;margin-top:8px}
+#NWY-Shop-{{ section.id }} .nc-filter{justify-content:space-between;font-size:13px;border-top:1px solid #cccac4;gap:0 10px}
+}
+@media(forced-colors:active){#NWY-Shop-{{ section.id }} .nc-stock input,#NWY-Shop-{{ section.id }} select{appearance:auto}}
 @media(prefers-reduced-motion:reduce){#NWY-Shop-{{ section.id }} .nc-secondary-image{transition:none}}
 {% endstyle %}
 <script>
