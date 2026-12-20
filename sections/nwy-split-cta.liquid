@@ -120,6 +120,52 @@
         </div>
       </article>
     </div>
+    {% if request.page_type == 'index' and pages['drop-03'].url != blank %}
+      {% liquid
+        case localization.language.iso_code
+          when 'fr'
+            assign status_smoke = 'BIENTÔT DISPONIBLE'
+            assign line_smoke = 'Après la cire, la fumée.'
+            assign detail_smoke = 'Nos premiers bâtonnets d’encens.'
+            assign join_smoke = 'REJOINDRE LA LISTE D’ATTENTE'
+          when 'es'
+            assign status_smoke = 'PRÓXIMAMENTE'
+            assign line_smoke = 'Tras la cera, el humo.'
+            assign detail_smoke = 'Nuestras primeras varillas de incienso.'
+            assign join_smoke = 'UNIRME A LA LISTA DE ESPERA'
+          else
+            assign status_smoke = 'COMING SOON'
+            assign line_smoke = 'After wax, smoke.'
+            assign detail_smoke = 'Our first incense sticks.'
+            assign join_smoke = 'JOIN THE WAITLIST'
+        endcase
+      %}
+      <article class="nw-smoke-home">
+        <img src="{{ 'nwye-incense.webp' | asset_url }}" alt="" loading="lazy" width="1254" height="1254">
+        <span>DROP 03 &nbsp; / &nbsp; {{ status_smoke }}</span>
+        <h2>SMOKE.</h2>
+        <p>{{ line_smoke }}<br>{{ detail_smoke }}</p>
+        <a href="{{ pages['drop-03'].url | escape }}">{{ join_smoke }} <span aria-hidden="true">→</span></a>
+      </article>
+      {% style %}
+        .nw-smoke-home{position:relative;isolation:isolate;overflow:hidden;background:#171717;color:#faf9f5;text-align:left;padding:42px;margin:16px 0 0}
+        .nw-smoke-home img{position:absolute;z-index:-1;right:-5%;top:50%;transform:translateY(-56%);width:62%;max-width:none;height:auto;mask-image:linear-gradient(to right,transparent,#000 36%)}
+        .nw-smoke-home>span{display:block;font:600 12px/1.35 var(--font-heading--family);letter-spacing:.065em}
+        .nw-smoke-home h2{color:inherit;font:700 clamp(68px,7.6vw,112px)/1 var(--font-heading--family);letter-spacing:-.07em;margin:24px 0 10px}
+        .nw-smoke-home p{margin:0;color:inherit;font-size:clamp(17px,1.46vw,22px);line-height:1.35}
+        .nw-smoke-home a{display:flex;align-items:center;justify-content:space-between;gap:12px;width:min(332px,100%);min-height:50px;padding:12px 16px;margin-top:32px;border:1px solid;color:inherit;text-decoration:none;font-size:12px;line-height:1.3;font-weight:700;letter-spacing:.03em}
+        .nw-smoke-home a span{font-size:18px}
+        .nw-smoke-home a:hover,.nw-smoke-home a:focus-visible{background:#faf9f5;color:#111}
+        @media(max-width:749px){
+          .nw-smoke-home{padding:21px 16px 20px;min-height:407px;display:flex;flex-direction:column}
+          .nw-smoke-home img{width:352px;top:-32px;right:-94px;transform:none;mask-image:linear-gradient(to right,transparent,#000 25%),linear-gradient(to bottom,#000 45%,transparent 100%);mask-composite:intersect}
+          .nw-smoke-home>span{font-size:10px;margin-bottom:auto}
+          .nw-smoke-home h2{font-size:clamp(48px,17vw,72px);margin:120px 0 12px}
+          .nw-smoke-home p{font-size:16px}
+          .nw-smoke-home a{width:100%;margin-top:42px;font-size:11px;min-height:48px}
+        }
+      {% endstyle %}
+    {% endif %}
   </div>
 </section>
 
