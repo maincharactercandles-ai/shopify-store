@@ -29,11 +29,36 @@
       </div>
     </article>
 
-    <section class="nd-next">
-      <p class="nd-kicker">DROP 03 — COMING SOON</p>
-      <h2>STILL UNEXPECTED.</h2>
-      <p>A new object is already taking shape. A different material, a different function and another reason to look twice.</p>
-    </section>
+    {% liquid
+      assign smoke_url = pages['drop-03'].url
+      case localization.language.iso_code
+        when 'fr'
+          assign smoke_status = 'BIENTÔT DISPONIBLE'
+          assign smoke_copy = 'Après la cire, la fumée. Découvrez nos premiers bâtonnets d’encens.'
+          assign smoke_cta = 'REJOINDRE LA LISTE D’ATTENTE'
+        when 'es'
+          assign smoke_status = 'PRÓXIMAMENTE'
+          assign smoke_copy = 'Tras la cera, el humo. Descubre nuestras primeras varillas de incienso.'
+          assign smoke_cta = 'UNIRME A LA LISTA DE ESPERA'
+        else
+          assign smoke_status = 'COMING SOON'
+          assign smoke_copy = 'After wax, smoke. Discover our first incense sticks.'
+          assign smoke_cta = 'JOIN THE WAITLIST'
+      endcase
+    %}
+    {% if smoke_url != blank %}
+      <article class="nd-drop">
+        <a class="nd-photo" href="{{ smoke_url }}" aria-label="DROP 03 — SMOKE">
+          <img src="{{ 'nwye-incense.webp' | asset_url }}" width="1254" height="1254" loading="lazy" alt="" style="object-position:50% 60%">
+        </a>
+        <div class="nd-copy">
+          <p class="nd-kicker">DROP 03 — {{ smoke_status }}</p>
+          <h2>SMOKE.</h2>
+          <p>{{ smoke_copy }}</p>
+          <a class="nd-action" href="{{ smoke_url }}">{{ smoke_cta }} <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+    {% endif %}
 
     <section class="nd-note">
       <h2>Designed to stay.</h2>

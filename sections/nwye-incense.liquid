@@ -1,7 +1,6 @@
 {% liquid
   case localization.language.iso_code
     when 'fr'
-      assign title = 'Encens.'
       assign small = 'Bientôt disponible'
       assign copy = 'Après la cire, la fumée. Inscrivez-vous pour découvrir nos premiers encens dès leur lancement.'
       assign email = 'Votre adresse e-mail'
@@ -10,7 +9,6 @@
       assign thanks = 'Merci. Si vous recevez un e-mail de confirmation, validez votre inscription.'
       assign privacy = 'Confidentialité'
     when 'es'
-      assign title = 'Incienso.'
       assign small = 'Próximamente'
       assign copy = 'Tras la cera, el humo. Apúntate para descubrir nuestros primeros inciensos en cuanto salgan.'
       assign email = 'Tu correo electrónico'
@@ -19,7 +17,6 @@
       assign thanks = 'Gracias. Si recibes un correo de confirmación, confirma tu suscripción.'
       assign privacy = 'Privacidad'
     else
-      assign title = 'Incense.'
       assign small = 'Coming soon'
       assign copy = 'After wax, smoke. Join the list to discover our first incense collection when it launches.'
       assign email = 'Your email address'
@@ -33,7 +30,7 @@
   <img src="{{ 'nwye-incense.webp' | asset_url }}" alt="" width="1254" height="1254" loading="eager" fetchpriority="high">
   <div class="nw-inc-copy">
     <strong>NWYE &nbsp; / &nbsp; {{ small | upcase }}</strong>
-    <h1>DROP 03<br>{{ title }}</h1>
+    <h1>DROP 03<br>SMOKE.</h1>
     <p>{{ copy }}</p>
     {% form 'customer', id: 'IncenseSignup' %}
       <input type="hidden" name="contact[tags]" value="newsletter,nwye-drop-03-incense">
