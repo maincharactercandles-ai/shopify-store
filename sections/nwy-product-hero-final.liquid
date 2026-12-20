@@ -136,7 +136,7 @@
   class="nwy-product-hero__back-link"
 >
   <span aria-hidden="true">←</span>
-  Back to shop
+  {{ 'nwye_p0_product.back' | t }}
 </a>
 
 </nav>
@@ -250,8 +250,8 @@
             class="nwy-product-hero__purchase-reassurance"
             aria-label="Shipping and payment information"
           >
-            <p>{{ section.settings.shipping_reassurance }}</p>
-            <p>{{ section.settings.payment_reassurance }}</p>
+            <p>{% if section.settings.shipping_reassurance == blank or section.settings.shipping_reassurance == 'Free delivery in France · Ships within 2–3 business days' or section.settings.shipping_reassurance == 'Free delivery in France · Processing: 2–5 business days' %}{{ 'nwye_p0_product.shipping' | t }}{% else %}{{ section.settings.shipping_reassurance }}{% endif %}</p>
+            <p>{% if section.settings.payment_reassurance == blank or section.settings.payment_reassurance == 'Secure payment · 30-day returns (conditions apply)' %}{{ 'nwye_p0_product.payment' | t }}{% else %}{{ section.settings.payment_reassurance }}{% endif %}</p>
           </div>
         {% endif %}
 
@@ -280,15 +280,15 @@
           {% render "nwye-retailer-feedback", product: product %}
           {% for block in section.blocks %}
             {% if block.type == 'accordion' %}
-              <details class="nwy-product-hero__accordion" {% if block.settings.heading == 'The fragrance' and product.metafields.custom.description_de_la_bougie.value != blank %}open{% endif %} {{ block.shopify_attributes }}>
+              {% assign nwye_fragrance_headings = 'The fragrance|Le parfum|La fragancia' | split: '|' %}<details class="nwy-product-hero__accordion" {% if nwye_fragrance_headings contains block.settings.heading and product.metafields.custom.description_de_la_bougie.value != blank %}open{% endif %} {{ block.shopify_attributes }}>
                 <summary>
                   <span>{{ block.settings.heading }}</span>
                   <span class="nwy-product-hero__accordion-icon" aria-hidden="true">⌄</span>
                 </summary>
                 <div class="nwy-product-hero__accordion-content rte">
-                  {% if block.settings.heading == 'The fragrance' and product.metafields.custom.description_de_la_bougie.value != blank %}
+                  {% if nwye_fragrance_headings contains block.settings.heading and product.metafields.custom.description_de_la_bougie.value != blank %}
                     {% render 'nwye-fragrance-notes', notes: product.metafields.custom.description_de_la_bougie.value %}
-                  {% else %}{{ block.settings.content }}{% endif %}
+                  {% elsif block.id == 'accordion_rw6bxA' %}{% if product.handle contains 'object-04-' or product.handle contains 'object-05-' or product.handle contains 'object-06-' %}<p>{{ 'nwye_p0_product.glass_object' | t }}</p>{% else %}{{ block.settings.content }}{% endif %}{% else %}{{ block.settings.content }}{% endif %}
                 </div>
               </details>
             {% endif %}
@@ -1224,7 +1224,7 @@
       "type": "text",
       "id": "shipping_reassurance",
       "label": "Shipping information",
-      "default": "Free delivery in France · Ships within 2–3 business days"
+      "default": "Free delivery in France · Processing: 2–5 business days"
     },
     {
       "type": "text",

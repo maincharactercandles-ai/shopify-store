@@ -56,7 +56,7 @@
         {% for block in section.blocks %}
           <div class="nwy-product-story__fact" role="listitem" {{ block.shopify_attributes }}>
             {% if block.settings.label != blank %}
-              <p class="nwy-product-story__fact-label">{{ block.settings.label | escape }}</p>
+              <p class="nwy-product-story__fact-label">{% if block.settings.label == 'MADE IN' %}{{ 'nwye_p0_product.hand_poured' | t | escape }}{% else %}{{ block.settings.label | escape }}{% endif %}</p>
             {% endif %}
 
             {% if block.settings.value != blank %}

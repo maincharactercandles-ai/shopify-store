@@ -1,0 +1,55 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "nwy-special-projects",
+      "settings": {
+        "color_scheme": "scheme-2",
+        "hero_image": "shopify://shop_images/IMG_2498.jpg",
+        "image_position": 50,
+        "show_caption": true
+      }
+    },
+    "categories": {
+      "type": "nwy-project-categories",
+      "blocks": {
+        "hospitality": {
+          "type": "project",
+          "settings": {
+            "category": "hospitality",
+            "image": "shopify://shop_images/OBJECT-06-Peach-Musk-Scented-Candle-5.png"
+          }
+        },
+        "gifting": {
+          "type": "project",
+          "settings": {
+            "category": "gifting",
+            "image": "shopify://shop_images/object-02-leather-wood-scented-candle-8158433.webp"
+          }
+        },
+        "creative": {
+          "type": "project",
+          "settings": {
+            "category": "creative",
+            "image": "shopify://shop_images/IMG_2500.jpg"
+          }
+        }
+      },
+      "block_order": ["hospitality", "gifting", "creative"],
+      "settings": {"color_scheme": "scheme-2"}
+    },
+    "enquiry": {
+      "type": "nwy-project-enquiry",
+      "settings": {"color_scheme": "scheme-2", "wholesale_page": "wholesale"}
+    }
+  },
+  "order": ["main", "categories", "enquiry"]
+}

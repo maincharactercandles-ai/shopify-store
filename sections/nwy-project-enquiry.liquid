@@ -1,0 +1,149 @@
+{% render 'nwy-project-styles' %}
+{% liquid
+  assign form_id = 'NWYProjectForm-' | append: section.id
+  assign heading_id = 'NWYProjectHeading-' | append: section.id
+  assign name_id = form_id | append: '-name'
+  assign company_id = form_id | append: '-company'
+  assign email_id = form_id | append: '-email'
+  assign email_error_id = form_id | append: '-email-error'
+  assign type_id = form_id | append: '-type'
+  assign message_id = form_id | append: '-message'
+  assign quantity_id = form_id | append: '-quantity'
+  assign budget_id = form_id | append: '-budget'
+  assign date_id = form_id | append: '-date'
+  assign title_fallback = 'special_projects_v2.form.title' | t
+  assign intro_fallback = 'special_projects_v2.form.intro' | t
+  assign retail_label_fallback = 'special_projects_v2.form.retail_label' | t
+  assign retail_link_label_fallback = 'special_projects_v2.form.retail_link_label' | t
+  assign success_fallback = 'special_projects_v2.form.success' | t
+  assign name_label_fallback = 'special_projects_v2.form.name_label' | t
+  assign company_label_fallback = 'special_projects_v2.form.company_label' | t
+  assign email_label_fallback = 'special_projects_v2.form.email_label' | t
+  assign type_label_fallback = 'special_projects_v2.form.type_label' | t
+  assign type_placeholder_fallback = 'special_projects_v2.form.type_placeholder' | t
+  assign other_label_fallback = 'special_projects_v2.form.other_label' | t
+  assign quantity_label_fallback = 'special_projects_v2.form.quantity_label' | t
+  assign budget_label_fallback = 'special_projects_v2.form.budget_label' | t
+  assign date_label_fallback = 'special_projects_v2.form.date_label' | t
+  assign message_label_fallback = 'special_projects_v2.form.message_label' | t
+  assign message_placeholder_fallback = 'special_projects_v2.form.message_placeholder' | t
+  assign optional_label_fallback = 'special_projects_v2.form.optional_label' | t
+  assign submit_label_fallback = 'special_projects_v2.form.submit_label' | t
+  assign privacy_label_fallback = 'special_projects_v2.form.privacy_label' | t
+  assign required_label_fallback = 'special_projects_v2.form.required_label' | t
+%}
+
+<section id="nwy-project-enquiry" class="nwy-sp nwy-sp--enquiry color-{{ section.settings.color_scheme }}" aria-labelledby="{{ heading_id }}">
+  <div class="nwy-sp__inner">
+    <div class="nwy-sp__contact">
+      <div class="nwy-sp__contact-copy">
+        <h2 id="{{ heading_id }}">{{ section.settings.title | default: title_fallback | escape_once | newline_to_br }}</h2>
+        <p>{{ section.settings.intro | default: intro_fallback | escape_once }}</p>
+        {% if section.settings.wholesale_page != blank %}
+          <div class="nwy-sp__retail"><p>{{ section.settings.retail_label | default: retail_label_fallback | escape_once }}</p><a class="nwy-sp__text-link" href="{{ section.settings.wholesale_page.url }}">{{ section.settings.retail_link_label | default: retail_link_label_fallback | escape_once }} <span aria-hidden="true">↗</span></a></div>
+        {% endif %}
+      </div>
+
+      {% form 'contact', id: form_id, class: 'nwy-sp__form' %}
+        {% if form.posted_successfully? %}
+          <p class="nwy-sp__status" role="status">{{ section.settings.success | default: success_fallback | escape_once }}</p>
+        {% endif %}
+        {% if form.errors %}
+          <div class="nwy-sp__status" role="alert">{{ form.errors | default_errors }}</div>
+        {% endif %}
+
+        <input type="hidden" name="contact[Source]" value="Special Projects">
+        <p class="nwy-sp__required">{{ section.settings.required_label | default: required_label_fallback | escape_once }}</p>
+
+        <div class="nwy-sp__fields">
+          <div class="nwy-sp__field">
+            <label for="{{ name_id }}">{{ section.settings.name_label | default: name_label_fallback | escape_once }} <span aria-hidden="true">*</span></label>
+            <input id="{{ name_id }}" type="text" name="contact[name]" autocomplete="name" value="{{ form.name | escape }}" required>
+          </div>
+          <div class="nwy-sp__field">
+            <label for="{{ company_id }}">{{ section.settings.company_label | default: company_label_fallback | escape_once }}</label>
+            <input id="{{ company_id }}" type="text" name="contact[company]" autocomplete="organization">
+          </div>
+          <div class="nwy-sp__field nwy-sp__field--email">
+            <label for="{{ email_id }}">{{ section.settings.email_label | default: email_label_fallback | escape_once }} <span aria-hidden="true">*</span></label>
+            <input id="{{ email_id }}" type="email" name="contact[email]" autocomplete="email" autocorrect="off" autocapitalize="off" value="{{ form.email | escape }}" required{% if form.errors contains 'email' %} aria-invalid="true" aria-describedby="{{ email_error_id }}"{% endif %}>
+            {% if form.errors contains 'email' %}
+              <p id="{{ email_error_id }}" class="nwy-sp__status">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
+            {% endif %}
+          </div>
+          <div class="nwy-sp__field nwy-sp__field--type">
+            <label for="{{ type_id }}">{{ section.settings.type_label | default: type_label_fallback | escape_once }} <span aria-hidden="true">*</span></label>
+            <select id="{{ type_id }}" name="contact[Project type]" required>
+              <option value="">{{ section.settings.type_placeholder | default: type_placeholder_fallback | escape_once }}</option>
+              <option value="Hospitality">{{ 'special_projects_v2.categories.hospitality_title' | t | escape_once }}</option>
+              <option value="Gifting">{{ 'special_projects_v2.categories.gifting_title' | t | escape_once }}</option>
+              <option value="Creative collaboration">{{ 'special_projects_v2.categories.creative_title' | t | escape_once }}</option>
+              <option value="Retail">{{ 'special_projects_v2.form.retail_type' | t | escape_once }}</option>
+              <option value="Other">{{ section.settings.other_label | default: other_label_fallback | escape_once }}</option>
+            </select>
+          </div>
+          <div class="nwy-sp__field nwy-sp__full">
+            <label for="{{ message_id }}">{{ section.settings.message_label | default: message_label_fallback | escape_once }} <span aria-hidden="true">*</span></label>
+            <textarea id="{{ message_id }}" name="contact[body]" rows="5" placeholder="{{ section.settings.message_placeholder | default: message_placeholder_fallback | escape_once }}" required>{{ form.body | escape }}</textarea>
+          </div>
+        </div>
+
+        <details class="nwy-sp__optional">
+          <summary>{{ section.settings.optional_label | default: optional_label_fallback | escape_once }}</summary>
+          <div class="nwy-sp__optional-fields">
+            <div class="nwy-sp__field">
+              <label for="{{ quantity_id }}">{{ section.settings.quantity_label | default: quantity_label_fallback | escape_once }}</label>
+              <input id="{{ quantity_id }}" type="number" name="contact[Estimated quantity]" min="1" step="1" inputmode="numeric">
+            </div>
+            <div class="nwy-sp__field">
+              <label for="{{ budget_id }}">{{ section.settings.budget_label | default: budget_label_fallback | escape_once }}</label>
+              <input id="{{ budget_id }}" type="text" name="contact[Budget and currency]">
+            </div>
+            <div class="nwy-sp__field">
+              <label for="{{ date_id }}">{{ section.settings.date_label | default: date_label_fallback | escape_once }}</label>
+              <input id="{{ date_id }}" type="date" name="contact[Preferred date]">
+            </div>
+          </div>
+        </details>
+
+        <div class="nwy-sp__actions">
+          {% if shop.privacy_policy.url != blank %}
+            <a class="nwy-sp__privacy" href="{{ shop.privacy_policy.url }}">{{ section.settings.privacy_label | default: privacy_label_fallback | escape_once }}</a>
+          {% endif %}
+          <button class="nwy-sp__button nwy-sp__button--solid" type="submit">{{ section.settings.submit_label | default: submit_label_fallback | escape_once }} <span aria-hidden="true">↗</span></button>
+        </div>
+      {% endform %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "NWYE — Project enquiry",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2" },
+    { "type": "textarea", "id": "title", "label": "Heading" },
+    { "type": "textarea", "id": "intro", "label": "Introduction" },
+    { "type": "text", "id": "retail_label", "label": "Retail introduction" },
+    { "type": "text", "id": "retail_link_label", "label": "Wholesale link label" },
+    { "type": "page", "id": "wholesale_page", "label": "Wholesale page" },
+    { "type": "text", "id": "success", "label": "Success message" },
+    { "type": "text", "id": "name_label", "label": "Name field label" },
+    { "type": "text", "id": "company_label", "label": "Company field label" },
+    { "type": "text", "id": "email_label", "label": "Email field label" },
+    { "type": "text", "id": "type_label", "label": "Project type label" },
+    { "type": "text", "id": "type_placeholder", "label": "Project type placeholder" },
+    { "type": "text", "id": "other_label", "label": "Other project type label" },
+    { "type": "text", "id": "quantity_label", "label": "Quantity field label" },
+    { "type": "text", "id": "budget_label", "label": "Budget and currency field label" },
+    { "type": "text", "id": "date_label", "label": "Preferred date field label" },
+    { "type": "text", "id": "message_label", "label": "Message field label" },
+    { "type": "textarea", "id": "message_placeholder", "label": "Message placeholder" },
+    { "type": "text", "id": "optional_label", "label": "Optional fields disclosure label" },
+    { "type": "text", "id": "submit_label", "label": "Submit button label" },
+    { "type": "text", "id": "privacy_label", "label": "Privacy policy link label" },
+    { "type": "text", "id": "required_label", "label": "Required fields note" }
+  ],
+  "presets": [{ "name": "NWYE — Project enquiry" }]
+}
+{% endschema %}

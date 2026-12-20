@@ -1,16 +1,16 @@
 <section id="NWY-Shop-{{ section.id }}" class="nwy-catalogue">
   <header class="nc-header">
-    <div><p class="nc-label">THE OBJECT INDEX / 01—06</p><h1>SHOP THE OBJECTS.</h1></div>
-    <div class="nc-intro"><p><strong>Created to surprise. Designed to stay.</strong></p><p>Hand-poured scented candles in unexpected objects, made in Paris.</p><a href="/pages/concept">EXPLORE THE DROPS ↗</a></div>
+    <div><p class="nc-label">{{ 'nwye_p0.index' | t }}</p><h1>{{ 'nwye_p0.heading' | t }}</h1></div>
+    <div class="nc-intro"><p><strong>{{ 'nwye_p0.intro_title' | t }}</strong></p><p>{{ 'nwye_p0.intro' | t }}</p><a href="{{ pages['concept'].url }}"> {{ 'nwye_p0.explore' | t }} ↗</a></div>
   </header>
   <div class="nc-toolbar">
-    <p class="nc-label" data-count aria-live="polite">{{ collection.products_count }} OBJECTS</p>
+    <p class="nc-label" data-count data-one="{{ 'nwye_p0.one' | t }}" data-other="{{ 'nwye_p0.other' | t }}" aria-live="polite">{{ collection.products_count }} {% if collection.products_count == 1 %}{{ 'nwye_p0.one' | t }}{% else %}{{ 'nwye_p0.other' | t }}{% endif %}</p>
     <div class="nc-filter" hidden>
-      <label for="nc-family-{{ section.id }}">FRAGRANCE</label>
+      <label for="nc-family-{{ section.id }}">{{ 'nwye_p0.fragrance' | t }}</label>
       <select id="nc-family-{{ section.id }}" data-family>
-        <option value="all">All fragrances</option><option value="citrus">Citrus</option><option value="woody">Woody &amp; amber</option><option value="green">Green &amp; herbal</option><option value="floral">Floral &amp; fruity</option>
+        <option value="all">{{ 'nwye_p0.all' | t }}</option><option value="citrus">{{ 'nwye_p0.citrus' | t }}</option><option value="woody">{{ 'nwye_p0.woody' | t }}</option><option value="green">{{ 'nwye_p0.green' | t }}</option><option value="floral">{{ 'nwye_p0.floral' | t }}</option>
       </select>
-      <label class="nc-stock"><input type="checkbox" data-stock> In stock only</label>
+      <label class="nc-stock"><input type="checkbox" data-stock> {{ 'nwye_p0.in_stock' | t }}</label>
     </div>
   </div>
   {% paginate collection.products by 24 %}
@@ -25,22 +25,22 @@
           assign family_label = ''
           if item.handle contains 'citrus-ambre'
             assign family = 'citrus'
-            assign family_label = 'CITRUS / AMBER'
+            assign family_label = 'nwye_p0.family_citrus_amber' | t
           elsif item.handle contains 'leather-wood'
             assign family = 'woody'
-            assign family_label = 'LEATHER / WOODS'
+            assign family_label = 'nwye_p0.family_leather_woods' | t
           elsif item.handle contains 'green-tea-matcha'
             assign family = 'green'
-            assign family_label = 'TEA / BOTANICAL'
+            assign family_label = 'nwye_p0.family_tea' | t
           elsif item.handle contains 'mint-basil'
             assign family = 'green'
-            assign family_label = 'MINT / HERBAL'
+            assign family_label = 'nwye_p0.family_mint' | t
           elsif item.handle contains 'oriental-night'
             assign family = 'woody'
-            assign family_label = 'AMBER / SPICES'
+            assign family_label = 'nwye_p0.family_spices' | t
           elsif item.handle contains 'peach-musk'
             assign family = 'floral'
-            assign family_label = 'PEACH / FLORAL'
+            assign family_label = 'nwye_p0.family_peach' | t
           endif
           assign item_alt = item.featured_image.alt | default: item.title
         %}
@@ -53,23 +53,23 @@
                   {{ item.images[1] | image_url: width: 1000 | image_tag: widths: '320,480,640,800,1000', sizes: '(min-width: 900px) 32vw, 48vw', loading: 'lazy', class: 'nc-secondary-image', alt: '' }}
                 {% endif %}
               {% else %}{{ 'product-1' | placeholder_svg_tag }}{% endif %}
-              {% unless item.available %}<span class="nc-status">SOLD OUT</span>{% endunless %}
+              {% unless item.available %}<span class="nc-status">{{ 'nwye_p0.sold_out' | t }}</span>{% endunless %}
             </div>
-            <div class="nc-meta"><span>{{ object_name | escape }}</span><span>{% if item.price_varies %}From {% endif %}{{ item.price_min | money }}</span></div>
+            <div class="nc-meta"><span>{{ object_name | escape }}</span><span>{% if item.price_varies %}{{ 'nwye_p0.from' | t }} {% endif %}{{ item.price_min | money }}</span></div>
             <h2>{{ scent | escape }} <span aria-hidden="true">↗</span></h2>
             {% if family_label != blank %}<p class="nc-family">{{ family_label }}</p>{% endif %}
           </a>
         </article>
       {% endfor %}
     </div>
-    <p class="nc-empty" hidden>No objects match these filters.</p>
-    {% if paginate.pages > 1 %}<nav aria-label="Catalogue pages">{{ paginate | default_pagination }}</nav>{% endif %}
+    <p class="nc-empty" hidden>{{ 'nwye_p0.empty' | t }}</p>
+    {% if paginate.pages > 1 %}<nav aria-label="{{ 'nwye_p0.pages' | t }}">{{ paginate | default_pagination }}</nav>{% endif %}
   {% endpaginate %}
   <div class="nc-drops">
-    <article><p class="nc-label">DROP 01 / ALUMINIUM &amp; AMBER GLASS</p><h2>INDUSTRIAL OBJECTS.</h2><p>Industrial materials, unexpected purpose. Everyday industrial forms are reimagined as reusable design pieces. Hand-poured in Paris using soy wax and fine fragrances.</p><a href="/collections/drop-01">DISCOVER DROP 01 ↗</a></article>
-    <article><p class="nc-label">DROP 02 / GLASS &amp; COLOUR</p><h2>GLASS OBJECTS.</h2><p>Glass, colour and transparency. Objects designed to diffuse light, elevate spaces and remain long after the candle is gone.</p><a href="/collections/drop-02">DISCOVER DROP 02 ↗</a></article>
+    <article><p class="nc-label">{{ 'nwye_p0.drop01_label' | t }}</p><h2>{{ 'nwye_p0.drop01_heading' | t }}</h2><p>{{ 'nwye_p0.drop01_copy' | t }}</p><a href="{{ collections['drop-01'].url }}">{{ 'nwye_p0.drop01_cta' | t }} ↗</a></article>
+    <article><p class="nc-label">{{ 'nwye_p0.drop02_label' | t }}</p><h2>{{ 'nwye_p0.drop02_heading' | t }}</h2><p>{{ 'nwye_p0.drop02_copy' | t }}</p><a href="{{ collections['drop-02'].url }}">{{ 'nwye_p0.drop02_cta' | t }} ↗</a></article>
   </div>
-  <div class="nc-finder"><div><p class="nc-label">FIND YOUR OBJECT.</p><h2>Not sure where to start?</h2></div><a href="/pages/find-your-object">FIND MY OBJECT ↗</a></div>
+  <div class="nc-finder"><div><p class="nc-label">{{ 'nwye_p0.finder' | t }}</p><h2>{{ 'nwye_p0.finder_heading' | t }}</h2></div><a href="{{ pages['find-your-object'].url }}">{{ 'nwye_p0.finder_cta' | t }} ↗</a></div>
 </section>
 {% style %}
 #NWY-Shop-{{ section.id }}{background:#f6f5f1;color:#111;padding:clamp(28px,5vw,64px) clamp(16px,3vw,48px) 48px}
@@ -110,7 +110,7 @@
 @media(prefers-reduced-motion:reduce){#NWY-Shop-{{ section.id }} .nc-secondary-image{transition:none}}
 {% endstyle %}
 <script>
-(()=>{const root=document.getElementById('NWY-Shop-{{ section.id }}');if(!root)return;const filter=root.querySelector('.nc-filter'),family=root.querySelector('[data-family]'),stock=root.querySelector('[data-stock]'),cards=[...root.querySelectorAll('.nc-card')],count=root.querySelector('[data-count]'),empty=root.querySelector('.nc-empty');if(!filter||!family||!stock)return;filter.hidden=false;function apply(){let n=0;cards.forEach(card=>{const show=(family.value==='all'||card.dataset.familyValue===family.value)&&(!stock.checked||card.dataset.available==='true');card.hidden=!show;if(show)n++});count.textContent=n+' '+(n===1?'OBJECT':'OBJECTS');if(empty)empty.hidden=n!==0;}family.addEventListener('change',apply);stock.addEventListener('change',apply);apply()})();
+(()=>{const root=document.getElementById('NWY-Shop-{{ section.id }}');if(!root)return;const filter=root.querySelector('.nc-filter'),family=root.querySelector('[data-family]'),stock=root.querySelector('[data-stock]'),cards=[...root.querySelectorAll('.nc-card')],count=root.querySelector('[data-count]'),empty=root.querySelector('.nc-empty');if(!filter||!family||!stock)return;filter.hidden=false;function apply(){let n=0;cards.forEach(card=>{const show=(family.value==='all'||card.dataset.familyValue===family.value)&&(!stock.checked||card.dataset.available==='true');card.hidden=!show;if(show)n++});count.textContent=n+' '+(n===1?count.dataset.one:count.dataset.other);if(empty)empty.hidden=n!==0;}family.addEventListener('change',apply);stock.addEventListener('change',apply);apply()})();
 </script>
 {% schema %}
 {"name":"NWYE — Shop catalogue","settings":[],"presets":[{"name":"NWYE — Shop catalogue"}]}

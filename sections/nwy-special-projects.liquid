@@ -1,0 +1,43 @@
+{% render 'nwy-project-styles' %}
+{% liquid
+  assign title_default = 'special_projects_v2.hero.title' | t
+  assign tagline_default = 'special_projects_v2.hero.tagline' | t
+  assign cta_default = 'special_projects_v2.hero.cta' | t
+  assign alt_default = 'special_projects_v2.hero.image_alt' | t
+  assign caption_default = 'special_projects_v2.hero.caption' | t
+  assign hero_alt = section.settings.image_alt | default: alt_default
+%}
+<section class="nwy-sp nwy-sp--hero color-{{ section.settings.color_scheme }}" aria-labelledby="ProjectTitle-{{ section.id }}">
+  <div class="nwy-sp__inner">
+    <header class="nwy-sp__hero-copy">
+      <h1 id="ProjectTitle-{{ section.id }}">{{ section.settings.title | default: title_default | escape_once | newline_to_br }}</h1>
+      <div class="nwy-sp__hero-intro">
+        <p>{{ section.settings.tagline | default: tagline_default | escape_once }}</p>
+        <a class="nwy-sp__button" href="#nwy-project-enquiry">{{ section.settings.cta | default: cta_default | escape_once }} <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+    {% if section.settings.hero_image != blank %}
+      <figure class="nwy-sp__hero-photo" style="--nwy-sp-focus: {{ section.settings.image_position }}%;">
+        {{ section.settings.hero_image | image_url: width: 2200 | image_tag: class: 'nwy-sp__hero-image', widths: '480,750,1100,1500,1800,2200', sizes: '(min-width: 1440px) 1360px, (min-width: 750px) calc(100vw - 80px), calc(100vw - 32px)', loading: 'eager', fetchpriority: 'high', alt: hero_alt }}
+        {% if section.settings.show_caption %}<figcaption>{{ section.settings.caption | default: caption_default | escape_once }}</figcaption>{% endif %}
+      </figure>
+    {% endif %}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "NWYE — Projects hero",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2" },
+    { "type": "textarea", "id": "title", "label": "Title", "info": "Leave blank to use the translated page copy." },
+    { "type": "text", "id": "tagline", "label": "Tagline" },
+    { "type": "text", "id": "cta", "label": "Contact button label" },
+    { "type": "image_picker", "id": "hero_image", "label": "Studio photograph" },
+    { "type": "text", "id": "image_alt", "label": "Image description" },
+    { "type": "range", "id": "image_position", "label": "Vertical image position", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 50 },
+    { "type": "checkbox", "id": "show_caption", "label": "Show caption", "default": true },
+    { "type": "text", "id": "caption", "label": "Caption" }
+  ],
+  "presets": [{ "name": "NWYE — Projects hero" }]
+}
+{% endschema %}

@@ -1,0 +1,65 @@
+{% render 'nwy-project-styles' %}
+{% liquid
+  assign title_default = 'special_projects_v2.categories.title' | t
+  assign intro_default = 'special_projects_v2.categories.intro' | t
+%}
+<section class="nwy-sp nwy-sp--categories color-{{ section.settings.color_scheme }}" aria-labelledby="ProjectCategories-{{ section.id }}">
+  <div class="nwy-sp__inner">
+    <header class="nwy-sp__section-intro">
+      <h2 id="ProjectCategories-{{ section.id }}">{{ section.settings.title | default: title_default | escape_once | newline_to_br }}</h2>
+      <p>{{ section.settings.intro | default: intro_default | escape_once }}</p>
+    </header>
+    <div class="nwy-sp__grid">
+      {% for block in section.blocks %}
+        {% liquid
+          assign category_key = 'special_projects_v2.categories.' | append: block.settings.category
+          assign title_key = category_key | append: '_title'
+          assign text_key = category_key | append: '_text'
+          assign cta_key = category_key | append: '_cta'
+          assign alt_key = category_key | append: '_alt'
+          assign category_title = title_key | t
+          assign category_text = text_key | t
+          assign category_cta = cta_key | t
+          assign category_alt = alt_key | t
+          assign image_alt = block.settings.image_alt | default: category_alt
+        %}
+        <article class="nwy-sp__project" {{ block.shopify_attributes }}>
+          {% if block.settings.image != blank %}
+            {{ block.settings.image | image_url: width: 1100 | image_tag: class: 'nwy-sp__project-image', widths: '320,480,750,1100', sizes: '(min-width: 1440px) 437px, (min-width: 750px) calc((100vw - 128px) / 3), calc(100vw - 32px)', loading: 'lazy', alt: image_alt }}
+          {% endif %}
+          <div class="nwy-sp__project-copy">
+            <h3>{{ block.settings.title | default: category_title | escape_once | newline_to_br }}</h3>
+            <p>{{ block.settings.text | default: category_text | escape_once }}</p>
+            <a class="nwy-sp__text-link" href="#nwy-project-enquiry">{{ block.settings.cta | default: category_cta | escape_once }} <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "NWYE — Project categories",
+  "max_blocks": 3,
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2" },
+    { "type": "textarea", "id": "title", "label": "Heading", "info": "Leave blank to use the translated page copy." },
+    { "type": "textarea", "id": "intro", "label": "Introduction" }
+  ],
+  "blocks": [
+    {
+      "type": "project",
+      "name": "Project category",
+      "settings": [
+        { "type": "select", "id": "category", "label": "Category and translated defaults", "options": [{"value":"hospitality","label":"Hospitality"},{"value":"gifting","label":"Gifting"},{"value":"creative","label":"Creative collaborations"}], "default": "hospitality" },
+        { "type": "image_picker", "id": "image", "label": "Photograph" },
+        { "type": "text", "id": "image_alt", "label": "Image description" },
+        { "type": "textarea", "id": "title", "label": "Heading" },
+        { "type": "textarea", "id": "text", "label": "Description" },
+        { "type": "text", "id": "cta", "label": "Contact link label" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "NWYE — Project categories", "blocks": [{"type":"project","settings":{"category":"hospitality"}},{"type":"project","settings":{"category":"gifting"}},{"type":"project","settings":{"category":"creative"}}] }]
+}
+{% endschema %}
